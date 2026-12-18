@@ -29,8 +29,6 @@
   --shift-col: #d4a010;
   --alpha-col: #c02828;
   --blue-lab: #1a5aa8;
-  --hkeaa: #c81818;
-  --super-fx: #2a6ab8;
   --lab: #f4f4f4;
 }
 
@@ -84,7 +82,7 @@ html, body {
     ),
     linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 28%, var(--face) 62%, var(--face-lo) 100%);
   border-radius: 12px 12px 24px 24px;
-  padding: 9px 9px 11px;
+  padding: 10px 9px 11px;
   box-shadow:
     0 1px 0 rgba(255,255,255,.65) inset,
     0 -1px 0 rgba(0,0,0,.14) inset,
@@ -92,106 +90,6 @@ html, body {
   user-select: none;
   position: relative;
   border: 1px solid rgba(0,0,0,.12);
-}
-
-/* ===== Brand / solar ===== */
-.brand-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 8px;
-  padding: 1px 3px 2px;
-}
-
-.brand-block { color: #111; }
-.brand {
-  display: block;
-  font-weight: 900;
-  letter-spacing: .18em;
-  font-size: 14.5px;
-  line-height: 1.05;
-  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
-  text-transform: uppercase;
-}
-.model {
-  display: block;
-  font-size: 11.5px;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: .01em;
-  margin-top: 2px;
-  color: #1a1a1a;
-  font-family: Georgia, "Times New Roman", Times, serif;
-}
-
-/* Solar cell — bronze/brown segmented panel */
-.solar {
-  width: 62px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 2px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%),
-    repeating-linear-gradient(
-      90deg,
-      #4a3020 0 13px,
-      #2a1a10 13px 14px,
-      #3a2418 14px 27px,
-      #1e140c 27px 28px,
-      #453020 28px 41px,
-      #24180e 41px 42px,
-      #3e281c 42px 55px,
-      #1a120a 55px 56px,
-      #382418 56px 62px
-    );
-  border: 1px solid #1a1008;
-  box-shadow:
-    0 0 0 1px #7a7068,
-    0 1px 2px rgba(0,0,0,.4) inset,
-    0 1px 0 rgba(255,255,255,.25);
-}
-
-/* H.K.E.A.A. — five vertical orange/red ticks + red text; SUPER-FX PLUS blue */
-.approve-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 1px 3px 7px;
-  flex-wrap: nowrap;
-}
-.approve-dots {
-  display: inline-flex;
-  gap: 2.5px;
-  align-items: center;
-  flex-shrink: 0;
-}
-.approve-dots i {
-  display: block;
-  width: 3.5px;
-  height: 8px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #f07828, #d02818);
-  box-shadow: 0 0.5px 0 rgba(0,0,0,.25);
-  font-style: normal;
-}
-.approve-text {
-  color: var(--hkeaa);
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: .05em;
-  white-space: nowrap;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.super-fx {
-  margin-left: auto;
-  font-size: 8.5px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: .05em;
-  color: var(--super-fx);
-  text-transform: uppercase;
-  font-family: Arial, Helvetica, sans-serif;
-  white-space: nowrap;
 }
 
 /* ===== LCD — green-grey, black frame + silver bezel ===== */
@@ -305,11 +203,11 @@ html, body {
   font-weight: 800;
 }
 
-/* Dark pill above the LCD — opens 程式庫 */
+/* Dark pill at the top of the body, centred above the LCD */
 .lib-launch {
   display: flex;
   justify-content: center;
-  margin: 0 0 8px;
+  margin: 2px 0 10px;
 }
 .lib-pill {
   appearance: none;
@@ -318,12 +216,12 @@ html, body {
   color: #f4f4f5;
   background: linear-gradient(180deg, #3a3c40 0%, #1a1c20 45%, #0c0d0f 100%);
   border-radius: 999px;
-  min-width: 96px;
+  min-width: 92px;
   height: 22px;
-  padding: 0 16px;
-  font-size: 11px;
+  padding: 0 18px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
   font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
   box-shadow:
     0 0 0 1.5px #f3f4f6,
@@ -333,32 +231,27 @@ html, body {
 }
 .lib-pill:active { transform: translateY(1px); filter: brightness(1.12); }
 
-/* Built-in program library */
-.lib-overlay {
-  position: fixed;
+/* Library replaces the calculator face (same body, not a dialog) */
+.lib-screen {
+  position: absolute;
   inset: 0;
-  z-index: 40;
-  background: rgba(8, 10, 12, .55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.lib-overlay[hidden] { display: none !important; }
-.lib-card {
-  width: min(400px, 100%);
-  max-height: min(680px, 100%);
-  background: #f6f6f7;
+  z-index: 5;
+  border-radius: inherit;
+  background: #f5f5f7;
   color: #1c1c1c;
-  border-radius: 18px;
-  padding: 16px 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 22px 56px rgba(0,0,0,.38);
+  padding: 14px 14px 12px;
+  overflow: hidden;
   font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
 }
-.lib-card button { font-family: inherit; }
+.lib-screen[hidden] { display: none !important; }
+.lib-screen button { font-family: inherit; }
+.calc.lib-open #calcFace {
+  visibility: hidden;
+  pointer-events: none;
+}
 .lib-head {
   display: flex;
   align-items: center;
@@ -444,7 +337,7 @@ html, body {
   list-style: none;
   overflow: auto;
   flex: 1 1 auto;
-  min-height: 168px;
+  min-height: 0;
   margin: 0;
   padding: 4px 0;
 }
@@ -483,12 +376,14 @@ html, body {
   border: none;
   border-radius: 999px;
   min-height: 48px;
+  margin-top: auto;
   font-size: 17px;
   font-weight: 800;
   cursor: pointer;
   background: #141414;
   color: #fff;
   letter-spacing: .02em;
+  flex-shrink: 0;
 }
 .lib-store:disabled {
   background: #d8d8dc;
@@ -832,19 +727,7 @@ html, body {
   <div class="page">
     <div class="calc-shell">
     <div class="calc" id="calc" role="application" aria-label="fx-50FH II style calculator">
-      <div class="brand-row">
-        <div class="brand-block">
-          <span class="brand">CASIO</span>
-          <span class="model">fx-50FH II</span>
-        </div>
-        <span class="solar" title="Solar panel (decorative)"></span>
-      </div>
-      <div class="approve-row">
-        <span class="approve-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="approve-text">H.K.E.A.A. APPROVED</span>
-        <span class="super-fx">SUPER-FX PLUS</span>
-      </div>
-
+      <div id="calcFace">
       <div class="lib-launch">
         <button type="button" id="libLaunch" class="lib-pill" aria-haspopup="dialog" aria-controls="libOverlay">程式庫</button>
       </div>
@@ -1049,28 +932,27 @@ html, body {
           <button type="button" class="key key-exe" data-act="eq"><span class="lab">EXE</span></button>
         </div>
       </div>
+      </div>
+
+      <div id="libOverlay" class="lib-screen" hidden role="dialog" aria-modal="true" aria-labelledby="libTitle">
+        <header class="lib-head">
+          <h1 id="libTitle">程式庫</h1>
+          <button type="button" id="libDone" class="lib-done">完成</button>
+        </header>
+        <div class="lib-slots" id="libSlots"></div>
+        <div class="lib-status">
+          <p class="name" id="libStatus"></p>
+          <p class="bytes" id="libBytes"></p>
+        </div>
+        <ul class="lib-list" id="libList"></ul>
+        <button type="button" id="libStore" class="lib-store" disabled>請先揀程式</button>
+      </div>
     </div>
     </div>
 
     <p class="disclaimer">
       教育用「fx-50FH II style」網頁複製品，非 Casio 官方產品／商標授權。僅供學習與練習。外觀仿照實機佈局；離線可用（file://）。
     </p>
-  </div>
-
-  <div id="libOverlay" class="lib-overlay" hidden>
-    <div class="lib-card" role="dialog" aria-modal="true" aria-labelledby="libTitle">
-      <header class="lib-head">
-        <h1 id="libTitle">程式庫</h1>
-        <button type="button" id="libDone" class="lib-done">完成</button>
-      </header>
-      <div class="lib-slots" id="libSlots"></div>
-      <div class="lib-status">
-        <p class="name" id="libStatus"></p>
-        <p class="bytes" id="libBytes"></p>
-      </div>
-      <ul class="lib-list" id="libList"></ul>
-      <button type="button" id="libStore" class="lib-store" disabled>請先揀程式</button>
-    </div>
   </div>
   <script>
 
@@ -2972,9 +2854,20 @@ html, body {
     return false;
   }
 
+  function setLibScreen(open) {
+    state.lib.open = open;
+    if (el.libOverlay) el.libOverlay.hidden = !open;
+    const calc = document.getElementById("calc");
+    const face = document.getElementById("calcFace");
+    if (calc) calc.classList.toggle("lib-open", open);
+    if (face) {
+      face.setAttribute("aria-hidden", open ? "true" : "false");
+      if ("inert" in face) face.inert = open;
+    }
+  }
+
   function libClose() {
-    state.lib.open = false;
-    if (el.libOverlay) el.libOverlay.hidden = true;
+    setLibScreen(false);
   }
 
   function renderLib() {
@@ -3058,9 +2951,8 @@ html, body {
     clearMods();
     const have = state.slots[state.lib.slot - 1];
     state.lib.pick = have == null ? null : have;
-    state.lib.open = true;
     renderLib();
-    el.libOverlay.hidden = false;
+    setLibScreen(true);
     updateDisplay();
   }
 
