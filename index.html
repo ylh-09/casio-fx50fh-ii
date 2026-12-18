@@ -39,7 +39,7 @@
 html, body {
   min-height: 100%;
   background: linear-gradient(165deg, #2a2c30 0%, #121416 100%);
-  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
   color: #eee;
   -webkit-tap-highlight-color: transparent;
 }
@@ -279,6 +279,223 @@ html, body {
 .lcd.off .lcd-expr,
 .lcd.off .lcd-result,
 .lcd.off .ind { visibility: hidden; }
+
+/* Prog slot labels replace the indicator row (P1 P2 P3 P4) */
+.slot-ind { display: none; }
+.lcd-indicators.show-slots { justify-content: space-between; }
+.lcd-indicators.show-slots > .ind { display: none; }
+.lcd-indicators.show-slots .slot-ind {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--lcd-ink);
+}
+.slot-ind i {
+  font-style: normal;
+  opacity: .38;
+}
+.slot-ind i.filled { opacity: 1; }
+
+.lcd.prog-ask .lcd-expr {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Dark pill above the LCD — opens 程式庫 */
+.lib-launch {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 8px;
+}
+.lib-pill {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  color: #f4f4f5;
+  background: linear-gradient(180deg, #3a3c40 0%, #1a1c20 45%, #0c0d0f 100%);
+  border-radius: 999px;
+  min-width: 96px;
+  height: 22px;
+  padding: 0 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
+  box-shadow:
+    0 0 0 1.5px #f3f4f6,
+    0 0 0 2.5px #7d828a,
+    0 1px 0 rgba(255,255,255,.28) inset,
+    0 -1px 2px rgba(0,0,0,.55) inset;
+}
+.lib-pill:active { transform: translateY(1px); filter: brightness(1.12); }
+
+/* Built-in program library */
+.lib-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 10, 12, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lib-overlay[hidden] { display: none !important; }
+.lib-card {
+  width: min(400px, 100%);
+  max-height: min(680px, 100%);
+  background: #f6f6f7;
+  color: #1c1c1c;
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 22px 56px rgba(0,0,0,.38);
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
+}
+.lib-card button { font-family: inherit; }
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lib-head h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #161616;
+}
+.lib-done {
+  border: 1px solid #d0d0d4;
+  background: #fff;
+  color: #222;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lib-done:active { background: #f0f0f2; }
+.lib-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.lib-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #222;
+}
+.lib-slot .pill {
+  width: 100%;
+  text-align: center;
+  border-radius: 999px;
+  background: #e4e4e7;
+  color: #222;
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 9px 0;
+}
+.lib-slot.selected .pill {
+  background: #161616;
+  color: #fff;
+}
+.lib-slot .sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6a6a70;
+  min-height: 16px;
+}
+.lib-slot.selected .sub { color: #111; }
+.lib-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  padding: 2px 2px 8px;
+  border-bottom: 1px solid #e3e3e6;
+}
+.lib-status .name {
+  font-weight: 700;
+  color: #1a1a1a;
+  min-width: 0;
+}
+.lib-status .bytes {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #333;
+  white-space: nowrap;
+}
+.lib-list {
+  list-style: none;
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 168px;
+  margin: 0;
+  padding: 4px 0;
+}
+.lib-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 8px;
+  cursor: pointer;
+  color: #1c1c1c;
+}
+.lib-item.selected { background: #e7efc4; }
+.lib-item .no {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #ececee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+.lib-item.selected .no { background: #d5e29a; }
+.lib-item .mid { display: flex; flex-direction: column; min-width: 0; }
+.lib-item .nm { font-weight: 800; font-size: 15px; line-height: 1.2; display: block; }
+.lib-item .subl { font-size: 12px; color: #5c6570; margin-top: 2px; font-weight: 600; display: block; }
+.lib-item .tick { font-size: 18px; font-weight: 800; color: #1a1a1a; width: 18px; }
+.lib-store {
+  border: none;
+  border-radius: 999px;
+  min-height: 48px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #141414;
+  color: #fff;
+  letter-spacing: .02em;
+}
+.lib-store:disabled {
+  background: #d8d8dc;
+  color: #8d8d93;
+  cursor: default;
+}
+.lib-store:not(:disabled):active { filter: brightness(1.15); }
 
 /* ===== Keys ===== */
 .keys { display: flex; flex-direction: column; gap: 4.5px; }
@@ -628,14 +845,19 @@ html, body {
         <span class="super-fx">SUPER-FX PLUS</span>
       </div>
 
+      <div class="lib-launch">
+        <button type="button" id="libLaunch" class="lib-pill" aria-haspopup="dialog" aria-controls="libOverlay">程式庫</button>
+      </div>
+
       <div class="lcd" id="lcd">
-        <div class="lcd-indicators">
+        <div class="lcd-indicators" id="ind-row">
           <span id="ind-shift" class="ind">S</span>
           <span id="ind-alpha" class="ind">A</span>
           <span id="ind-hyp" class="ind">hyp</span>
           <span id="ind-m" class="ind">M</span>
           <span id="ind-angle" class="ind ind-box active">D</span>
           <span id="ind-mode" class="ind active">COMP</span>
+          <span id="ind-slots" class="slot-ind" aria-hidden="true"><i data-slot="1">P1</i><i data-slot="2">P2</i><i data-slot="3">P3</i><i data-slot="4">P4</i></span>
         </div>
         <div class="lcd-expr" id="exprLine"></div>
         <div class="lcd-result" id="resultLine">0.</div>
@@ -834,6 +1056,22 @@ html, body {
       教育用「fx-50FH II style」網頁複製品，非 Casio 官方產品／商標授權。僅供學習與練習。外觀仿照實機佈局；離線可用（file://）。
     </p>
   </div>
+
+  <div id="libOverlay" class="lib-overlay" hidden>
+    <div class="lib-card" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+      <header class="lib-head">
+        <h1 id="libTitle">程式庫</h1>
+        <button type="button" id="libDone" class="lib-done">完成</button>
+      </header>
+      <div class="lib-slots" id="libSlots"></div>
+      <div class="lib-status">
+        <p class="name" id="libStatus"></p>
+        <p class="bytes" id="libBytes"></p>
+      </div>
+      <ul class="lib-list" id="libList"></ul>
+      <button type="button" id="libStore" class="lib-store" disabled>請先揀程式</button>
+    </div>
+  </div>
   <script>
 
 (function () {
@@ -878,14 +1116,18 @@ html, body {
       errorKind: null, // "no" when invalid formula number
     },
     prog: {
-      phase: "no",     // no | input | multi | error
+      phase: "no",     // no | input | multi | empty | error
       index: -1,       // index into PROG_LIB, or -1
+      slot: null,      // 1–4 while a slot is chosen
       varIndex: 0,
       values: {},
       multi: null,
       lastId: null,
       errorKind: null, // "no" when invalid program number
     },
+    // Catalog numbers stored in Prog 1–4. Filled after PROG_LIB is defined.
+    slots: [null, null, null, null],
+    lib: { open: false, slot: 1, pick: null },
   };
 
   const el = {
@@ -900,6 +1142,14 @@ html, body {
     indMode: document.getElementById("ind-mode"),
     shiftBtn: document.querySelector('[data-act="shift"]'),
     alphaBtn: document.querySelector('[data-act="alpha"]'),
+    indRow: document.getElementById("ind-row"),
+    indSlots: document.getElementById("ind-slots"),
+    libOverlay: document.getElementById("libOverlay"),
+    libSlots: document.getElementById("libSlots"),
+    libList: document.getElementById("libList"),
+    libStatus: document.getElementById("libStatus"),
+    libBytes: document.getElementById("libBytes"),
+    libStore: document.getElementById("libStore"),
   };
 
   function clearMods() {
@@ -2191,10 +2441,28 @@ html, body {
 
 
 
-  /* -------- PROG lightweight program runner (P2 simultaneous) -------- */
+  /* -------- Program library (slots Prog 1–4) --------
+     Catalog:
+       16 Cosine Formula — name, 49 bytes, and "REG LIN" subtitle are from the
+          tutorial frames. The 49-byte source listing was not readable; this
+          runs the law of cosines (SSS / SAS) and scratches only in M.
+       2  聯立方程 — the solver already on this page (was Prog P2), kept so it
+          can be stored into a slot. 65 is a token count of the steps below,
+          not a figure from the video.
+     fx-50FH II class machines share 680 bytes of program memory.
+  */
+  const PROG_CAP = 680;
+  const SLOT_STORE = "fx50fhii-prog-slots-v1";
   const PROG_LIB = [
     {
-      id: 2, zh: "聯立方程", en: "Simultaneous",
+      id: 2,
+      zh: "聯立方程",
+      en: "Simultaneous",
+      // ?→A:?→B:?→C:?→D:?→E:?→F:(B×F−C×E)÷(A×E−B×D→X◢(C×D−A×F)÷(A×E−B×D→Y
+      // 24 + 21 + 20 one-byte tokens. Not shown as a source listing.
+      bytes: 65,
+      note: "Ax+By+C=0 · Dx+Ey+F=0",
+      tag: "",
       vars: [
         { key: "A", prompt: "A?" },
         { key: "B", prompt: "B?" },
@@ -2205,7 +2473,6 @@ html, body {
       ],
       compute(v) {
         // Ax + By + C = 0, Dx + Ey + F = 0
-        // → Ax + By = −C, Dx + Ey = −F
         const A = v.A, B = v.B, C = v.C, D = v.D, E = v.E, F = v.F;
         const det = A * E - B * D;
         if (det === 0) throw new Err("Math ERROR");
@@ -2218,6 +2485,40 @@ html, body {
         ]};
       },
     },
+    {
+      id: 16,
+      zh: "Cosine Formula",
+      en: "Cosine Formula",
+      bytes: 49,
+      note: "",
+      tag: "REG LIN",
+      vars: [
+        { key: "a" },
+        { key: "b" },
+        { key: "c" },
+      ],
+      compute(v) {
+        // Third input < 0 → included angle (SAS, magnitude in the current angle unit).
+        // Third input ≥ 0 → side opposite the angle (SSS). Scratch memory is M only.
+        const a = v.a, b = v.b, c = v.c;
+        if (![a, b, c].every((n) => typeof n === "number" && isFinite(n))) throw new Err("Math ERROR");
+        if (a === 0 || b === 0) throw new Err("Math ERROR");
+        let result;
+        if (c < 0) {
+          const side2 = a * a + b * b - 2 * a * b * Math.cos(toRadians(-c));
+          if (!isFinite(side2) || side2 < -1e-9) throw new Err("Math ERROR");
+          result = Math.sqrt(Math.max(0, side2));
+        } else {
+          let cosT = (a * a + b * b - c * c) / (2 * a * b);
+          if (cosT > 1 && cosT < 1 + 1e-9) cosT = 1;
+          if (cosT < -1 && cosT > -1 - 1e-9) cosT = -1;
+          if (!isFinite(cosT) || cosT < -1 || cosT > 1) throw new Err("Math ERROR");
+          result = fromRadians(Math.acos(cosT));
+        }
+        state.memory = a * b;
+        return result;
+      },
+    },
   ];
 
   function progById(id) {
@@ -2227,9 +2528,45 @@ html, body {
     return null;
   }
 
+  function defaultSlots() {
+    // Prog 2 keeps the simultaneous-equation program available immediately.
+    return [null, 2, null, null];
+  }
+
+  function loadSlots() {
+    try {
+      const raw = localStorage.getItem(SLOT_STORE);
+      if (!raw) return defaultSlots();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length !== 4) return defaultSlots();
+      return arr.map((n) => (n != null && progById(n) ? n : null));
+    } catch (e) {
+      return defaultSlots();
+    }
+  }
+
+  function saveSlots() {
+    try { localStorage.setItem(SLOT_STORE, JSON.stringify(state.slots)); } catch (e) {}
+  }
+
+  function bytesOf(id) {
+    if (id == null) return 0;
+    const found = progById(id);
+    return found ? found.prog.bytes : 0;
+  }
+
+  state.slots = loadSlots();
+
+  function progSubtitle(p) {
+    if (p.tag) return p.tag + " " + p.bytes + " B";
+    if (p.note) return p.note + " · " + p.bytes + " B";
+    return p.bytes + " B";
+  }
+
   function progResetList(keepIndex) {
     state.prog.phase = "no";
     if (!keepIndex) state.prog.index = -1;
+    state.prog.slot = keepIndex ? state.prog.slot : null;
     state.prog.varIndex = 0;
     state.prog.values = {};
     state.prog.multi = null;
@@ -2242,33 +2579,6 @@ html, body {
     state.result = "";
   }
 
-  /** Parse 1–2 digit Prog No → program id number or throw */
-  function progParseNo() {
-    if (!state.expr.length) throw new Err("Math ERROR");
-    const raw = state.expr.join("");
-    if (!/^\d{1,2}$/.test(raw)) throw new Err("Math ERROR");
-    const n = parseInt(raw, 10);
-    if (!isFinite(n) || n < 1 || n > 99) throw new Err("Math ERROR");
-    return n;
-  }
-
-  function progAcceptNo() {
-    try {
-      const n = progParseNo();
-      const found = progById(n);
-      if (!found) throw new Err("Math ERROR");
-      progStartProgram(found.idx);
-      updateDisplay();
-    } catch (e) {
-      state.menu = "PROG";
-      state.prog.phase = "error";
-      state.prog.errorKind = "no";
-      state.expr = [];
-      state.cursor = 0;
-      setError(e.message || "Math ERROR");
-    }
-  }
-
   function progExit() {
     state.menu = null;
     progResetList(false);
@@ -2278,17 +2588,18 @@ html, body {
   }
 
   function progOpen() {
-    // Leave FMLA cleanly if still open
     if (state.menu === "FMLA") {
       state.menu = null;
       fmlaResetList(false);
     }
+    const keep = (state.justEvaluated && state.result) ? state.result : (formatNumber(state.ans) || "0.");
     state.menu = "PROG";
     state.stoPending = false;
     state.rclPending = false;
     state.stoValue = null;
     state.confirmVar = null;
     progResetList(false);
+    state.result = keep || "0.";
     clearMods();
     updateDisplay();
   }
@@ -2310,6 +2621,33 @@ html, body {
     state.error = null;
     state.justEvaluated = false;
     state.result = "";
+    clearMods();
+  }
+
+  function runSlot(n) {
+    state.prog.slot = n;
+    const cat = state.slots[n - 1];
+    if (cat == null) {
+      state.prog.phase = "empty";
+      state.prog.index = -1;
+      state.prog.errorKind = null;
+      state.error = null;
+      state.expr = [];
+      state.cursor = 0;
+      state.justEvaluated = false;
+      updateDisplay();
+      return;
+    }
+    const found = progById(cat);
+    if (!found) {
+      state.menu = "PROG";
+      state.prog.phase = "error";
+      state.prog.errorKind = "no";
+      setError("Math ERROR");
+      return;
+    }
+    progStartProgram(found.idx);
+    updateDisplay();
   }
 
   function progAcceptVar() {
@@ -2346,6 +2684,7 @@ html, body {
 
   function progRunCompute() {
     const p = progCurrent();
+    const slot = state.prog.slot;
     try {
       const out = p.compute(state.prog.values);
       if (out && typeof out === "object" && out.multi) {
@@ -2356,11 +2695,29 @@ html, body {
         state.result = item.text || formatNumber(item.value);
         state.justEvaluated = true;
         state.error = null;
-        state.history.push({ expr: ["PROG", "P" + p.id], value: item.value });
+        state.history.push({ expr: ["Prog", String(slot)], value: item.value });
         if (state.history.length > 30) state.history.shift();
         state.histIndex = state.history.length;
       } else {
-        throw new Err("Math ERROR");
+        const num = fmlaMathCheck(out);
+        state.ans = num;
+        state.result = formatNumber(num);
+        state.expr = [];
+        state.cursor = 0;
+        state.justEvaluated = true;
+        state.error = null;
+        state.showFraction = false;
+        state.menu = null;
+        state.mode = "COMP";
+        state.prog.phase = "no";
+        state.prog.index = -1;
+        state.prog.slot = null;
+        state.prog.varIndex = 0;
+        state.prog.values = {};
+        state.prog.multi = null;
+        state.history.push({ expr: ["Prog", String(slot)], value: num });
+        if (state.history.length > 30) state.history.shift();
+        state.histIndex = state.history.length;
       }
     } catch (e) {
       state.menu = "PROG";
@@ -2372,6 +2729,14 @@ html, body {
     updateDisplay();
   }
 
+  function progInsertAlpha(act) {
+    const btn = document.querySelector(`[data-act="${act}"]`);
+    if (!btn || !btn.dataset.alpha) return;
+    const a = btn.dataset.alpha;
+    if (a === "econst") insertToken("e");
+    else if (a === "M" || /^[A-FXY]$/.test(a)) insertToken(a);
+  }
+
   function progHandle(act) {
     if (act === "ac" || act === "on") {
       if (act === "on") { state.power = true; }
@@ -2380,8 +2745,9 @@ html, body {
       return true;
     }
     if (act === "prog") {
-      // bare Prog while in PROG returns to Prog No?
+      const keep = formatNumber(state.ans) || "0.";
       progResetList(false);
+      state.result = keep;
       updateDisplay();
       return true;
     }
@@ -2418,23 +2784,20 @@ html, body {
     if (phase === "error") {
       if (act === "del" || act === "eq") {
         state.error = null;
+        const keep = formatNumber(state.ans) || "0.";
         progResetList(false);
+        state.result = keep;
         updateDisplay();
       }
       return true;
     }
 
-    if (phase === "no") {
-      if (act === "eq") {
-        if (state.expr.length) progAcceptNo();
-        return true;
-      }
-      if (act === "del") {
-        if (state.expr.length) {
-          if (state.cursor > 0) {
-            state.expr.splice(state.cursor - 1, 1);
-            state.cursor--;
-          }
+    if (phase === "no" || phase === "empty") {
+      if (act === "del" || (phase === "empty" && act === "eq")) {
+        if (phase === "empty") {
+          const keep = formatNumber(state.ans) || "0.";
+          progResetList(false);
+          state.result = keep;
           updateDisplay();
           return true;
         }
@@ -2442,24 +2805,21 @@ html, body {
         updateDisplay();
         return true;
       }
-      if (act === "left" || act === "right") {
-        if (act === "left" && state.cursor > 0) state.cursor--;
-        if (act === "right" && state.cursor < state.expr.length) state.cursor++;
-        updateDisplay();
-        return true;
-      }
+      if (act === "eq") return true;
       const noMap = {
         "0": "0", "1": "1", "2": "2", "3": "3", "4": "4",
         "5": "5", "6": "6", "7": "7", "8": "8", "9": "9",
       };
       if (noMap[act]) {
-        if (state.expr.length >= 2) return true;
-        insertToken(noMap[act]);
-        // Auto-run on 2 digits (02) or on single digit 1–9 (Casio Prog P#)
-        if (state.expr.length >= 2 || (state.expr.length === 1 && state.expr[0] !== "0")) {
-          progAcceptNo();
-        } else {
-          updateDisplay(); // leading 0 waiting for 2nd digit
+        const n = parseInt(noMap[act], 10);
+        if (n >= 1 && n <= 4) runSlot(n);
+        else {
+          state.menu = "PROG";
+          state.prog.phase = "error";
+          state.prog.errorKind = "no";
+          state.expr = [];
+          state.cursor = 0;
+          setError("Math ERROR");
         }
         return true;
       }
@@ -2469,6 +2829,18 @@ html, body {
     if (phase === "input") {
       if (act === "eq") {
         progAcceptVar();
+        return true;
+      }
+      if (act === "alpha") {
+        state.alpha = !state.alpha;
+        state.shift = false;
+        updateDisplay();
+        return true;
+      }
+      if (state.alpha) {
+        state.alpha = false;
+        progInsertAlpha(act);
+        updateDisplay();
         return true;
       }
       if (act === "del") {
@@ -2487,7 +2859,9 @@ html, body {
           delete state.prog.values[prevKey];
           updateDisplay();
         } else {
+          const keep = formatNumber(state.ans) || "0.";
           progResetList(false);
+          state.result = keep;
           updateDisplay();
         }
         return true;
@@ -2495,6 +2869,8 @@ html, body {
       if (act === "up" || act === "down" || act === "left" || act === "right") {
         if (act === "left" && state.cursor > 0) state.cursor--;
         if (act === "right" && state.cursor < state.expr.length) state.cursor++;
+        if (act === "up") state.cursor = 0;
+        if (act === "down") state.cursor = state.expr.length;
         updateDisplay();
         return true;
       }
@@ -2522,14 +2898,15 @@ html, body {
           state.result = item.text || formatNumber(item.value);
           updateDisplay();
         } else {
-          // after last result: re-run same program inputs
           progStartProgram(state.prog.index);
           updateDisplay();
         }
         return true;
       }
       if (act === "del") {
+        const keep = formatNumber(state.ans) || "0.";
         progResetList(false);
+        state.result = keep;
         updateDisplay();
         return true;
       }
@@ -2539,39 +2916,44 @@ html, body {
     return true;
   }
 
+  function renderSlotIndicators() {
+    if (!el.indSlots) return;
+    const nodes = el.indSlots.querySelectorAll("i");
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("filled", state.slots[i] != null);
+    }
+  }
+
   function progUpdateDisplay() {
     const phase = state.prog.phase;
     const p = progCurrent();
-    const pLabel = p ? ("P" + p.id) : "PROG";
-    el.indMode.textContent = (phase === "input" || phase === "multi") && p ? pLabel : "PROG";
+    const pLabel = state.prog.slot ? ("P" + state.prog.slot) : "PROG";
+    el.indMode.textContent = (phase === "input" || phase === "multi") && state.prog.slot ? pLabel : "PROG";
     el.indMode.classList.add("active");
-    el.lcd.classList.toggle("fmla-menu", phase === "no");
+    el.lcd.classList.remove("fmla-menu");
+    el.lcd.classList.toggle("prog-ask", phase === "input");
+    if (el.indRow) el.indRow.classList.toggle("show-slots", phase === "no");
+    if (phase === "no") renderSlotIndicators();
 
     if (phase === "no") {
-      el.expr.textContent = "Prog";
-      let exprStr = "";
-      for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
-        exprStr += state.expr[i];
-      }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
-      el.result.textContent = state.expr.length ? exprStr : "No?▌";
+      el.expr.textContent = "";
+      el.result.textContent = state.result || formatNumber(state.ans) || "0.";
+      return true;
+    }
+    if (phase === "empty") {
+      el.expr.textContent = pLabel;
+      el.result.textContent = "空白";
       return true;
     }
     if (phase === "error") {
-      if (state.prog.errorKind === "no") {
-        el.expr.textContent = "Prog No?";
-      } else if (p) {
-        el.expr.textContent = pLabel + " " + p.zh;
-      } else {
-        el.expr.textContent = "Prog";
-      }
+      if (p && state.prog.errorKind !== "no") el.expr.textContent = pLabel + " " + p.zh;
+      else el.expr.textContent = "Prog";
       el.result.textContent = state.error || "Math ERROR";
       return true;
     }
     if (phase === "input") {
-      const spec = p.vars[state.prog.varIndex];
-      el.expr.textContent = pLabel + " " + p.zh + " " + spec.prompt;
+      // Real ? prompt: question mark on the left, the value being typed on the right.
+      el.expr.textContent = "?";
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
         if (i === state.cursor) exprStr += "▌";
@@ -2589,6 +2971,139 @@ html, body {
     }
     return false;
   }
+
+  function libClose() {
+    state.lib.open = false;
+    if (el.libOverlay) el.libOverlay.hidden = true;
+  }
+
+  function renderLib() {
+    const slot = state.lib.slot;
+    el.libSlots.innerHTML = "";
+    for (let n = 1; n <= 4; n++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lib-slot" + (n === slot ? " selected" : "");
+      btn.dataset.slot = String(n);
+      const id = state.slots[n - 1];
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.textContent = "Prog " + n;
+      const sub = document.createElement("span");
+      sub.className = "sub";
+      sub.textContent = id == null ? "空白" : String(id);
+      btn.appendChild(pill);
+      btn.appendChild(sub);
+      el.libSlots.appendChild(btn);
+    }
+
+    const storedId = state.slots[slot - 1];
+    const stored = storedId != null ? progById(storedId) : null;
+    if (!stored) {
+      el.libStatus.textContent = "Prog " + slot + " 空白";
+      el.libBytes.textContent = "0 / " + PROG_CAP + " B";
+    } else {
+      el.libStatus.textContent = "Prog " + slot + " 已儲存 · " + stored.prog.zh;
+      el.libBytes.textContent = stored.prog.bytes + " / " + PROG_CAP + " B";
+    }
+
+    el.libList.innerHTML = "";
+    const items = PROG_LIB.slice().sort((a, b) => a.id - b.id);
+    items.forEach((p) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lib-item" + (state.lib.pick === p.id ? " selected" : "");
+      btn.dataset.id = String(p.id);
+      const no = document.createElement("span");
+      no.className = "no";
+      no.textContent = String(p.id);
+      const mid = document.createElement("span");
+      mid.className = "mid";
+      const nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = p.zh;
+      const subl = document.createElement("span");
+      subl.className = "subl";
+      subl.textContent = progSubtitle(p);
+      mid.appendChild(nm);
+      mid.appendChild(subl);
+      const tick = document.createElement("span");
+      tick.className = "tick";
+      tick.textContent = state.lib.pick === p.id ? "✓" : "";
+      btn.appendChild(no);
+      btn.appendChild(mid);
+      btn.appendChild(tick);
+      li.appendChild(btn);
+      el.libList.appendChild(li);
+    });
+
+    if (state.lib.pick == null) {
+      el.libStore.disabled = true;
+      el.libStore.textContent = "請先揀程式";
+    } else {
+      el.libStore.disabled = false;
+      el.libStore.textContent = "存入 Prog " + slot;
+    }
+  }
+
+  function libOpen() {
+    if (!state.power) return;
+    if (state.menu === "FMLA") fmlaExit();
+    if (state.menu === "PROG") progExit();
+    state.stoPending = false;
+    state.rclPending = false;
+    state.stoValue = null;
+    state.confirmVar = null;
+    clearMods();
+    const have = state.slots[state.lib.slot - 1];
+    state.lib.pick = have == null ? null : have;
+    state.lib.open = true;
+    renderLib();
+    el.libOverlay.hidden = false;
+    updateDisplay();
+  }
+
+  function libStore() {
+    if (state.lib.pick == null) return;
+    const next = state.slots.slice();
+    next[state.lib.slot - 1] = state.lib.pick;
+    let used = 0;
+    for (let i = 0; i < next.length; i++) used += bytesOf(next[i]);
+    if (used > PROG_CAP) {
+      el.libStore.disabled = true;
+      el.libStore.textContent = "超過 680 B";
+      return;
+    }
+    state.slots = next;
+    saveSlots();
+    renderLib();
+    renderSlotIndicators();
+  }
+
+  document.getElementById("libLaunch").addEventListener("click", () => {
+    if (!state.power) return;
+    if (state.lib.open) libClose();
+    else libOpen();
+  });
+  document.getElementById("libDone").addEventListener("click", libClose);
+  el.libSlots.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-slot]");
+    if (!btn) return;
+    state.lib.slot = parseInt(btn.dataset.slot, 10);
+    const have = state.slots[state.lib.slot - 1];
+    state.lib.pick = have == null ? null : have;
+    renderLib();
+  });
+  el.libList.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-id]");
+    if (!btn) return;
+    state.lib.pick = parseInt(btn.dataset.id, 10);
+    renderLib();
+  });
+  el.libStore.addEventListener("click", libStore);
+
+
 
 
   function letterFromButton(btn) {
@@ -2844,6 +3359,7 @@ html, body {
 
   function handle(act) {
     if (!state.power && act !== "on") return;
+    if (state.lib.open) return;
 
     if (state.menu === "MODE") {
       clearMods();
@@ -2890,7 +3406,6 @@ html, body {
       updateDisplay();
       return;
     }
-    if (act === "hyp") { state.hyp = !state.hyp; updateDisplay(); return; }
     if (act === "on") {
       if (state.shift) { state.power = false; clearMods(); updateDisplay(); return; }
       state.power = true;
@@ -2904,6 +3419,7 @@ html, body {
     if (state.confirmVar) state.confirmVar = null;
 
     // SHIFT+RCL (=STO) then letter key (ALPHA map, no ALPHA needed): e.g. 8 → SHIFT → RCL → B
+    // Must run before HYP, because C is the red label on the hyp key.
     if (state.stoPending) {
       if (act === "ac") { doAC(); return; }
       if (act === "del") {
@@ -2936,6 +3452,8 @@ html, body {
       }
       return;
     }
+
+    if (act === "hyp") { state.hyp = !state.hyp; updateDisplay(); return; }
 
     if (state.shift && btn && btn.dataset.shift) {
       const s = btn.dataset.shift;
@@ -3148,6 +3666,8 @@ html, body {
   function updateDisplay() {
     el.lcd.classList.toggle("off", !state.power);
     el.lcd.classList.toggle("error", !!state.error);
+    el.lcd.classList.remove("prog-ask");
+    if (el.indRow) el.indRow.classList.remove("show-slots");
     if (state.menu !== "FMLA" && state.menu !== "PROG") el.lcd.classList.remove("fmla-menu");
     el.indShift.classList.toggle("active", state.shift);
     el.indAlpha.classList.toggle("active", state.alpha);
@@ -3218,6 +3738,11 @@ html, body {
     ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
   };
   window.addEventListener("keydown", (e) => {
+    if (state.lib.open) {
+      if (e.key === "Escape") libClose();
+      e.preventDefault();
+      return;
+    }
     if (e.key === "Shift") { handle("shift"); e.preventDefault(); return; }
     const act = keyMap[e.key];
     if (act) { e.preventDefault(); handle(act); }
@@ -3262,6 +3787,59 @@ html, body {
     let threw = false;
     try { p2.compute({ A: 1, B: 1, C: 0, D: 2, E: 2, F: 0 }); } catch (e) { threw = e.message === "Math ERROR"; }
     console.log((threw ? "OK" : "FAIL") + " PROG P2 singular → Math ERROR");
+  })();
+
+  // Cosine Formula (catalog 16): SSS / SAS, Ans reuse, memories A–Y left alone.
+  (function cosineSelfTest() {
+    const snap = {
+      memory: state.memory,
+      ans: state.ans,
+      angle: state.angle,
+      vars: Object.assign({}, state.vars),
+    };
+    function check(label, got, exp, tol) {
+      tol = tol == null ? 1e-9 : tol;
+      const ok = typeof got === "number" && Math.abs(got - exp) < tol;
+      console.log((ok ? "OK" : "FAIL") + " COS " + label + " => " + got + (ok ? "" : " (expected " + exp + ")"));
+      return ok;
+    }
+    try {
+      state.angle = "DEG";
+      ["A", "B", "C", "D", "E", "F", "X", "Y"].forEach((k, i) => { state.vars[k] = i + 1; });
+      state.memory = 9;
+      const p = progById(16).prog;
+      const sss = p.compute({ a: 6, b: 7, c: 5 });
+      check("SSS 6,7,5", sss, 44.415308597192976, 1e-9);
+      console.log((formatNumber(sss) === "44.4153086" ? "OK" : "FAIL") + " COS SSS display " + formatNumber(sss));
+      const letters = ["A", "B", "C", "D", "E", "F", "X", "Y"];
+      const untouched = letters.every((k, i) => state.vars[k] === i + 1);
+      console.log((untouched ? "OK" : "FAIL") + " COS SSS leaves A–Y");
+      console.log((state.memory === 42 ? "OK" : "FAIL") + " COS SSS uses M (a×b) => " + state.memory);
+      const sas = p.compute({ a: 6, b: 9, c: -78 });
+      check("SAS 6,9,-78", sas, 9.723452956212725, 1e-9);
+      console.log((formatNumber(sas) === "9.723452956" ? "OK" : "FAIL") + " COS SAS display " + formatNumber(sas));
+      const still = letters.every((k, i) => state.vars[k] === i + 1);
+      console.log((still ? "OK" : "FAIL") + " COS SAS leaves A–Y");
+      state.ans = sas;
+      const chained = p.compute({ a: state.ans, b: 4, c: 6 });
+      const expectCh = Math.acos((sas * sas + 16 - 36) / (8 * sas)) * 180 / Math.PI;
+      check("Ans,4,6 angle", chained, expectCh, 1e-9);
+      const side = p.compute({ a: 5, b: 8, c: -70 });
+      check("SAS 5,8,-70", side, Math.sqrt(89 - 80 * Math.cos(70 * Math.PI / 180)), 1e-9);
+      state.ans = side;
+      const story = p.compute({ a: state.ans, b: 4, c: 6 });
+      console.log((formatNumber(story) === "48.47504397" ? "OK" : "FAIL") + " COS storyboard Ans,4,6 => " + formatNumber(story));
+      console.log((letters.every((k, i) => state.vars[k] === i + 1) ? "OK" : "FAIL") + " COS storyboard still leaves A–Y");
+      let bad = false;
+      try { p.compute({ a: 1, b: 1, c: 5 }); } catch (e) { bad = e.message === "Math ERROR"; }
+      console.log((bad ? "OK" : "FAIL") + " COS impossible triangle → Math ERROR");
+      console.log((state.slots[1] === 2 ? "OK" : "FAIL") + " COS default Prog 2 is 聯立方程");
+    } finally {
+      state.memory = snap.memory;
+      state.ans = snap.ans;
+      state.angle = snap.angle;
+      state.vars = snap.vars;
+    }
   })();
 
   // FMLA self-tests
@@ -3309,6 +3887,7 @@ html, body {
   // Deep-link: open FMLA menu when URL has #fmla or ?fmla=1 (demo / screenshot)
   try {
     if (/[?&#]fmla(=1)?\b/i.test(location.href)) fmlaOpen();
+    else if (/[?&#]lib(=1)?\b/i.test(location.href)) libOpen();
   } catch (e) {}
 })();
 
