@@ -33,9 +33,9 @@
   --key-maroon: #6e2428;
   --key-maroon-hi: #8a3238;
   --key-replay: #b4b8c0;
-  --shift-col: #c4920c;
-  --alpha-col: #d01818;
-  --blue-lab: #1a56b0;
+  --shift-col: #b8860b;
+  --alpha-col: #c41414;
+  --blue-lab: #154eaa;
   --lab: #f4f4f4;
 }
 
@@ -61,10 +61,10 @@ html, body {
 
 /* Light plastic body, no dark outer rim. Bottom corners are strongly rounded. */
 .calc-shell {
-  width: min(380px, 100%);
+  width: min(332px, 100%);
   background: linear-gradient(180deg, #f6f6f7 0%, #ececee 48%, #e3e4e7 100%);
   border-radius: 26px 26px 52px 52px;
-  padding: 16px 12px 20px;
+  padding: 12px 10px 14px;
   box-shadow:
     0 1px 0 rgba(255,255,255,.9) inset,
     0 -1px 0 rgba(0,0,0,.06) inset,
@@ -87,13 +87,13 @@ html, body {
   background: #c9d3b6;
   border-radius: 3px;
   padding: 6px 10px 7px;
-  min-height: 98px;
+  min-height: 92px;
   box-shadow:
     0 0 0 1px #9aa392,
     0 0 0 8px #f4f5f6,
     0 0 0 9px #cfd2d6,
     inset 0 1px 2px rgba(40,50,30,.12);
-  margin: 2px 6px 2px;
+  margin: 2px 4px 0;
   position: relative;
   overflow: hidden;
 }
@@ -113,9 +113,11 @@ html, body {
   font-family: "DSEG7", "Courier New", monospace;
   font-weight: 700;
   letter-spacing: .04em;
-  font-size: 40px;
+  font-size: 42px;
   line-height: 1;
-  min-height: 44px;
+  min-height: 46px;
+  -webkit-text-stroke: 1.15px #1a2214;
+  paint-order: stroke fill;
 }
 .lcd-indicators {
   display: flex;
@@ -217,7 +219,7 @@ html, body {
 .lib-launch {
   display: flex;
   justify-content: center;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 }
 .lib-pill {
   appearance: none;
@@ -444,31 +446,43 @@ html, body {
 .lib-store:not(:disabled):active { filter: brightness(1.15); }
 
 /* ===== Keys ===== */
-.keys { display: flex; flex-direction: column; gap: 4.5px; }
+.keys { display: flex; flex-direction: column; gap: 2px; }
 
 .row {
   display: grid;
-  gap: 4.5px;
+  gap: 4px;
   align-items: stretch;
 }
 .row-top {
-  grid-template-columns: 1.08fr 1fr 118px 1.2fr 1fr;
-  gap: 4px;
-  margin: 2px 0 0;
+  grid-template-columns: 1.05fr 0.95fr 104px 1.15fr 0.95fr;
+  gap: 2px;
+  margin: 0;
   align-items: center;
-  min-height: 100px;
+  min-height: 92px;
   position: relative;
   z-index: 3;
 }
+.top-groove {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 84px;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.top-slot, .replay-well { position: relative; z-index: 2; }
 .row-4 { grid-template-columns: repeat(4, 1fr); }
 .row-prog {
-  grid-template-columns: 1.15fr 1.15fr 118px 1fr 1fr;
+  grid-template-columns: 1.15fr 1.15fr 104px 1fr 1fr;
   align-items: center;
-  margin-top: -8px;
+  margin-top: -6px;
 }
 .above-prog {
-  grid-template-columns: 1.15fr 1.15fr 118px 1fr 1fr;
-  margin-top: -28px;
+  grid-template-columns: 1.15fr 1.15fr 104px 1fr 1fr;
+  margin-top: -22px;
   position: relative;
   z-index: 2;
 }
@@ -556,19 +570,20 @@ html, body {
 .above {
   display: grid;
   gap: 4.5px;
-  margin-bottom: 1px;
-  min-height: 13px;
+  margin-bottom: 0;
+  min-height: 12px;
   pointer-events: none;
   align-items: end;
 }
-.above.has-stack { min-height: 24px; }
+.above.has-stack { min-height: 22px; }
+.ac-labs { font-size: 9px; }
 .above-4 { grid-template-columns: repeat(4, 1fr); }
 .replay-gap { display: block; min-height: 1px; }
 .above-6 { grid-template-columns: repeat(6, 1fr); }
 .above-5 { grid-template-columns: repeat(5, 1fr); }
 .above span {
   text-align: center;
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 800;
   line-height: 1.05;
   white-space: nowrap;
@@ -603,9 +618,12 @@ html, body {
   border-radius: 0;
   min-height: 36px;
   height: 38px;
+  width: 84%;
+  margin-left: auto;
+  margin-right: auto;
   padding: 2px 4px;
   align-items: center;
-  background: linear-gradient(180deg, #9aa1a9 0%, #747b84 52%, #5e656e 100%);
+  background: linear-gradient(180deg, #a3a9b1 0%, #7c838c 52%, #666d76 100%);
   box-shadow: none;
   filter: drop-shadow(0 2px 0 #585f68) drop-shadow(0 1px 1px rgba(0,0,0,.24));
 }
@@ -613,15 +631,15 @@ html, body {
 .key-pill.key-func,
 .key-pill.key-mode,
 .key-pill.key-on {
-  background: linear-gradient(180deg, #9aa1a9 0%, #747b84 52%, #5e656e 100%);
+  background: linear-gradient(180deg, #a3a9b1 0%, #7c838c 52%, #666d76 100%);
   border-radius: 0;
   min-height: 36px;
   height: 38px;
 }
-.key-shift-mod { clip-path: url(#clip-shift); }
-.key-alpha-mod { clip-path: url(#clip-alpha); height: 40px; margin-top: 6px; }
-.key-mode { clip-path: url(#clip-mode); height: 40px; margin-top: 6px; }
-.key-on { clip-path: url(#clip-on); }
+.key-shift-mod { clip-path: url(#clip-shift); width: 86%; }
+.key-alpha-mod { clip-path: url(#clip-alpha); height: 38px; width: 80%; margin-top: 3px; }
+.key-mode { clip-path: url(#clip-mode); height: 38px; width: 82%; margin-top: 3px; }
+.key-on { clip-path: url(#clip-on); width: 84%; }
 .key-pill:active, .key-pill.pressed {
   transform: translateY(1px);
   filter: drop-shadow(0 1px 0 #5a616a) brightness(.94);
@@ -634,7 +652,11 @@ html, body {
   width: 100%;
   min-width: 0;
 }
-.top-slot .key { width: 100%; }
+.top-slot .key { width: 84%; }
+.top-slot .key-shift-mod { width: 86%; }
+.top-slot .key-alpha-mod { width: 80%; }
+.top-slot .key-mode { width: 82%; }
+.top-slot .key-on { width: 84%; }
 .top-lab {
   font-size: 8.5px;
   font-weight: 800;
@@ -648,20 +670,17 @@ html, body {
 .top-lab.alpha { color: #c02828; }
 .top-lab .setup { color: #b8860b; margin-left: 3px; }
 .replay-well {
-  width: 118px;
-  height: 118px;
-  margin: 0 auto -46px;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto -40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eceef1;
+  background: #cfd3d8;
   box-shadow:
-    inset 0 0 0 3px #9ea3aa,
-    inset 0 4px 6px rgba(0,0,0,.32),
-    inset 0 -2px 3px rgba(255,255,255,.9),
-    0 0 0 1px #d0d3d8,
-    0 1px 0 #fff;
+    inset 0 0 0 2px #9aa0a8,
+    inset 0 2px 4px rgba(0,0,0,.26);
   justify-self: center;
   align-self: start;
   position: relative;
@@ -685,8 +704,8 @@ html, body {
     0 2px 0 #b85a10,
     0 1px 0 rgba(255,255,255,.5) inset,
     0 -1px 0 rgba(0,0,0,.14) inset;
-  min-height: 32px;
-  border-radius: 999px;
+  min-height: 36px;
+  border-radius: 16px;
   padding: 6px 2px 5px;
   align-items: center;
 }
@@ -696,8 +715,8 @@ html, body {
   background:
     linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
     linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 50px;
+  border-radius: 13px;
   box-shadow:
     0 2px 0 #050506,
     0 1px 0 rgba(255,255,255,.22) inset;
@@ -708,8 +727,8 @@ html, body {
   background:
     linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
     linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 50px;
+  border-radius: 13px;
 }
 .key-op .lab { font-size: 16px; font-weight: 800; }
 
@@ -721,8 +740,8 @@ html, body {
   box-shadow:
     0 2px 0 #050506,
     0 1px 0 rgba(255,255,255,.22) inset;
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 50px;
+  border-radius: 13px;
 }
 .key-maroon .lab { font-size: 12px; font-weight: 800; color: #e23b3b; }
 
@@ -730,8 +749,8 @@ html, body {
   background:
     linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
     linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 50px;
+  border-radius: 13px;
   box-shadow:
     0 2px 0 #050506,
     0 1px 0 rgba(255,255,255,.18) inset;
@@ -739,8 +758,8 @@ html, body {
 .key-exe .lab { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
 
 .key-func {
-  min-height: 30px;
-  border-radius: 999px;
+  min-height: 40px;
+  border-radius: 14px;
   padding: 4px 2px 5px;
   align-items: center;
   background:
@@ -752,9 +771,23 @@ html, body {
     0 -1px 2px rgba(0,0,0,.35) inset;
 }
 .key-func .lab { font-size: 11px; font-weight: 800; }
+.conjg-line {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin: -1px 0 1px;
+  pointer-events: none;
+}
+.conjg-line span {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--shift-col);
+  line-height: 1;
+}
 .key-ans {
-  min-height: 40px;
-  border-radius: 11px;
+  min-height: 50px;
+  border-radius: 13px;
   background:
     linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
     linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
@@ -764,18 +797,15 @@ html, body {
 /* Large circular REPLAY pad */
 .replay {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   margin: 0 auto;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 36% 28%, rgba(255,255,255,.18), transparent 40%),
-    linear-gradient(165deg, #7c828a, #5c626a 52%, #4a5058);
+  background: linear-gradient(180deg, #9aa0a8, #7d838b 55%, #6c727a);
   box-shadow:
-    0 3px 0 #555b63,
-    0 1px 0 rgba(255,255,255,.45) inset,
-    0 -3px 5px rgba(0,0,0,.22) inset,
-    0 0 0 1px #6e747c;
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -2px 3px rgba(0,0,0,.16),
+    0 1px 1px rgba(0,0,0,.18);
   overflow: hidden;
   justify-self: center;
   align-self: center;
@@ -862,23 +892,24 @@ html, body {
   .calc-shell { padding: 12px 8px 16px; border-radius: 20px 20px 40px 40px; }
   .calc { padding: 0; }
   .key { min-height: 30px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; border-radius: 10px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 44px; border-radius: 12px; }
   .key .lab { font-size: 10px; }
   .key-num .lab, .key-op .lab { font-size: 14px; }
   .lcd-expr { font-size: 16px; min-height: 22px; }
   .lcd-result { font-size: 21px; }
   .above span, .blue-labs span { font-size: 7.5px; }
   .row, .keys, .above { gap: 3.5px; }
-  .key-orange { border-radius: 999px; min-height: 30px; }
-  .replay { width: 80px; height: 80px; }
-  .replay-well { width: 100px; height: 100px; margin-bottom: -36px; }
-  .row-top { grid-template-columns: 1fr 1fr 100px 1.15fr 0.95fr; min-height: 100px; }
+  .key-orange { border-radius: 14px; min-height: 32px; }
+  .key-func { min-height: 36px; border-radius: 12px; }
+  .replay { width: 82px; height: 82px; }
+  .replay-well { width: 100px; height: 100px; margin-bottom: -32px; }
+  .row-top { grid-template-columns: 1fr 1fr 100px 1.15fr 0.95fr; min-height: 86px; }
   .row-prog, .above-prog { grid-template-columns: 1.1fr 1.1fr 100px 1fr 1fr; }
-  .lcd-result.seg { font-size: 34px; }
+  .lcd-result.seg { font-size: 36px; }
 }
 @media (min-width: 480px) {
-  .calc-shell { width: 400px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 42px; }
+  .calc-shell { width: 348px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 52px; }
 }
   </style>
 </head>
@@ -886,16 +917,16 @@ html, body {
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <defs>
       <clipPath id="clip-shift" clipPathUnits="objectBoundingBox">
-        <path d="M0.18,0.05 C0.04,0.08 0.00,0.28 0.00,0.50 C0.00,0.74 0.06,0.95 0.20,0.97 L0.84,0.94 Q0.72,0.50 0.86,0.06 L0.24,0.03 Z"/>
+        <path d="M0.28,0.02 C0.08,0.02 0.00,0.22 0.00,0.50 C0.00,0.80 0.10,0.98 0.30,0.99 C0.52,1.00 0.70,0.96 0.82,0.86 Q0.68,0.50 0.84,0.14 C0.72,0.02 0.50,0.00 0.28,0.02 Z"/>
       </clipPath>
       <clipPath id="clip-alpha" clipPathUnits="objectBoundingBox">
-        <path d="M0.16,0.08 C0.03,0.12 0.00,0.32 0.01,0.54 C0.02,0.78 0.08,0.97 0.24,0.99 L0.78,0.94 Q0.64,0.50 0.80,0.06 C0.58,0.02 0.30,0.04 0.16,0.08 Z"/>
+        <path d="M0.26,0.04 C0.06,0.08 0.00,0.28 0.02,0.54 C0.04,0.82 0.14,0.99 0.34,0.99 C0.54,0.99 0.70,0.94 0.80,0.82 Q0.64,0.50 0.82,0.16 C0.68,0.02 0.46,0.00 0.26,0.04 Z"/>
       </clipPath>
       <clipPath id="clip-mode" clipPathUnits="objectBoundingBox">
-        <path d="M0.84,0.08 C0.97,0.12 1.00,0.32 0.99,0.54 C0.98,0.78 0.92,0.97 0.76,0.99 L0.22,0.94 Q0.36,0.50 0.20,0.06 C0.42,0.02 0.70,0.04 0.84,0.08 Z"/>
+        <path d="M0.74,0.04 C0.94,0.08 1.00,0.28 0.98,0.54 C0.96,0.82 0.86,0.99 0.66,0.99 C0.46,0.99 0.30,0.94 0.20,0.82 Q0.36,0.50 0.18,0.16 C0.32,0.02 0.54,0.00 0.74,0.04 Z"/>
       </clipPath>
       <clipPath id="clip-on" clipPathUnits="objectBoundingBox">
-        <path d="M0.82,0.05 C0.96,0.08 1.00,0.28 1.00,0.50 C1.00,0.74 0.94,0.95 0.80,0.97 L0.16,0.94 Q0.28,0.50 0.14,0.06 L0.76,0.03 Z"/>
+        <path d="M0.72,0.02 C0.92,0.02 1.00,0.22 1.00,0.50 C1.00,0.80 0.90,0.98 0.70,0.99 C0.48,1.00 0.30,0.96 0.18,0.86 Q0.32,0.50 0.16,0.14 C0.28,0.02 0.50,0.00 0.72,0.02 Z"/>
       </clipPath>
     </defs>
   </svg>
@@ -931,6 +962,9 @@ html, body {
       <div class="keys" id="keys">
         <!-- Top: SHIFT ALPHA | REPLAY | MODE SETUP ON -->
         <div class="row row-top">
+          <svg class="top-groove" viewBox="0 0 330 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 36 C 40 58, 88 64, 120 48 C 142 36, 188 36, 210 48 C 242 64, 290 58, 324 36" fill="none" stroke="#c2c6cd" stroke-width="2"/>
+          </svg>
           <div class="top-slot">
             <span class="top-lab shift">SHIFT</span>
             <button type="button" class="key key-pill key-shift-mod" data-act="shift" aria-label="SHIFT"></button>
@@ -1033,9 +1067,10 @@ html, body {
           <span class="split"><span>←</span><span class="alpha">i</span></span>
           <span>%</span>
           <span class="split"><span>Abs</span><span class="alpha">X</span></span>
-          <span class="stack"><span class="split"><span>;</span><span class="alpha">Y</span></span><span>Conjg</span></span>
+          <span class="split"><span>;</span><span class="alpha">Y</span></span>
           <span class="split"><span>M−</span><span class="alpha">M</span></span>
         </div>
+        <div class="conjg-line" aria-hidden="true"><span></span><span></span><span></span><span></span><span>Conjg</span><span></span></div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="rcl"
             data-shift="sto" data-shift-lab="STO"><span class="lab">RCL</span></button>
@@ -1059,7 +1094,7 @@ html, body {
           <span class="dim"></span>
           <span class="split"><span>Larg</span><span>CLR</span></span>
           <span>INS</span>
-          <span class="stack"><span><span class="blue">DT</span> <span class="blue">CL</span></span><span>OFF</span></span>
+          <span class="stack ac-labs"><span><span class="blue">DT</span> <span class="blue">CL</span></span><span>OFF</span></span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="7"><span class="lab">7</span></button>
