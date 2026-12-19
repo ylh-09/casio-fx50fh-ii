@@ -13,7 +13,7 @@
   --face-hi: #e8ebf0;
   --face-mid: #d0d4db;
   --face-lo: #a4a9b2;
-  --lcd-bg: #9aa88a;
+  --lcd-bg: #b7c9a6;
   --lcd-ink: #1a2214;
   --lcd-dim: #6a7858;
   --key-dark: #4a4e55;
@@ -52,58 +52,40 @@ html, body {
   gap: 14px;
 }
 
-/* Black plastic shell — thicker visible rim */
+/* Light plastic body, no dark outer rim. Bottom corners are strongly rounded. */
 .calc-shell {
   width: min(380px, 100%);
-  background:
-    linear-gradient(180deg, #3a3c40 0%, var(--shell-hi) 8%, var(--shell) 55%, var(--shell-edge) 100%);
-  border-radius: 20px 20px 34px 34px;
-  padding: 12px 11px 16px;
+  background: linear-gradient(180deg, #f6f6f7 0%, #ececee 48%, #e3e4e7 100%);
+  border-radius: 26px 26px 52px 52px;
+  padding: 16px 12px 20px;
   box-shadow:
-    0 1px 0 rgba(255,255,255,.18) inset,
-    0 -2px 4px rgba(0,0,0,.45) inset,
-    0 24px 52px rgba(0,0,0,.58),
-    0 3px 0 #000;
-  border: 1px solid #050505;
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 -1px 0 rgba(0,0,0,.06) inset,
+    0 18px 36px rgba(0,0,0,.38);
+  border: 1px solid #d7d8dc;
 }
 
-/* Brushed silver faceplate */
 .calc {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.045) 0 1px,
-      transparent 1px 3px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0,0,0,.03) 0 1px,
-      transparent 1px 4px
-    ),
-    linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 28%, var(--face) 62%, var(--face-lo) 100%);
-  border-radius: 12px 12px 24px 24px;
-  padding: 10px 9px 11px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.65) inset,
-    0 -1px 0 rgba(0,0,0,.14) inset,
-    0 2px 8px rgba(0,0,0,.22);
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
   user-select: none;
   position: relative;
-  border: 1px solid rgba(0,0,0,.12);
+  border: none;
 }
 
 /* ===== LCD — green-grey, black frame + silver bezel ===== */
 .lcd {
-  background: linear-gradient(180deg, #b0be9e, var(--lcd-bg) 40%, #8e9c7c);
+  background: linear-gradient(180deg, #c9d8b8, var(--lcd-bg) 42%, #a9be98);
   border-radius: 3px;
   padding: 6px 9px 7px;
   min-height: 72px;
   box-shadow:
-    0 0 0 2px #1e1e1e,
-    0 0 0 4px #9aa0a8,
-    0 0 0 5px #6a7078,
-    0 3px 7px rgba(0,0,0,.38) inset;
-  margin: 0 1px 9px;
+    0 0 0 1.5px #2c3128,
+    0 0 0 3px #e4e5e8,
+    0 2px 5px rgba(0,0,0,.16) inset;
+  margin: 0 1px 10px;
   position: relative;
   overflow: hidden;
 }
@@ -203,33 +185,63 @@ html, body {
   font-weight: 800;
 }
 
-/* Dark pill at the top of the body, centred above the LCD */
+/* Glossy 程式庫 pill: gold hamburger, label, chevron */
 .lib-launch {
   display: flex;
   justify-content: center;
-  margin: 2px 0 10px;
+  margin: 0 0 12px;
 }
 .lib-pill {
   appearance: none;
   border: none;
   cursor: pointer;
-  color: #f4f4f5;
-  background: linear-gradient(180deg, #3a3c40 0%, #1a1c20 45%, #0c0d0f 100%);
+  color: #f7f7f8;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #4a4d53 0%, #2a2c31 46%, #16171a 100%);
   border-radius: 999px;
-  min-width: 92px;
-  height: 22px;
-  padding: 0 18px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
+  min-width: 176px;
+  height: 30px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
   box-shadow:
-    0 0 0 1.5px #f3f4f6,
-    0 0 0 2.5px #7d828a,
-    0 1px 0 rgba(255,255,255,.28) inset,
-    0 -1px 2px rgba(0,0,0,.55) inset;
+    0 1px 0 rgba(255,255,255,.35) inset,
+    0 -1px 2px rgba(0,0,0,.45) inset,
+    0 2px 4px rgba(0,0,0,.28);
 }
-.lib-pill:active { transform: translateY(1px); filter: brightness(1.12); }
+.lib-pill .txt {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+.lib-pill .ham {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5px;
+  width: 13px;
+}
+.lib-pill .ham i {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: #e0b423;
+  font-style: normal;
+}
+.lib-pill .chev {
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid #ececef;
+  border-bottom: 1.6px solid #ececef;
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+.lib-pill:active { transform: translateY(1px); filter: brightness(1.1); }
 
 /* Library replaces the calculator face (same body, not a dialog) */
 .lib-screen {
@@ -237,7 +249,7 @@ html, body {
   inset: 0;
   z-index: 5;
   border-radius: inherit;
-  background: #f5f5f7;
+  background: linear-gradient(180deg, #f6f6f7 0%, #ececee 100%);
   color: #1c1c1c;
   display: flex;
   flex-direction: column;
@@ -265,54 +277,61 @@ html, body {
   color: #161616;
 }
 .lib-done {
-  border: 1px solid #d0d0d4;
-  background: #fff;
-  color: #222;
-  border-radius: 10px;
-  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: #3a3a3e;
+  border-radius: 8px;
+  padding: 4px 2px;
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
-.lib-done:active { background: #f0f0f2; }
+.lib-done:active { color: #111; }
 .lib-slots {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 4px;
+  background: #e4e5e8;
+  border-radius: 16px;
+  padding: 4px;
 }
 .lib-slot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  background: none;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
   border: none;
-  padding: 0;
+  border-radius: 12px;
+  padding: 7px 2px 6px;
   cursor: pointer;
-  color: #222;
+  color: #2a2a2e;
+  min-height: 46px;
 }
 .lib-slot .pill {
-  width: 100%;
+  width: auto;
   text-align: center;
-  border-radius: 999px;
-  background: #e4e4e7;
-  color: #222;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
   font-weight: 800;
   font-size: 12.5px;
   line-height: 1;
-  padding: 9px 0;
+  padding: 0;
 }
-.lib-slot.selected .pill {
-  background: #161616;
+.lib-slot.selected {
+  background: #2c2e33;
   color: #fff;
 }
+.lib-slot.selected .pill { color: #fff; }
 .lib-slot .sub {
   font-size: 12px;
   font-weight: 700;
   color: #6a6a70;
-  min-height: 16px;
+  min-height: 14px;
 }
-.lib-slot.selected .sub { color: #111; }
+.lib-slot.selected .sub { color: #f2f2f4; }
 .lib-status {
   display: flex;
   justify-content: space-between;
@@ -355,19 +374,23 @@ html, body {
   cursor: pointer;
   color: #1c1c1c;
 }
-.lib-item.selected { background: #e7efc4; }
+.lib-item.selected { background: #fff4c4; }
 .lib-item .no {
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: #ececee;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   font-size: 13px;
+  color: #333;
 }
-.lib-item.selected .no { background: #d5e29a; }
+.lib-item.selected .no {
+  background: #f08a1a;
+  color: #1a1208;
+}
 .lib-item .mid { display: flex; flex-direction: column; min-width: 0; }
 .lib-item .nm { font-weight: 800; font-size: 15px; line-height: 1.2; display: block; }
 .lib-item .subl { font-size: 12px; color: #5c6570; margin-top: 2px; font-weight: 600; display: block; }
@@ -401,7 +424,7 @@ html, body {
   align-items: stretch;
 }
 .row-top {
-  grid-template-columns: 1fr 1fr 70px 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1fr 78px 1.15fr 0.85fr;
   gap: 4.5px;
   margin-bottom: 3px;
   align-items: center;
@@ -430,16 +453,16 @@ html, body {
 .key {
   position: relative;
   border: none;
-  border-radius: 5px;
+  border-radius: 10px;
   min-height: 34px;
   padding: 10px 2px 4px;
   cursor: pointer;
-  background: linear-gradient(180deg, var(--key-dark-hi), var(--key-dark));
+  background: linear-gradient(180deg, #4e525a, #3a3e45);
   color: var(--lab);
   box-shadow:
-    0 2.5px 0 #1e2024,
-    0 1px 0 rgba(255,255,255,.16) inset,
-    0 -1px 0 rgba(0,0,0,.2) inset;
+    0 2px 0 #2a2d32,
+    0 1px 0 rgba(255,255,255,.18) inset,
+    0 -1px 0 rgba(0,0,0,.18) inset;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -516,19 +539,25 @@ html, body {
 }
 .above span.dim { opacity: .0; }
 
-/* Top pill keys — flatter ovals */
+/* Top keys — small gray ovals */
 .key-pill {
   border-radius: 999px;
   min-height: 24px;
   height: 26px;
   padding: 2px 4px;
   align-items: center;
-  background: linear-gradient(180deg, #5a5e66, #3e4248);
+  background: linear-gradient(180deg, #8d9198, #6e737b);
   box-shadow:
-    0 2px 0 #1a1c20,
-    0 1px 0 rgba(255,255,255,.2) inset;
+    0 2px 0 #555a62,
+    0 1px 0 rgba(255,255,255,.28) inset;
 }
-.key-pill .lab { font-size: 8.5px; letter-spacing: .03em; font-weight: 800; }
+.key-pill .lab { font-size: 8.5px; letter-spacing: .03em; font-weight: 800; color: #f4f4f5; }
+.key-pill.key-func {
+  background: linear-gradient(180deg, #8d9198, #6e737b);
+  border-radius: 999px;
+  min-height: 24px;
+  height: 26px;
+}
 .key-shift-mod .lab { color: #e8b820; font-weight: 800; }
 .key-alpha-mod .lab { color: #e04848; font-weight: 800; }
 .key-shift-mod.active-mod,
@@ -540,77 +569,80 @@ html, body {
 
 /* Prog / FMLA — bright orange, rounded oval */
 .key-orange {
-  background: linear-gradient(180deg, var(--key-orange-hi), var(--key-orange) 55%, #d06010);
+  background: linear-gradient(180deg, #ff9a3c, #f07818 58%, #e06810);
   box-shadow:
-    0 2.5px 0 #7a3010,
-    0 1px 0 rgba(255,255,255,.35) inset,
-    0 -1px 0 rgba(0,0,0,.15) inset;
+    0 2px 0 #b85a10,
+    0 1px 0 rgba(255,255,255,.4) inset,
+    0 -1px 0 rgba(0,0,0,.12) inset;
   min-height: 32px;
-  border-radius: 16px;
+  border-radius: 999px;
   padding: 6px 2px 5px;
   align-items: center;
 }
 .key-orange .lab { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: .02em; }
 
 .key-num {
-  background: linear-gradient(180deg, var(--key-num-hi), var(--key-num));
-  min-height: 40px;
-  border-radius: 6px;
+  background: linear-gradient(180deg, #2a2c31, #121316);
+  min-height: 42px;
+  border-radius: 12px;
   box-shadow:
-    0 2.5px 0 #050506,
-    0 1px 0 rgba(255,255,255,.1) inset;
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.12) inset;
 }
 .key-num .lab { font-size: 16px; font-weight: 800; }
 
 .key-op {
-  background: linear-gradient(180deg, #3a3e44, var(--key-op));
-  min-height: 40px;
+  background: linear-gradient(180deg, #2c2f35, #16181c);
+  min-height: 42px;
+  border-radius: 12px;
 }
 .key-op .lab { font-size: 16px; font-weight: 800; }
 
-/* DEL / AC — black face, red legend */
+/* DEL / AC — dark maroon, matching the video body */
 .key-maroon {
-  background: linear-gradient(180deg, #2a2c30, #0e0f12);
+  background: linear-gradient(180deg, #8a3a40, #5c2428);
   box-shadow:
-    0 2.5px 0 #000,
-    0 1px 0 rgba(255,255,255,.1) inset;
-  min-height: 40px;
+    0 2px 0 #3a1418,
+    0 1px 0 rgba(255,255,255,.16) inset;
+  min-height: 42px;
+  border-radius: 12px;
 }
-.key-maroon .lab { font-size: 12px; font-weight: 800; color: #e04848; }
+.key-maroon .lab { font-size: 12px; font-weight: 800; color: #ffd0d2; }
 
 .key-exe {
-  background: linear-gradient(180deg, #2e3036, #0e0f12);
-  min-height: 40px;
+  background: linear-gradient(180deg, #2a2c31, #101114);
+  min-height: 42px;
+  border-radius: 12px;
   box-shadow:
-    0 2.5px 0 #000,
+    0 2px 0 #050506,
     0 1px 0 rgba(255,255,255,.12) inset;
 }
 .key-exe .lab { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
 
 .key-func {
   min-height: 32px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #585c64, #45494f);
+  border-radius: 9px;
+  background: linear-gradient(180deg, #4a4e56, #34383f);
 }
 .key-func .lab { font-size: 10.5px; }
-.key-ans { min-height: 40px; background: linear-gradient(180deg, #3a3e44, var(--key-op)); }
+.key-ans { min-height: 42px; border-radius: 12px; background: linear-gradient(180deg, #2c2f35, #16181c); }
 .key-ans .lab { font-size: 12px; }
 
-/* Circular REPLAY pad — silver-grey plastic */
+/* Large circular REPLAY pad */
 .replay {
   position: relative;
-  width: 66px;
-  height: 66px;
+  width: 72px;
+  height: 72px;
   margin: 0 auto;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 28%, rgba(255,255,255,.45), transparent 45%),
-    linear-gradient(160deg, #e0e4ec, var(--key-replay) 42%, #8a8e98);
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.38), transparent 46%),
+    linear-gradient(160deg, #c5c8ce, #9aa0a8 48%, #7e848c);
   box-shadow:
-    0 3px 0 #4a4e56,
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 -2px 3px rgba(0,0,0,.22) inset,
-    0 0 0 1px #6a6e76;
+    0 3px 0 #6a7078,
+    0 1px 0 rgba(255,255,255,.55) inset,
+    0 -2px 3px rgba(0,0,0,.18) inset,
+    0 0 0 1px #8b9098;
   overflow: hidden;
   justify-self: center;
   align-self: center;
@@ -693,18 +725,9 @@ html, body {
   z-index: 2;
 }
 
-.disclaimer {
-  max-width: 400px;
-  font-size: 11px;
-  line-height: 1.45;
-  color: #8a9098;
-  text-align: center;
-  padding: 0 8px;
-}
-
 @media (max-width: 380px) {
-  .calc-shell { padding: 9px 8px 13px; border-radius: 16px 16px 28px 28px; }
-  .calc { padding: 7px 6px 9px; }
+  .calc-shell { padding: 12px 8px 16px; border-radius: 20px 20px 40px 40px; }
+  .calc { padding: 0; }
   .key { min-height: 30px; }
   .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; }
   .key .lab { font-size: 10px; }
@@ -713,9 +736,9 @@ html, body {
   .lcd-result { font-size: 21px; }
   .above span, .blue-labs span { font-size: 6.5px; }
   .row, .keys, .above { gap: 3.5px; }
-  .key-orange { border-radius: 14px; min-height: 30px; }
-  .replay { width: 58px; height: 58px; }
-  .row-top { grid-template-columns: 1fr 1fr 60px 1.15fr 0.85fr; }
+  .key-orange { border-radius: 999px; min-height: 30px; }
+  .replay { width: 60px; height: 60px; }
+  .row-top { grid-template-columns: 1fr 1fr 64px 1.15fr 0.85fr; }
 }
 @media (min-width: 480px) {
   .calc-shell { width: 400px; }
@@ -729,7 +752,11 @@ html, body {
     <div class="calc" id="calc" role="application" aria-label="fx-50FH II style calculator">
       <div id="calcFace">
       <div class="lib-launch">
-        <button type="button" id="libLaunch" class="lib-pill" aria-haspopup="dialog" aria-controls="libOverlay">程式庫</button>
+        <button type="button" id="libLaunch" class="lib-pill" aria-haspopup="dialog" aria-controls="libOverlay">
+          <span class="ham" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="txt">程式庫</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
       </div>
 
       <div class="lcd" id="lcd">
@@ -949,10 +976,6 @@ html, body {
       </div>
     </div>
     </div>
-
-    <p class="disclaimer">
-      教育用「fx-50FH II style」網頁複製品，非 Casio 官方產品／商標授權。僅供學習與練習。外觀仿照實機佈局；離線可用（file://）。
-    </p>
   </div>
   <script>
 
