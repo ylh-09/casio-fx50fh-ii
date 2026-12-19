@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>fx-50FH II style — 教育用網頁計數機</title>
   <style>
+@font-face {
+  font-family: "DSEG7";
+  src: url(data:font/woff2;base64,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) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --shell: #121314;
   --shell-hi: #2a2c30;
@@ -13,7 +20,7 @@
   --face-hi: #e8ebf0;
   --face-mid: #d0d4db;
   --face-lo: #a4a9b2;
-  --lcd-bg: #9aa88a;
+  --lcd-bg: #b7c9a6;
   --lcd-ink: #1a2214;
   --lcd-dim: #6a7858;
   --key-dark: #4a4e55;
@@ -26,11 +33,9 @@
   --key-maroon: #6e2428;
   --key-maroon-hi: #8a3238;
   --key-replay: #b4b8c0;
-  --shift-col: #d4a010;
-  --alpha-col: #c02828;
-  --blue-lab: #1a5aa8;
-  --hkeaa: #c81818;
-  --super-fx: #2a6ab8;
+  --shift-col: #b8860b;
+  --alpha-col: #c41414;
+  --blue-lab: #154eaa;
   --lab: #f4f4f4;
 }
 
@@ -39,7 +44,7 @@
 html, body {
   min-height: 100%;
   background: linear-gradient(165deg, #2a2c30 0%, #121416 100%);
-  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
   color: #eee;
   -webkit-tap-highlight-color: transparent;
 }
@@ -54,176 +59,69 @@ html, body {
   gap: 14px;
 }
 
-/* Black plastic shell — thicker visible rim */
+/* Light plastic body, no dark outer rim. Bottom corners are strongly rounded. */
 .calc-shell {
-  width: min(380px, 100%);
-  background:
-    linear-gradient(180deg, #3a3c40 0%, var(--shell-hi) 8%, var(--shell) 55%, var(--shell-edge) 100%);
-  border-radius: 20px 20px 34px 34px;
-  padding: 12px 11px 16px;
+  width: min(332px, 100%);
+  background: linear-gradient(180deg, #f6f6f7 0%, #ececee 48%, #e3e4e7 100%);
+  border-radius: 26px 26px 52px 52px;
+  padding: 12px 10px 14px;
   box-shadow:
-    0 1px 0 rgba(255,255,255,.18) inset,
-    0 -2px 4px rgba(0,0,0,.45) inset,
-    0 24px 52px rgba(0,0,0,.58),
-    0 3px 0 #000;
-  border: 1px solid #050505;
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 -1px 0 rgba(0,0,0,.06) inset,
+    0 18px 36px rgba(0,0,0,.38);
+  border: 1px solid #d7d8dc;
 }
 
-/* Brushed silver faceplate */
 .calc {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.045) 0 1px,
-      transparent 1px 3px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0,0,0,.03) 0 1px,
-      transparent 1px 4px
-    ),
-    linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 28%, var(--face) 62%, var(--face-lo) 100%);
-  border-radius: 12px 12px 24px 24px;
-  padding: 9px 9px 11px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.65) inset,
-    0 -1px 0 rgba(0,0,0,.14) inset,
-    0 2px 8px rgba(0,0,0,.22);
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
   user-select: none;
   position: relative;
-  border: 1px solid rgba(0,0,0,.12);
-}
-
-/* ===== Brand / solar ===== */
-.brand-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 8px;
-  padding: 1px 3px 2px;
-}
-
-.brand-block { color: #111; }
-.brand {
-  display: block;
-  font-weight: 900;
-  letter-spacing: .18em;
-  font-size: 14.5px;
-  line-height: 1.05;
-  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
-  text-transform: uppercase;
-}
-.model {
-  display: block;
-  font-size: 11.5px;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: .01em;
-  margin-top: 2px;
-  color: #1a1a1a;
-  font-family: Georgia, "Times New Roman", Times, serif;
-}
-
-/* Solar cell — bronze/brown segmented panel */
-.solar {
-  width: 62px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 2px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%),
-    repeating-linear-gradient(
-      90deg,
-      #4a3020 0 13px,
-      #2a1a10 13px 14px,
-      #3a2418 14px 27px,
-      #1e140c 27px 28px,
-      #453020 28px 41px,
-      #24180e 41px 42px,
-      #3e281c 42px 55px,
-      #1a120a 55px 56px,
-      #382418 56px 62px
-    );
-  border: 1px solid #1a1008;
-  box-shadow:
-    0 0 0 1px #7a7068,
-    0 1px 2px rgba(0,0,0,.4) inset,
-    0 1px 0 rgba(255,255,255,.25);
-}
-
-/* H.K.E.A.A. — five vertical orange/red ticks + red text; SUPER-FX PLUS blue */
-.approve-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 1px 3px 7px;
-  flex-wrap: nowrap;
-}
-.approve-dots {
-  display: inline-flex;
-  gap: 2.5px;
-  align-items: center;
-  flex-shrink: 0;
-}
-.approve-dots i {
-  display: block;
-  width: 3.5px;
-  height: 8px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #f07828, #d02818);
-  box-shadow: 0 0.5px 0 rgba(0,0,0,.25);
-  font-style: normal;
-}
-.approve-text {
-  color: var(--hkeaa);
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: .05em;
-  white-space: nowrap;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.super-fx {
-  margin-left: auto;
-  font-size: 8.5px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: .05em;
-  color: var(--super-fx);
-  text-transform: uppercase;
-  font-family: Arial, Helvetica, sans-serif;
-  white-space: nowrap;
+  border: none;
 }
 
 /* ===== LCD — green-grey, black frame + silver bezel ===== */
 .lcd {
-  background: linear-gradient(180deg, #b0be9e, var(--lcd-bg) 40%, #8e9c7c);
+  background: #c9d3b6;
   border-radius: 3px;
-  padding: 6px 9px 7px;
-  min-height: 72px;
+  padding: 6px 10px 7px;
+  min-height: 92px;
   box-shadow:
-    0 0 0 2px #1e1e1e,
-    0 0 0 4px #9aa0a8,
-    0 0 0 5px #6a7078,
-    0 3px 7px rgba(0,0,0,.38) inset;
-  margin: 0 1px 9px;
+    0 0 0 1px #9aa392,
+    0 0 0 8px #f4f5f6,
+    0 0 0 9px #cfd2d6,
+    inset 0 1px 2px rgba(40,50,30,.12);
+  margin: 2px 4px 0;
   position: relative;
   overflow: hidden;
 }
-.lcd::before {
-  content: "";
+.lcd-bar {
+  display: none;
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,.035) 2px,
-    rgba(0,0,0,.035) 3px
-  );
-  pointer-events: none;
+  left: 14px;
+  top: 30px;
+  width: 7px;
+  height: 42px;
+  background: #1c2418;
+  border-radius: 1px;
+  z-index: 2;
+}
+.lcd.idle .lcd-bar { display: block; }
+.lcd-result.seg {
+  font-family: "DSEG7", "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: .04em;
+  font-size: 42px;
+  line-height: 1;
+  min-height: 46px;
+  -webkit-text-stroke: 1.15px #1a2214;
+  paint-order: stroke fill;
 }
 .lcd-indicators {
   display: flex;
+  justify-content: space-between;
   gap: 7px;
   min-height: 12px;
   font-family: "Courier New", Consolas, monospace;
@@ -234,12 +132,23 @@ html, body {
   position: relative;
   z-index: 1;
 }
-.ind { opacity: .22; }
+.ind { opacity: 0; }
 .ind.active { opacity: 1; color: var(--lcd-ink); }
-.ind-box.active {
-  outline: 1px solid var(--lcd-ink);
-  outline-offset: 1px;
-  padding: 0 1px;
+#ind-angle.active {
+  opacity: 1;
+  color: var(--lcd-ink);
+  border: 1.5px solid #1c2418;
+  padding: 0 2px 0;
+  line-height: 11px;
+  min-width: 12px;
+  text-align: center;
+  font-size: 9px;
+}
+.ind-right {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 .lcd-expr, .lcd-result {
   font-family: "Courier New", Consolas, "Noto Sans Mono", monospace;
@@ -280,21 +189,303 @@ html, body {
 .lcd.off .lcd-result,
 .lcd.off .ind { visibility: hidden; }
 
+/* Prog slot labels replace the indicator row (P1 P2 P3 P4) */
+.slot-ind { display: none; }
+.lcd-indicators.show-slots { justify-content: space-between; }
+.lcd-indicators.show-slots > .ind,
+.lcd-indicators.show-slots > .ind-right { display: none; }
+.lcd-indicators.show-slots .slot-ind {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--lcd-ink);
+}
+.slot-ind i {
+  font-style: normal;
+  opacity: .38;
+}
+.slot-ind i.filled { opacity: 1; }
+
+.lcd.prog-ask .lcd-expr {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Glossy 程式庫 pill: gold hamburger, label, chevron */
+.lib-launch {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 8px;
+}
+.lib-pill {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  color: #f7f7f8;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #4a4d53 0%, #2a2c31 46%, #16171a 100%);
+  border-radius: 999px;
+  min-width: 176px;
+  height: 30px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.35) inset,
+    0 -1px 2px rgba(0,0,0,.45) inset,
+    0 2px 4px rgba(0,0,0,.28);
+}
+.lib-pill .txt {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+.lib-pill .ham {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5px;
+  width: 13px;
+}
+.lib-pill .ham i {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: #e0b423;
+  font-style: normal;
+}
+.lib-pill .chev {
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid #ececef;
+  border-bottom: 1.6px solid #ececef;
+  transform: rotate(45deg);
+  margin-top: -3px;
+}
+.lib-pill:active { transform: translateY(1px); filter: brightness(1.1); }
+
+/* Library replaces the calculator face (same body, not a dialog) */
+.lib-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #f6f6f7 0%, #ececee 100%);
+  color: #1c1c1c;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  overflow: hidden;
+  font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "WenQuanYi Micro Hei", sans-serif;
+}
+.lib-screen[hidden] { display: none !important; }
+.lib-screen button { font-family: inherit; }
+.calc.lib-open #calcFace {
+  visibility: hidden;
+  pointer-events: none;
+}
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lib-head h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #161616;
+}
+.lib-done {
+  border: none;
+  background: transparent;
+  color: #3a3a3e;
+  border-radius: 8px;
+  padding: 4px 2px;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lib-done:active { color: #111; }
+.lib-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: #e4e5e8;
+  border-radius: 16px;
+  padding: 4px;
+}
+.lib-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 7px 2px 6px;
+  cursor: pointer;
+  color: #2a2a2e;
+  min-height: 46px;
+}
+.lib-slot .pill {
+  width: auto;
+  text-align: center;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1;
+  padding: 0;
+}
+.lib-slot.selected {
+  background: #2c2e33;
+  color: #fff;
+}
+.lib-slot.selected .pill { color: #fff; }
+.lib-slot .sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6a6a70;
+  min-height: 14px;
+}
+.lib-slot.selected .sub { color: #f2f2f4; }
+.lib-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  padding: 2px 2px 8px;
+  border-bottom: 1px solid #e3e3e6;
+}
+.lib-status .name {
+  font-weight: 700;
+  color: #1a1a1a;
+  min-width: 0;
+}
+.lib-status .bytes {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #333;
+  white-space: nowrap;
+}
+.lib-list {
+  list-style: none;
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0;
+}
+.lib-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 8px;
+  cursor: pointer;
+  color: #1c1c1c;
+}
+.lib-item.selected { background: #fff4c4; }
+.lib-item .no {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #ececee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #333;
+}
+.lib-item.selected .no {
+  background: #f08a1a;
+  color: #1a1208;
+}
+.lib-item .mid { display: flex; flex-direction: column; min-width: 0; }
+.lib-item .nm { font-weight: 800; font-size: 15px; line-height: 1.2; display: block; }
+.lib-item .subl { font-size: 12px; color: #5c6570; margin-top: 2px; font-weight: 600; display: block; }
+.lib-item .tick { font-size: 18px; font-weight: 800; color: #1a1a1a; width: 18px; }
+.lib-store {
+  border: none;
+  border-radius: 999px;
+  min-height: 48px;
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #141414;
+  color: #fff;
+  letter-spacing: .02em;
+  flex-shrink: 0;
+}
+.lib-store:disabled {
+  background: #d8d8dc;
+  color: #8d8d93;
+  cursor: default;
+}
+.lib-store:not(:disabled):active { filter: brightness(1.15); }
+
 /* ===== Keys ===== */
-.keys { display: flex; flex-direction: column; gap: 4.5px; }
+.keys { display: flex; flex-direction: column; gap: 2px; }
 
 .row {
   display: grid;
-  gap: 4.5px;
+  gap: 4px;
   align-items: stretch;
 }
 .row-top {
-  grid-template-columns: 1fr 1fr 70px 1.15fr 0.85fr;
-  gap: 4.5px;
-  margin-bottom: 3px;
+  grid-template-columns: 1.05fr 0.95fr 104px 1.15fr 0.95fr;
+  gap: 2px;
+  margin: 0;
   align-items: center;
+  min-height: 92px;
+  position: relative;
+  z-index: 3;
 }
+.top-groove {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 84px;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.top-slot, .replay-well { position: relative; z-index: 2; }
 .row-4 { grid-template-columns: repeat(4, 1fr); }
+.row-prog {
+  grid-template-columns: 1.15fr 1.15fr 104px 1fr 1fr;
+  align-items: center;
+  margin-top: -6px;
+}
+.above-prog {
+  grid-template-columns: 1.15fr 1.15fr 104px 1fr 1fr;
+  margin-top: -22px;
+  position: relative;
+  z-index: 2;
+}
 .row-6 { grid-template-columns: repeat(6, 1fr); }
 .row-5 { grid-template-columns: repeat(5, 1fr); }
 
@@ -318,16 +509,16 @@ html, body {
 .key {
   position: relative;
   border: none;
-  border-radius: 5px;
+  border-radius: 10px;
   min-height: 34px;
   padding: 10px 2px 4px;
   cursor: pointer;
-  background: linear-gradient(180deg, var(--key-dark-hi), var(--key-dark));
+  background: linear-gradient(180deg, #4e525a, #3a3e45);
   color: var(--lab);
   box-shadow:
-    0 2.5px 0 #1e2024,
-    0 1px 0 rgba(255,255,255,.16) inset,
-    0 -1px 0 rgba(0,0,0,.2) inset;
+    0 2px 0 #2a2d32,
+    0 1px 0 rgba(255,255,255,.18) inset,
+    0 -1px 0 rgba(0,0,0,.18) inset;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -379,44 +570,122 @@ html, body {
 .above {
   display: grid;
   gap: 4.5px;
-  margin-bottom: -1px;
-  min-height: 11px;
+  margin-bottom: 0;
+  min-height: 12px;
   pointer-events: none;
+  align-items: end;
 }
+.above.has-stack { min-height: 22px; }
+.ac-labs { font-size: 9px; }
 .above-4 { grid-template-columns: repeat(4, 1fr); }
+.replay-gap { display: block; min-height: 1px; }
 .above-6 { grid-template-columns: repeat(6, 1fr); }
 .above-5 { grid-template-columns: repeat(5, 1fr); }
 .above span {
   text-align: center;
-  font-size: 7.5px;
+  font-size: 10.5px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   color: var(--shift-col);
+}
+.above span.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  overflow: visible;
+}
+.above span.mark {
+  font-size: 7.5px;
+  letter-spacing: -.02em;
 }
 .above span.alpha { color: var(--alpha-col); }
 .above span.blue { color: var(--blue-lab); }
 .above span.split {
   display: flex;
   justify-content: space-between;
-  padding: 0 2px;
+  align-items: baseline;
+  gap: 3px;
+  width: 100%;
+  padding: 0 1px;
 }
 .above span.dim { opacity: .0; }
 
-/* Top pill keys — flatter ovals */
+/* Top keys — irregular wedges that follow the REPLAY arc. Faces stay blank. */
 .key-pill {
-  border-radius: 999px;
-  min-height: 24px;
-  height: 26px;
+  border-radius: 0;
+  min-height: 36px;
+  height: 38px;
+  width: 84%;
+  margin-left: auto;
+  margin-right: auto;
   padding: 2px 4px;
   align-items: center;
-  background: linear-gradient(180deg, #5a5e66, #3e4248);
-  box-shadow:
-    0 2px 0 #1a1c20,
-    0 1px 0 rgba(255,255,255,.2) inset;
+  background: linear-gradient(180deg, #a3a9b1 0%, #7c838c 52%, #666d76 100%);
+  box-shadow: none;
+  filter: drop-shadow(0 2px 0 #585f68) drop-shadow(0 1px 1px rgba(0,0,0,.24));
 }
-.key-pill .lab { font-size: 8.5px; letter-spacing: .03em; font-weight: 800; }
+.key-pill .lab { font-size: 8px; letter-spacing: .02em; font-weight: 800; color: #f7f7f8; }
+.key-pill.key-func,
+.key-pill.key-mode,
+.key-pill.key-on {
+  background: linear-gradient(180deg, #a3a9b1 0%, #7c838c 52%, #666d76 100%);
+  border-radius: 0;
+  min-height: 36px;
+  height: 38px;
+}
+.key-shift-mod { clip-path: url(#clip-shift); width: 86%; }
+.key-alpha-mod { clip-path: url(#clip-alpha); height: 38px; width: 80%; margin-top: 3px; }
+.key-mode { clip-path: url(#clip-mode); height: 38px; width: 82%; margin-top: 3px; }
+.key-on { clip-path: url(#clip-on); width: 84%; }
+.key-pill:active, .key-pill.pressed {
+  transform: translateY(1px);
+  filter: drop-shadow(0 1px 0 #5a616a) brightness(.94);
+}
+.top-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+.top-slot .key { width: 84%; }
+.top-slot .key-shift-mod { width: 86%; }
+.top-slot .key-alpha-mod { width: 80%; }
+.top-slot .key-mode { width: 82%; }
+.top-slot .key-on { width: 84%; }
+.top-lab {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-align: center;
+  color: #3a3e44;
+  white-space: nowrap;
+}
+.top-lab.shift { color: #b8860b; }
+.top-lab.alpha { color: #c02828; }
+.top-lab .setup { color: #b8860b; margin-left: 3px; }
+.replay-well {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto -40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #cfd3d8;
+  box-shadow:
+    inset 0 0 0 2px #9aa0a8,
+    inset 0 2px 4px rgba(0,0,0,.26);
+  justify-self: center;
+  align-self: start;
+  position: relative;
+  z-index: 4;
+}
 .key-shift-mod .lab { color: #e8b820; font-weight: 800; }
 .key-alpha-mod .lab { color: #e04848; font-weight: 800; }
 .key-shift-mod.active-mod,
@@ -428,12 +697,14 @@ html, body {
 
 /* Prog / FMLA — bright orange, rounded oval */
 .key-orange {
-  background: linear-gradient(180deg, var(--key-orange-hi), var(--key-orange) 55%, #d06010);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.38), transparent 46%),
+    linear-gradient(180deg, #ffb15a, #f07818 58%, #dc6410);
   box-shadow:
-    0 2.5px 0 #7a3010,
-    0 1px 0 rgba(255,255,255,.35) inset,
-    0 -1px 0 rgba(0,0,0,.15) inset;
-  min-height: 32px;
+    0 2px 0 #b85a10,
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 -1px 0 rgba(0,0,0,.14) inset;
+  min-height: 36px;
   border-radius: 16px;
   padding: 6px 2px 5px;
   align-items: center;
@@ -441,64 +712,100 @@ html, body {
 .key-orange .lab { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: .02em; }
 
 .key-num {
-  background: linear-gradient(180deg, var(--key-num-hi), var(--key-num));
-  min-height: 40px;
-  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 50px;
+  border-radius: 13px;
   box-shadow:
-    0 2.5px 0 #050506,
-    0 1px 0 rgba(255,255,255,.1) inset;
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.22) inset;
 }
 .key-num .lab { font-size: 16px; font-weight: 800; }
 
 .key-op {
-  background: linear-gradient(180deg, #3a3e44, var(--key-op));
-  min-height: 40px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 50px;
+  border-radius: 13px;
 }
 .key-op .lab { font-size: 16px; font-weight: 800; }
 
-/* DEL / AC — black face, red legend */
+/* DEL / AC — black keys, red lettering, same black as the number keys */
 .key-maroon {
-  background: linear-gradient(180deg, #2a2c30, #0e0f12);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
   box-shadow:
-    0 2.5px 0 #000,
-    0 1px 0 rgba(255,255,255,.1) inset;
-  min-height: 40px;
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.22) inset;
+  min-height: 50px;
+  border-radius: 13px;
 }
-.key-maroon .lab { font-size: 12px; font-weight: 800; color: #e04848; }
+.key-maroon .lab { font-size: 12px; font-weight: 800; color: #e23b3b; }
 
 .key-exe {
-  background: linear-gradient(180deg, #2e3036, #0e0f12);
-  min-height: 40px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 50px;
+  border-radius: 13px;
   box-shadow:
-    0 2.5px 0 #000,
-    0 1px 0 rgba(255,255,255,.12) inset;
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.18) inset;
 }
 .key-exe .lab { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
 
 .key-func {
-  min-height: 32px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #585c64, #45494f);
+  min-height: 40px;
+  border-radius: 14px;
+  padding: 4px 2px 5px;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28), transparent 40%),
+    linear-gradient(180deg, #4a4e56 0%, #1a1c20 48%, #090a0c 100%);
+  box-shadow:
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.32) inset,
+    0 -1px 2px rgba(0,0,0,.35) inset;
 }
-.key-func .lab { font-size: 10.5px; }
-.key-ans { min-height: 40px; background: linear-gradient(180deg, #3a3e44, var(--key-op)); }
+.key-func .lab { font-size: 11px; font-weight: 800; }
+.conjg-line {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin: -1px 0 1px;
+  pointer-events: none;
+}
+.conjg-line span {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--shift-col);
+  line-height: 1;
+}
+.key-ans {
+  min-height: 50px;
+  border-radius: 13px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+}
 .key-ans .lab { font-size: 12px; }
 
-/* Circular REPLAY pad — silver-grey plastic */
+/* Large circular REPLAY pad */
 .replay {
   position: relative;
-  width: 66px;
-  height: 66px;
+  width: 88px;
+  height: 88px;
   margin: 0 auto;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, rgba(255,255,255,.45), transparent 45%),
-    linear-gradient(160deg, #e0e4ec, var(--key-replay) 42%, #8a8e98);
+  background: linear-gradient(180deg, #9aa0a8, #7d838b 55%, #6c727a);
   box-shadow:
-    0 3px 0 #4a4e56,
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 -2px 3px rgba(0,0,0,.22) inset,
-    0 0 0 1px #6a6e76;
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -2px 3px rgba(0,0,0,.16),
+    0 1px 1px rgba(0,0,0,.18);
   overflow: hidden;
   justify-self: center;
   align-self: center;
@@ -581,71 +888,92 @@ html, body {
   z-index: 2;
 }
 
-.disclaimer {
-  max-width: 400px;
-  font-size: 11px;
-  line-height: 1.45;
-  color: #8a9098;
-  text-align: center;
-  padding: 0 8px;
-}
-
 @media (max-width: 380px) {
-  .calc-shell { padding: 9px 8px 13px; border-radius: 16px 16px 28px 28px; }
-  .calc { padding: 7px 6px 9px; }
+  .calc-shell { padding: 12px 8px 16px; border-radius: 20px 20px 40px 40px; }
+  .calc { padding: 0; }
   .key { min-height: 30px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 44px; border-radius: 12px; }
   .key .lab { font-size: 10px; }
   .key-num .lab, .key-op .lab { font-size: 14px; }
   .lcd-expr { font-size: 16px; min-height: 22px; }
   .lcd-result { font-size: 21px; }
-  .above span, .blue-labs span { font-size: 6.5px; }
+  .above span, .blue-labs span { font-size: 7.5px; }
   .row, .keys, .above { gap: 3.5px; }
-  .key-orange { border-radius: 14px; min-height: 30px; }
-  .replay { width: 58px; height: 58px; }
-  .row-top { grid-template-columns: 1fr 1fr 60px 1.15fr 0.85fr; }
+  .key-orange { border-radius: 14px; min-height: 32px; }
+  .key-func { min-height: 36px; border-radius: 12px; }
+  .replay { width: 82px; height: 82px; }
+  .replay-well { width: 100px; height: 100px; margin-bottom: -32px; }
+  .row-top { grid-template-columns: 1fr 1fr 100px 1.15fr 0.95fr; min-height: 86px; }
+  .row-prog, .above-prog { grid-template-columns: 1.1fr 1.1fr 100px 1fr 1fr; }
+  .lcd-result.seg { font-size: 36px; }
 }
 @media (min-width: 480px) {
-  .calc-shell { width: 400px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 42px; }
+  .calc-shell { width: 348px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 52px; }
 }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <clipPath id="clip-shift" clipPathUnits="objectBoundingBox">
+        <path d="M0.28,0.02 C0.08,0.02 0.00,0.22 0.00,0.50 C0.00,0.80 0.10,0.98 0.30,0.99 C0.52,1.00 0.70,0.96 0.82,0.86 Q0.68,0.50 0.84,0.14 C0.72,0.02 0.50,0.00 0.28,0.02 Z"/>
+      </clipPath>
+      <clipPath id="clip-alpha" clipPathUnits="objectBoundingBox">
+        <path d="M0.26,0.04 C0.06,0.08 0.00,0.28 0.02,0.54 C0.04,0.82 0.14,0.99 0.34,0.99 C0.54,0.99 0.70,0.94 0.80,0.82 Q0.64,0.50 0.82,0.16 C0.68,0.02 0.46,0.00 0.26,0.04 Z"/>
+      </clipPath>
+      <clipPath id="clip-mode" clipPathUnits="objectBoundingBox">
+        <path d="M0.74,0.04 C0.94,0.08 1.00,0.28 0.98,0.54 C0.96,0.82 0.86,0.99 0.66,0.99 C0.46,0.99 0.30,0.94 0.20,0.82 Q0.36,0.50 0.18,0.16 C0.32,0.02 0.54,0.00 0.74,0.04 Z"/>
+      </clipPath>
+      <clipPath id="clip-on" clipPathUnits="objectBoundingBox">
+        <path d="M0.72,0.02 C0.92,0.02 1.00,0.22 1.00,0.50 C1.00,0.80 0.90,0.98 0.70,0.99 C0.48,1.00 0.30,0.96 0.18,0.86 Q0.32,0.50 0.16,0.14 C0.28,0.02 0.50,0.00 0.72,0.02 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
   <div class="page">
     <div class="calc-shell">
     <div class="calc" id="calc" role="application" aria-label="fx-50FH II style calculator">
-      <div class="brand-row">
-        <div class="brand-block">
-          <span class="brand">CASIO</span>
-          <span class="model">fx-50FH II</span>
-        </div>
-        <span class="solar" title="Solar panel (decorative)"></span>
-      </div>
-      <div class="approve-row">
-        <span class="approve-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="approve-text">H.K.E.A.A. APPROVED</span>
-        <span class="super-fx">SUPER-FX PLUS</span>
+      <div id="calcFace">
+      <div class="lib-launch">
+        <button type="button" id="libLaunch" class="lib-pill" aria-haspopup="dialog" aria-controls="libOverlay">
+          <span class="ham" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="txt">程式庫</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
       </div>
 
-      <div class="lcd" id="lcd">
-        <div class="lcd-indicators">
+      <div class="lcd idle" id="lcd">
+        <div class="lcd-indicators" id="ind-row">
           <span id="ind-shift" class="ind">S</span>
           <span id="ind-alpha" class="ind">A</span>
           <span id="ind-hyp" class="ind">hyp</span>
-          <span id="ind-m" class="ind">M</span>
-          <span id="ind-angle" class="ind ind-box active">D</span>
-          <span id="ind-mode" class="ind active">COMP</span>
+          <span id="ind-m" class="ind active">M</span>
+          <span class="ind-right">
+            <span id="ind-angle" class="ind ind-box active">D</span>
+            <span id="ind-mode" class="ind">COMP</span>
+          </span>
+          <span id="ind-slots" class="slot-ind" aria-hidden="true"><i data-slot="1">P1</i><i data-slot="2">P2</i><i data-slot="3">P3</i><i data-slot="4">P4</i></span>
         </div>
+        <span class="lcd-bar" id="lcdBar" aria-hidden="true"></span>
         <div class="lcd-expr" id="exprLine"></div>
-        <div class="lcd-result" id="resultLine">0.</div>
+        <div class="lcd-result seg" id="resultLine">0.</div>
       </div>
 
       <div class="keys" id="keys">
         <!-- Top: SHIFT ALPHA | REPLAY | MODE SETUP ON -->
         <div class="row row-top">
-          <button type="button" class="key key-pill key-shift-mod" data-act="shift"><span class="lab">SHIFT</span></button>
-          <button type="button" class="key key-pill key-alpha-mod" data-act="alpha"><span class="lab">ALPHA</span></button>
+          <svg class="top-groove" viewBox="0 0 330 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 36 C 40 58, 88 64, 120 48 C 142 36, 188 36, 210 48 C 242 64, 290 58, 324 36" fill="none" stroke="#c2c6cd" stroke-width="2"/>
+          </svg>
+          <div class="top-slot">
+            <span class="top-lab shift">SHIFT</span>
+            <button type="button" class="key key-pill key-shift-mod" data-act="shift" aria-label="SHIFT"></button>
+          </div>
+          <div class="top-slot">
+            <span class="top-lab alpha">ALPHA</span>
+            <button type="button" class="key key-pill key-alpha-mod" data-act="alpha" aria-label="ALPHA"></button>
+          </div>
+          <div class="replay-well">
           <div class="replay" aria-label="REPLAY">
             <span class="r-label">REPLAY</span>
             <button type="button" class="replay-btn ru" data-act="up" aria-label="up" title="▲ history">▲</button>
@@ -653,22 +981,31 @@ html, body {
             <button type="button" class="replay-btn rr" data-act="right" aria-label="right" title="▶ cursor">▶</button>
             <button type="button" class="replay-btn rd" data-act="down" aria-label="down" title="▼ history">▼</button>
           </div>
-          <button type="button" class="key key-pill key-func" data-act="mode"
-            data-shift="setup" data-shift-lab="SETUP"><span class="lab tiny">MODE<br>SET UP</span></button>
-          <button type="button" class="key key-pill key-func" data-act="on"
-            data-shift="off" data-shift-lab="OFF"><span class="lab">ON</span></button>
+          </div>
+          <div class="top-slot">
+            <span class="top-lab mode">MODE <span class="setup">SET UP</span></span>
+            <button type="button" class="key key-pill key-mode" data-act="mode"
+              data-shift="setup" data-shift-lab="SETUP" aria-label="MODE"></button>
+          </div>
+          <div class="top-slot">
+            <span class="top-lab on">ON</span>
+            <button type="button" class="key key-pill key-on" data-act="on"
+              data-shift="off" data-shift-lab="OFF" aria-label="ON"></button>
+          </div>
         </div>
 
         <!-- Prog FMLA x⁻¹ x³ -->
-        <div class="above above-4">
+        <div class="above above-prog">
           <span>EXIT</span>
-          <span class="dim">·</span>
-          <span class="split"><span style="color:var(--shift-col)">x!</span><span class="blue" style="color:var(--blue-lab);font-size:6.5px">LOGIC</span></span>
+          <span class="dim"></span>
+          <span class="dim"></span>
+          <span class="split"><span>x!</span><span class="blue">LOGIC</span></span>
           <span>∛</span>
         </div>
-        <div class="row row-4">
+        <div class="row row-prog">
           <button type="button" class="key key-orange" data-act="prog" data-shift="exit" data-shift-lab="EXIT"><span class="lab">Prog</span></button>
           <button type="button" class="key key-orange" data-act="fmla"><span class="lab">FMLA</span></button>
+          <span class="replay-gap" aria-hidden="true"></span>
           <button type="button" class="key key-func" data-act="inv"
             data-shift="fact" data-shift-lab="x!"><span class="lab">x<sup>−1</sup></span></button>
           <button type="button" class="key key-func" data-act="cube"
@@ -678,11 +1015,11 @@ html, body {
         <!-- ab/c √ x² ^ log ln -->
         <div class="above above-6">
           <span>d/c</span>
-          <span class="dim">·</span>
+          <span class="dim"></span>
           <span class="blue">DEC</span>
-          <span class="blue">HEX</span>
-          <span>10ˣ</span>
-          <span>eˣ</span>
+          <span class="split"><span>x√</span><span class="blue">HEX</span></span>
+          <span class="split"><span>10ˣ</span><span class="blue">BIN</span></span>
+          <span class="split"><span>eˣ</span><span class="blue">OCT</span><span>e</span></span>
         </div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="frac"
@@ -697,14 +1034,10 @@ html, body {
             data-shift="ex" data-shift-lab="eˣ"><span class="lab">ln</span></button>
         </div>
 
-        <div class="blue-labs" aria-hidden="true">
-          <span></span><span></span><span>BIN</span><span>OCT</span><span></span><span></span>
-        </div>
-
         <!-- (−) °'" hyp sin cos tan -->
         <div class="above above-6">
-          <span class="alpha">A</span>
-          <span class="alpha">B</span>
+          <span class="split"><span>∠ π</span><span class="alpha">A</span></span>
+          <span class="split"><span>←</span><span class="alpha">B</span></span>
           <span class="alpha">C</span>
           <span class="split"><span>sin⁻¹</span><span class="alpha">D</span></span>
           <span class="split"><span>cos⁻¹</span><span class="alpha">E</span></span>
@@ -729,14 +1062,15 @@ html, body {
         </div>
 
         <!-- RCL ENG ( ) , M+ -->
-        <div class="above above-6">
+        <div class="above above-6 has-stack">
           <span>STO</span>
-          <span>←</span>
+          <span class="split"><span>←</span><span class="alpha">i</span></span>
           <span>%</span>
           <span class="split"><span>Abs</span><span class="alpha">X</span></span>
           <span class="split"><span>;</span><span class="alpha">Y</span></span>
           <span class="split"><span>M−</span><span class="alpha">M</span></span>
         </div>
+        <div class="conjg-line" aria-hidden="true"><span></span><span></span><span></span><span></span><span>Conjg</span><span></span></div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="rcl"
             data-shift="sto" data-shift-lab="STO"><span class="lab">RCL</span></button>
@@ -755,12 +1089,12 @@ html, body {
         </div>
 
         <!-- 7 8 9 DEL AC -->
-        <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span>CLR</span>
-          <span>OFF</span>
+        <div class="above above-5 has-stack">
+          <span>CONST</span>
+          <span class="dim"></span>
+          <span class="split"><span>Larg</span><span>CLR</span></span>
+          <span>INS</span>
+          <span class="stack ac-labs"><span><span class="blue">DT</span> <span class="blue">CL</span></span><span>OFF</span></span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="7"><span class="lab">7</span></button>
@@ -777,8 +1111,8 @@ html, body {
           <span class="dim">·</span>
           <span class="dim">·</span>
           <span class="dim">·</span>
-          <span>P</span>
-          <span>C</span>
+          <span>nPr</span>
+          <span>nCr</span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="4"><span class="lab">4</span></button>
@@ -792,11 +1126,11 @@ html, body {
 
         <!-- 1 2 3 + − -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span>Pol(</span>
-          <span>Rec(</span>
+          <span>[S-SUM]</span>
+          <span>[S-VAR]</span>
+          <span>[P-CMD]</span>
+          <span class="split"><span class="mark">r∠θ</span><span>Pol</span></span>
+          <span class="split"><span class="mark">a+bi</span><span>Rec</span></span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="1"><span class="lab">1</span></button>
@@ -810,8 +1144,8 @@ html, body {
 
         <!-- 0 . EXP Ans EXE -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
+          <span>Rnd</span>
+          <span>Ran#</span>
           <span>π</span>
           <span>DRG►</span>
           <span>Re⇔Im</span>
@@ -827,12 +1161,23 @@ html, body {
           <button type="button" class="key key-exe" data-act="eq"><span class="lab">EXE</span></button>
         </div>
       </div>
-    </div>
-    </div>
+      </div>
 
-    <p class="disclaimer">
-      教育用「fx-50FH II style」網頁複製品，非 Casio 官方產品／商標授權。僅供學習與練習。外觀仿照實機佈局；離線可用（file://）。
-    </p>
+      <div id="libOverlay" class="lib-screen" hidden role="dialog" aria-modal="true" aria-labelledby="libTitle">
+        <header class="lib-head">
+          <h1 id="libTitle">程式庫</h1>
+          <button type="button" id="libDone" class="lib-done">完成</button>
+        </header>
+        <div class="lib-slots" id="libSlots"></div>
+        <div class="lib-status">
+          <p class="name" id="libStatus"></p>
+          <p class="bytes" id="libBytes"></p>
+        </div>
+        <ul class="lib-list" id="libList"></ul>
+        <button type="button" id="libStore" class="lib-store" disabled>請先揀程式</button>
+      </div>
+    </div>
+    </div>
   </div>
   <script>
 
@@ -878,14 +1223,18 @@ html, body {
       errorKind: null, // "no" when invalid formula number
     },
     prog: {
-      phase: "no",     // no | input | multi | error
+      phase: "no",     // no | input | multi | empty | error
       index: -1,       // index into PROG_LIB, or -1
+      slot: null,      // 1–4 while a slot is chosen
       varIndex: 0,
       values: {},
       multi: null,
       lastId: null,
       errorKind: null, // "no" when invalid program number
     },
+    // Catalog numbers stored in Prog 1–4. Filled after PROG_LIB is defined.
+    slots: [null, null, null, null],
+    lib: { open: false, slot: 1, pick: null },
   };
 
   const el = {
@@ -900,6 +1249,14 @@ html, body {
     indMode: document.getElementById("ind-mode"),
     shiftBtn: document.querySelector('[data-act="shift"]'),
     alphaBtn: document.querySelector('[data-act="alpha"]'),
+    indRow: document.getElementById("ind-row"),
+    indSlots: document.getElementById("ind-slots"),
+    libOverlay: document.getElementById("libOverlay"),
+    libSlots: document.getElementById("libSlots"),
+    libList: document.getElementById("libList"),
+    libStatus: document.getElementById("libStatus"),
+    libBytes: document.getElementById("libBytes"),
+    libStore: document.getElementById("libStore"),
   };
 
   function clearMods() {
@@ -2191,10 +2548,28 @@ html, body {
 
 
 
-  /* -------- PROG lightweight program runner (P2 simultaneous) -------- */
+  /* -------- Program library (slots Prog 1–4) --------
+     Catalog:
+       16 Cosine Formula — name, 49 bytes, and "REG LIN" subtitle are from the
+          tutorial frames. The 49-byte source listing was not readable; this
+          runs the law of cosines (SSS / SAS) and scratches only in M.
+       2  聯立方程 — the solver already on this page (was Prog P2), kept so it
+          can be stored into a slot. 65 is a token count of the steps below,
+          not a figure from the video.
+     fx-50FH II class machines share 680 bytes of program memory.
+  */
+  const PROG_CAP = 680;
+  const SLOT_STORE = "fx50fhii-prog-slots-v1";
   const PROG_LIB = [
     {
-      id: 2, zh: "聯立方程", en: "Simultaneous",
+      id: 2,
+      zh: "聯立方程",
+      en: "Simultaneous",
+      // ?→A:?→B:?→C:?→D:?→E:?→F:(B×F−C×E)÷(A×E−B×D→X◢(C×D−A×F)÷(A×E−B×D→Y
+      // 24 + 21 + 20 one-byte tokens. Not shown as a source listing.
+      bytes: 65,
+      note: "Ax+By+C=0 · Dx+Ey+F=0",
+      tag: "",
       vars: [
         { key: "A", prompt: "A?" },
         { key: "B", prompt: "B?" },
@@ -2205,7 +2580,6 @@ html, body {
       ],
       compute(v) {
         // Ax + By + C = 0, Dx + Ey + F = 0
-        // → Ax + By = −C, Dx + Ey = −F
         const A = v.A, B = v.B, C = v.C, D = v.D, E = v.E, F = v.F;
         const det = A * E - B * D;
         if (det === 0) throw new Err("Math ERROR");
@@ -2218,6 +2592,40 @@ html, body {
         ]};
       },
     },
+    {
+      id: 16,
+      zh: "Cosine Formula",
+      en: "Cosine Formula",
+      bytes: 49,
+      note: "",
+      tag: "REG LIN",
+      vars: [
+        { key: "a" },
+        { key: "b" },
+        { key: "c" },
+      ],
+      compute(v) {
+        // Third input < 0 → included angle (SAS, magnitude in the current angle unit).
+        // Third input ≥ 0 → side opposite the angle (SSS). Scratch memory is M only.
+        const a = v.a, b = v.b, c = v.c;
+        if (![a, b, c].every((n) => typeof n === "number" && isFinite(n))) throw new Err("Math ERROR");
+        if (a === 0 || b === 0) throw new Err("Math ERROR");
+        let result;
+        if (c < 0) {
+          const side2 = a * a + b * b - 2 * a * b * Math.cos(toRadians(-c));
+          if (!isFinite(side2) || side2 < -1e-9) throw new Err("Math ERROR");
+          result = Math.sqrt(Math.max(0, side2));
+        } else {
+          let cosT = (a * a + b * b - c * c) / (2 * a * b);
+          if (cosT > 1 && cosT < 1 + 1e-9) cosT = 1;
+          if (cosT < -1 && cosT > -1 - 1e-9) cosT = -1;
+          if (!isFinite(cosT) || cosT < -1 || cosT > 1) throw new Err("Math ERROR");
+          result = fromRadians(Math.acos(cosT));
+        }
+        state.memory = a * b;
+        return result;
+      },
+    },
   ];
 
   function progById(id) {
@@ -2227,9 +2635,45 @@ html, body {
     return null;
   }
 
+  function defaultSlots() {
+    // Prog 2 keeps the simultaneous-equation program available immediately.
+    return [null, 2, null, null];
+  }
+
+  function loadSlots() {
+    try {
+      const raw = localStorage.getItem(SLOT_STORE);
+      if (!raw) return defaultSlots();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length !== 4) return defaultSlots();
+      return arr.map((n) => (n != null && progById(n) ? n : null));
+    } catch (e) {
+      return defaultSlots();
+    }
+  }
+
+  function saveSlots() {
+    try { localStorage.setItem(SLOT_STORE, JSON.stringify(state.slots)); } catch (e) {}
+  }
+
+  function bytesOf(id) {
+    if (id == null) return 0;
+    const found = progById(id);
+    return found ? found.prog.bytes : 0;
+  }
+
+  state.slots = loadSlots();
+
+  function progSubtitle(p) {
+    if (p.tag) return p.tag + " " + p.bytes + " B";
+    if (p.note) return p.note + " · " + p.bytes + " B";
+    return p.bytes + " B";
+  }
+
   function progResetList(keepIndex) {
     state.prog.phase = "no";
     if (!keepIndex) state.prog.index = -1;
+    state.prog.slot = keepIndex ? state.prog.slot : null;
     state.prog.varIndex = 0;
     state.prog.values = {};
     state.prog.multi = null;
@@ -2242,33 +2686,6 @@ html, body {
     state.result = "";
   }
 
-  /** Parse 1–2 digit Prog No → program id number or throw */
-  function progParseNo() {
-    if (!state.expr.length) throw new Err("Math ERROR");
-    const raw = state.expr.join("");
-    if (!/^\d{1,2}$/.test(raw)) throw new Err("Math ERROR");
-    const n = parseInt(raw, 10);
-    if (!isFinite(n) || n < 1 || n > 99) throw new Err("Math ERROR");
-    return n;
-  }
-
-  function progAcceptNo() {
-    try {
-      const n = progParseNo();
-      const found = progById(n);
-      if (!found) throw new Err("Math ERROR");
-      progStartProgram(found.idx);
-      updateDisplay();
-    } catch (e) {
-      state.menu = "PROG";
-      state.prog.phase = "error";
-      state.prog.errorKind = "no";
-      state.expr = [];
-      state.cursor = 0;
-      setError(e.message || "Math ERROR");
-    }
-  }
-
   function progExit() {
     state.menu = null;
     progResetList(false);
@@ -2278,17 +2695,18 @@ html, body {
   }
 
   function progOpen() {
-    // Leave FMLA cleanly if still open
     if (state.menu === "FMLA") {
       state.menu = null;
       fmlaResetList(false);
     }
+    const keep = (state.justEvaluated && state.result) ? state.result : (formatNumber(state.ans) || "0.");
     state.menu = "PROG";
     state.stoPending = false;
     state.rclPending = false;
     state.stoValue = null;
     state.confirmVar = null;
     progResetList(false);
+    state.result = keep || "0.";
     clearMods();
     updateDisplay();
   }
@@ -2310,6 +2728,33 @@ html, body {
     state.error = null;
     state.justEvaluated = false;
     state.result = "";
+    clearMods();
+  }
+
+  function runSlot(n) {
+    state.prog.slot = n;
+    const cat = state.slots[n - 1];
+    if (cat == null) {
+      state.prog.phase = "empty";
+      state.prog.index = -1;
+      state.prog.errorKind = null;
+      state.error = null;
+      state.expr = [];
+      state.cursor = 0;
+      state.justEvaluated = false;
+      updateDisplay();
+      return;
+    }
+    const found = progById(cat);
+    if (!found) {
+      state.menu = "PROG";
+      state.prog.phase = "error";
+      state.prog.errorKind = "no";
+      setError("Math ERROR");
+      return;
+    }
+    progStartProgram(found.idx);
+    updateDisplay();
   }
 
   function progAcceptVar() {
@@ -2346,6 +2791,7 @@ html, body {
 
   function progRunCompute() {
     const p = progCurrent();
+    const slot = state.prog.slot;
     try {
       const out = p.compute(state.prog.values);
       if (out && typeof out === "object" && out.multi) {
@@ -2356,11 +2802,29 @@ html, body {
         state.result = item.text || formatNumber(item.value);
         state.justEvaluated = true;
         state.error = null;
-        state.history.push({ expr: ["PROG", "P" + p.id], value: item.value });
+        state.history.push({ expr: ["Prog", String(slot)], value: item.value });
         if (state.history.length > 30) state.history.shift();
         state.histIndex = state.history.length;
       } else {
-        throw new Err("Math ERROR");
+        const num = fmlaMathCheck(out);
+        state.ans = num;
+        state.result = formatNumber(num);
+        state.expr = [];
+        state.cursor = 0;
+        state.justEvaluated = true;
+        state.error = null;
+        state.showFraction = false;
+        state.menu = null;
+        state.mode = "COMP";
+        state.prog.phase = "no";
+        state.prog.index = -1;
+        state.prog.slot = null;
+        state.prog.varIndex = 0;
+        state.prog.values = {};
+        state.prog.multi = null;
+        state.history.push({ expr: ["Prog", String(slot)], value: num });
+        if (state.history.length > 30) state.history.shift();
+        state.histIndex = state.history.length;
       }
     } catch (e) {
       state.menu = "PROG";
@@ -2372,6 +2836,14 @@ html, body {
     updateDisplay();
   }
 
+  function progInsertAlpha(act) {
+    const btn = document.querySelector(`[data-act="${act}"]`);
+    if (!btn || !btn.dataset.alpha) return;
+    const a = btn.dataset.alpha;
+    if (a === "econst") insertToken("e");
+    else if (a === "M" || /^[A-FXY]$/.test(a)) insertToken(a);
+  }
+
   function progHandle(act) {
     if (act === "ac" || act === "on") {
       if (act === "on") { state.power = true; }
@@ -2380,8 +2852,9 @@ html, body {
       return true;
     }
     if (act === "prog") {
-      // bare Prog while in PROG returns to Prog No?
+      const keep = formatNumber(state.ans) || "0.";
       progResetList(false);
+      state.result = keep;
       updateDisplay();
       return true;
     }
@@ -2418,23 +2891,20 @@ html, body {
     if (phase === "error") {
       if (act === "del" || act === "eq") {
         state.error = null;
+        const keep = formatNumber(state.ans) || "0.";
         progResetList(false);
+        state.result = keep;
         updateDisplay();
       }
       return true;
     }
 
-    if (phase === "no") {
-      if (act === "eq") {
-        if (state.expr.length) progAcceptNo();
-        return true;
-      }
-      if (act === "del") {
-        if (state.expr.length) {
-          if (state.cursor > 0) {
-            state.expr.splice(state.cursor - 1, 1);
-            state.cursor--;
-          }
+    if (phase === "no" || phase === "empty") {
+      if (act === "del" || (phase === "empty" && act === "eq")) {
+        if (phase === "empty") {
+          const keep = formatNumber(state.ans) || "0.";
+          progResetList(false);
+          state.result = keep;
           updateDisplay();
           return true;
         }
@@ -2442,24 +2912,21 @@ html, body {
         updateDisplay();
         return true;
       }
-      if (act === "left" || act === "right") {
-        if (act === "left" && state.cursor > 0) state.cursor--;
-        if (act === "right" && state.cursor < state.expr.length) state.cursor++;
-        updateDisplay();
-        return true;
-      }
+      if (act === "eq") return true;
       const noMap = {
         "0": "0", "1": "1", "2": "2", "3": "3", "4": "4",
         "5": "5", "6": "6", "7": "7", "8": "8", "9": "9",
       };
       if (noMap[act]) {
-        if (state.expr.length >= 2) return true;
-        insertToken(noMap[act]);
-        // Auto-run on 2 digits (02) or on single digit 1–9 (Casio Prog P#)
-        if (state.expr.length >= 2 || (state.expr.length === 1 && state.expr[0] !== "0")) {
-          progAcceptNo();
-        } else {
-          updateDisplay(); // leading 0 waiting for 2nd digit
+        const n = parseInt(noMap[act], 10);
+        if (n >= 1 && n <= 4) runSlot(n);
+        else {
+          state.menu = "PROG";
+          state.prog.phase = "error";
+          state.prog.errorKind = "no";
+          state.expr = [];
+          state.cursor = 0;
+          setError("Math ERROR");
         }
         return true;
       }
@@ -2469,6 +2936,18 @@ html, body {
     if (phase === "input") {
       if (act === "eq") {
         progAcceptVar();
+        return true;
+      }
+      if (act === "alpha") {
+        state.alpha = !state.alpha;
+        state.shift = false;
+        updateDisplay();
+        return true;
+      }
+      if (state.alpha) {
+        state.alpha = false;
+        progInsertAlpha(act);
+        updateDisplay();
         return true;
       }
       if (act === "del") {
@@ -2487,7 +2966,9 @@ html, body {
           delete state.prog.values[prevKey];
           updateDisplay();
         } else {
+          const keep = formatNumber(state.ans) || "0.";
           progResetList(false);
+          state.result = keep;
           updateDisplay();
         }
         return true;
@@ -2495,6 +2976,8 @@ html, body {
       if (act === "up" || act === "down" || act === "left" || act === "right") {
         if (act === "left" && state.cursor > 0) state.cursor--;
         if (act === "right" && state.cursor < state.expr.length) state.cursor++;
+        if (act === "up") state.cursor = 0;
+        if (act === "down") state.cursor = state.expr.length;
         updateDisplay();
         return true;
       }
@@ -2522,14 +3005,15 @@ html, body {
           state.result = item.text || formatNumber(item.value);
           updateDisplay();
         } else {
-          // after last result: re-run same program inputs
           progStartProgram(state.prog.index);
           updateDisplay();
         }
         return true;
       }
       if (act === "del") {
+        const keep = formatNumber(state.ans) || "0.";
         progResetList(false);
+        state.result = keep;
         updateDisplay();
         return true;
       }
@@ -2539,39 +3023,44 @@ html, body {
     return true;
   }
 
+  function renderSlotIndicators() {
+    if (!el.indSlots) return;
+    const nodes = el.indSlots.querySelectorAll("i");
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("filled", state.slots[i] != null);
+    }
+  }
+
   function progUpdateDisplay() {
     const phase = state.prog.phase;
     const p = progCurrent();
-    const pLabel = p ? ("P" + p.id) : "PROG";
-    el.indMode.textContent = (phase === "input" || phase === "multi") && p ? pLabel : "PROG";
+    const pLabel = state.prog.slot ? ("P" + state.prog.slot) : "PROG";
+    el.indMode.textContent = (phase === "input" || phase === "multi") && state.prog.slot ? pLabel : "PROG";
     el.indMode.classList.add("active");
-    el.lcd.classList.toggle("fmla-menu", phase === "no");
+    el.lcd.classList.remove("fmla-menu");
+    el.lcd.classList.toggle("prog-ask", phase === "input");
+    if (el.indRow) el.indRow.classList.toggle("show-slots", phase === "no");
+    if (phase === "no") renderSlotIndicators();
 
     if (phase === "no") {
-      el.expr.textContent = "Prog";
-      let exprStr = "";
-      for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
-        exprStr += state.expr[i];
-      }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
-      el.result.textContent = state.expr.length ? exprStr : "No?▌";
+      el.expr.textContent = "";
+      el.result.textContent = state.result || formatNumber(state.ans) || "0.";
+      return true;
+    }
+    if (phase === "empty") {
+      el.expr.textContent = pLabel;
+      el.result.textContent = "空白";
       return true;
     }
     if (phase === "error") {
-      if (state.prog.errorKind === "no") {
-        el.expr.textContent = "Prog No?";
-      } else if (p) {
-        el.expr.textContent = pLabel + " " + p.zh;
-      } else {
-        el.expr.textContent = "Prog";
-      }
+      if (p && state.prog.errorKind !== "no") el.expr.textContent = pLabel + " " + p.zh;
+      else el.expr.textContent = "Prog";
       el.result.textContent = state.error || "Math ERROR";
       return true;
     }
     if (phase === "input") {
-      const spec = p.vars[state.prog.varIndex];
-      el.expr.textContent = pLabel + " " + p.zh + " " + spec.prompt;
+      // Real ? prompt: question mark on the left, the value being typed on the right.
+      el.expr.textContent = "?";
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
         if (i === state.cursor) exprStr += "▌";
@@ -2589,6 +3078,149 @@ html, body {
     }
     return false;
   }
+
+  function setLibScreen(open) {
+    state.lib.open = open;
+    if (el.libOverlay) el.libOverlay.hidden = !open;
+    const calc = document.getElementById("calc");
+    const face = document.getElementById("calcFace");
+    if (calc) calc.classList.toggle("lib-open", open);
+    if (face) {
+      face.setAttribute("aria-hidden", open ? "true" : "false");
+      if ("inert" in face) face.inert = open;
+    }
+  }
+
+  function libClose() {
+    setLibScreen(false);
+  }
+
+  function renderLib() {
+    const slot = state.lib.slot;
+    el.libSlots.innerHTML = "";
+    for (let n = 1; n <= 4; n++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lib-slot" + (n === slot ? " selected" : "");
+      btn.dataset.slot = String(n);
+      const id = state.slots[n - 1];
+      const pill = document.createElement("span");
+      pill.className = "pill";
+      pill.textContent = "Prog " + n;
+      const sub = document.createElement("span");
+      sub.className = "sub";
+      sub.textContent = id == null ? "空白" : String(id);
+      btn.appendChild(pill);
+      btn.appendChild(sub);
+      el.libSlots.appendChild(btn);
+    }
+
+    const storedId = state.slots[slot - 1];
+    const stored = storedId != null ? progById(storedId) : null;
+    if (!stored) {
+      el.libStatus.textContent = "Prog " + slot + " 空白";
+      el.libBytes.textContent = "0 / " + PROG_CAP + " B";
+    } else {
+      el.libStatus.textContent = "Prog " + slot + " 已儲存 · " + stored.prog.zh;
+      el.libBytes.textContent = stored.prog.bytes + " / " + PROG_CAP + " B";
+    }
+
+    el.libList.innerHTML = "";
+    const items = PROG_LIB.slice().sort((a, b) => a.id - b.id);
+    items.forEach((p) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lib-item" + (state.lib.pick === p.id ? " selected" : "");
+      btn.dataset.id = String(p.id);
+      const no = document.createElement("span");
+      no.className = "no";
+      no.textContent = String(p.id);
+      const mid = document.createElement("span");
+      mid.className = "mid";
+      const nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = p.zh;
+      const subl = document.createElement("span");
+      subl.className = "subl";
+      subl.textContent = progSubtitle(p);
+      mid.appendChild(nm);
+      mid.appendChild(subl);
+      const tick = document.createElement("span");
+      tick.className = "tick";
+      tick.textContent = state.lib.pick === p.id ? "✓" : "";
+      btn.appendChild(no);
+      btn.appendChild(mid);
+      btn.appendChild(tick);
+      li.appendChild(btn);
+      el.libList.appendChild(li);
+    });
+
+    if (state.lib.pick == null) {
+      el.libStore.disabled = true;
+      el.libStore.textContent = "請先揀程式";
+    } else {
+      el.libStore.disabled = false;
+      el.libStore.textContent = "存入 Prog " + slot;
+    }
+  }
+
+  function libOpen() {
+    if (!state.power) return;
+    if (state.menu === "FMLA") fmlaExit();
+    if (state.menu === "PROG") progExit();
+    state.stoPending = false;
+    state.rclPending = false;
+    state.stoValue = null;
+    state.confirmVar = null;
+    clearMods();
+    const have = state.slots[state.lib.slot - 1];
+    state.lib.pick = have == null ? null : have;
+    renderLib();
+    setLibScreen(true);
+    updateDisplay();
+  }
+
+  function libStore() {
+    if (state.lib.pick == null) return;
+    const next = state.slots.slice();
+    next[state.lib.slot - 1] = state.lib.pick;
+    let used = 0;
+    for (let i = 0; i < next.length; i++) used += bytesOf(next[i]);
+    if (used > PROG_CAP) {
+      el.libStore.disabled = true;
+      el.libStore.textContent = "超過 680 B";
+      return;
+    }
+    state.slots = next;
+    saveSlots();
+    renderLib();
+    renderSlotIndicators();
+  }
+
+  document.getElementById("libLaunch").addEventListener("click", () => {
+    if (!state.power) return;
+    if (state.lib.open) libClose();
+    else libOpen();
+  });
+  document.getElementById("libDone").addEventListener("click", libClose);
+  el.libSlots.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-slot]");
+    if (!btn) return;
+    state.lib.slot = parseInt(btn.dataset.slot, 10);
+    const have = state.slots[state.lib.slot - 1];
+    state.lib.pick = have == null ? null : have;
+    renderLib();
+  });
+  el.libList.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-id]");
+    if (!btn) return;
+    state.lib.pick = parseInt(btn.dataset.id, 10);
+    renderLib();
+  });
+  el.libStore.addEventListener("click", libStore);
+
+
 
 
   function letterFromButton(btn) {
@@ -2844,6 +3476,7 @@ html, body {
 
   function handle(act) {
     if (!state.power && act !== "on") return;
+    if (state.lib.open) return;
 
     if (state.menu === "MODE") {
       clearMods();
@@ -2890,7 +3523,6 @@ html, body {
       updateDisplay();
       return;
     }
-    if (act === "hyp") { state.hyp = !state.hyp; updateDisplay(); return; }
     if (act === "on") {
       if (state.shift) { state.power = false; clearMods(); updateDisplay(); return; }
       state.power = true;
@@ -2904,6 +3536,7 @@ html, body {
     if (state.confirmVar) state.confirmVar = null;
 
     // SHIFT+RCL (=STO) then letter key (ALPHA map, no ALPHA needed): e.g. 8 → SHIFT → RCL → B
+    // Must run before HYP, because C is the red label on the hyp key.
     if (state.stoPending) {
       if (act === "ac") { doAC(); return; }
       if (act === "del") {
@@ -2936,6 +3569,8 @@ html, body {
       }
       return;
     }
+
+    if (act === "hyp") { state.hyp = !state.hyp; updateDisplay(); return; }
 
     if (state.shift && btn && btn.dataset.shift) {
       const s = btn.dataset.shift;
@@ -3145,47 +3780,62 @@ html, body {
     updateDisplay();
   }
 
+  function syncSegFont() {
+    const t = el.result.textContent || "";
+    el.result.classList.toggle("seg", /^−?-?[0-9]+(\.[0-9]*)?$/.test(t));
+  }
+
   function updateDisplay() {
     el.lcd.classList.toggle("off", !state.power);
     el.lcd.classList.toggle("error", !!state.error);
+    el.lcd.classList.remove("prog-ask");
+    if (el.indRow) el.indRow.classList.remove("show-slots");
     if (state.menu !== "FMLA" && state.menu !== "PROG") el.lcd.classList.remove("fmla-menu");
     el.indShift.classList.toggle("active", state.shift);
     el.indAlpha.classList.toggle("active", state.alpha);
     el.indHyp.classList.toggle("active", state.hyp);
-    el.indM.classList.toggle("active", isComplex(state.memory)
-      ? (state.memory.re !== 0 || state.memory.im !== 0)
-      : state.memory !== 0);
+    // Idle face matches the photo: M at the left, D at the right. COMP stays hidden until another mode is on.
+    el.indM.classList.add("active");
     el.indAngle.textContent = state.angle === "DEG" ? "D" : state.angle === "RAD" ? "R" : "G";
     el.indAngle.classList.add("active");
     el.indMode.textContent = state.mode === "COMP" ? "COMP" : state.mode;
-    el.indMode.classList.add("active");
+    const idleComp = state.mode === "COMP" && !state.menu;
+    el.indMode.classList.toggle("active", !idleComp);
     if (el.shiftBtn) el.shiftBtn.classList.toggle("active-mod", state.shift);
     if (el.alphaBtn) el.alphaBtn.classList.toggle("active-mod", state.alpha);
 
-    if (!state.power) { el.expr.textContent = ""; el.result.textContent = ""; return; }
+    if (!state.power) { el.lcd.classList.remove("idle"); el.expr.textContent = ""; el.result.textContent = ""; el.result.classList.remove("seg"); return; }
 
-    if (state.menu === "MODE") { el.expr.textContent = "MODE"; el.result.textContent = "1:COMP 2:CMPLX 3:EQN"; return; }
-    if (state.menu === "SETUP") { el.expr.textContent = "SETUP"; el.result.textContent = "1:Deg 2:Rad 3:Gra"; return; }
-    if (state.menu === "PROG") { progUpdateDisplay(); return; }
-    if (state.menu === "FMLA") { fmlaUpdateDisplay(); return; }
+    if (state.menu === "MODE") { el.lcd.classList.remove("idle"); el.result.classList.remove("seg"); el.expr.textContent = "MODE"; el.result.textContent = "1:COMP 2:CMPLX 3:EQN"; return; }
+    if (state.menu === "SETUP") { el.lcd.classList.remove("idle"); el.result.classList.remove("seg"); el.expr.textContent = "SETUP"; el.result.textContent = "1:Deg 2:Rad 3:Gra"; return; }
+    if (state.menu === "PROG") { el.lcd.classList.remove("idle"); progUpdateDisplay(); syncSegFont(); return; }
+    if (state.menu === "FMLA") { el.lcd.classList.remove("idle"); fmlaUpdateDisplay(); syncSegFont(); return; }
     if (state.stoPending) {
       const vs = formatValue(state.stoValue);
+      el.lcd.classList.remove("idle");
+      el.result.classList.remove("seg");
       el.expr.textContent = (vs !== null ? vs : "") + "→";
       el.result.textContent = "";
       return;
     }
     if (state.rclPending) {
+      el.lcd.classList.remove("idle");
+      el.result.classList.remove("seg");
       el.expr.textContent = "RCL";
       el.result.textContent = "";
       return;
     }
     if (state.confirmVar) {
+      el.lcd.classList.remove("idle");
       el.expr.textContent = state.confirmVar + "=";
       el.result.textContent = state.result;
+      syncSegFont();
       return;
     }
 
     if (state.error) {
+      el.lcd.classList.remove("idle");
+      el.result.classList.remove("seg");
       el.expr.textContent = exprToString();
       el.result.textContent = state.error;
       return;
@@ -3199,6 +3849,10 @@ html, body {
     if (!state.justEvaluated && state.cursor >= state.expr.length) exprStr += "▌";
     el.expr.textContent = exprStr || (state.justEvaluated ? exprToString() : "");
     el.result.textContent = state.result;
+    const idle = !state.menu && !state.error && !state.expr.length && !state.justEvaluated && !state.stoPending && !state.rclPending;
+    el.lcd.classList.toggle("idle", idle);
+    if (idle) el.expr.textContent = "";
+    el.result.classList.toggle("seg", /^−?-?[0-9]+(\.[0-9]*)?$/.test(state.result || ""));
   }
 
   document.getElementById("keys").addEventListener("click", (e) => {
@@ -3218,6 +3872,11 @@ html, body {
     ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
   };
   window.addEventListener("keydown", (e) => {
+    if (state.lib.open) {
+      if (e.key === "Escape") libClose();
+      e.preventDefault();
+      return;
+    }
     if (e.key === "Shift") { handle("shift"); e.preventDefault(); return; }
     const act = keyMap[e.key];
     if (act) { e.preventDefault(); handle(act); }
@@ -3262,6 +3921,59 @@ html, body {
     let threw = false;
     try { p2.compute({ A: 1, B: 1, C: 0, D: 2, E: 2, F: 0 }); } catch (e) { threw = e.message === "Math ERROR"; }
     console.log((threw ? "OK" : "FAIL") + " PROG P2 singular → Math ERROR");
+  })();
+
+  // Cosine Formula (catalog 16): SSS / SAS, Ans reuse, memories A–Y left alone.
+  (function cosineSelfTest() {
+    const snap = {
+      memory: state.memory,
+      ans: state.ans,
+      angle: state.angle,
+      vars: Object.assign({}, state.vars),
+    };
+    function check(label, got, exp, tol) {
+      tol = tol == null ? 1e-9 : tol;
+      const ok = typeof got === "number" && Math.abs(got - exp) < tol;
+      console.log((ok ? "OK" : "FAIL") + " COS " + label + " => " + got + (ok ? "" : " (expected " + exp + ")"));
+      return ok;
+    }
+    try {
+      state.angle = "DEG";
+      ["A", "B", "C", "D", "E", "F", "X", "Y"].forEach((k, i) => { state.vars[k] = i + 1; });
+      state.memory = 9;
+      const p = progById(16).prog;
+      const sss = p.compute({ a: 6, b: 7, c: 5 });
+      check("SSS 6,7,5", sss, 44.415308597192976, 1e-9);
+      console.log((formatNumber(sss) === "44.4153086" ? "OK" : "FAIL") + " COS SSS display " + formatNumber(sss));
+      const letters = ["A", "B", "C", "D", "E", "F", "X", "Y"];
+      const untouched = letters.every((k, i) => state.vars[k] === i + 1);
+      console.log((untouched ? "OK" : "FAIL") + " COS SSS leaves A–Y");
+      console.log((state.memory === 42 ? "OK" : "FAIL") + " COS SSS uses M (a×b) => " + state.memory);
+      const sas = p.compute({ a: 6, b: 9, c: -78 });
+      check("SAS 6,9,-78", sas, 9.723452956212725, 1e-9);
+      console.log((formatNumber(sas) === "9.723452956" ? "OK" : "FAIL") + " COS SAS display " + formatNumber(sas));
+      const still = letters.every((k, i) => state.vars[k] === i + 1);
+      console.log((still ? "OK" : "FAIL") + " COS SAS leaves A–Y");
+      state.ans = sas;
+      const chained = p.compute({ a: state.ans, b: 4, c: 6 });
+      const expectCh = Math.acos((sas * sas + 16 - 36) / (8 * sas)) * 180 / Math.PI;
+      check("Ans,4,6 angle", chained, expectCh, 1e-9);
+      const side = p.compute({ a: 5, b: 8, c: -70 });
+      check("SAS 5,8,-70", side, Math.sqrt(89 - 80 * Math.cos(70 * Math.PI / 180)), 1e-9);
+      state.ans = side;
+      const story = p.compute({ a: state.ans, b: 4, c: 6 });
+      console.log((formatNumber(story) === "48.47504397" ? "OK" : "FAIL") + " COS storyboard Ans,4,6 => " + formatNumber(story));
+      console.log((letters.every((k, i) => state.vars[k] === i + 1) ? "OK" : "FAIL") + " COS storyboard still leaves A–Y");
+      let bad = false;
+      try { p.compute({ a: 1, b: 1, c: 5 }); } catch (e) { bad = e.message === "Math ERROR"; }
+      console.log((bad ? "OK" : "FAIL") + " COS impossible triangle → Math ERROR");
+      console.log((state.slots[1] === 2 ? "OK" : "FAIL") + " COS default Prog 2 is 聯立方程");
+    } finally {
+      state.memory = snap.memory;
+      state.ans = snap.ans;
+      state.angle = snap.angle;
+      state.vars = snap.vars;
+    }
   })();
 
   // FMLA self-tests
@@ -3309,6 +4021,7 @@ html, body {
   // Deep-link: open FMLA menu when URL has #fmla or ?fmla=1 (demo / screenshot)
   try {
     if (/[?&#]fmla(=1)?\b/i.test(location.href)) fmlaOpen();
+    else if (/[?&#]lib(=1)?\b/i.test(location.href)) libOpen();
   } catch (e) {}
 })();
 
