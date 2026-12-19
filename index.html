@@ -33,9 +33,9 @@
   --key-maroon: #6e2428;
   --key-maroon-hi: #8a3238;
   --key-replay: #b4b8c0;
-  --shift-col: #d4a010;
-  --alpha-col: #c02828;
-  --blue-lab: #1a5aa8;
+  --shift-col: #c4920c;
+  --alpha-col: #d01818;
+  --blue-lab: #1a56b0;
   --lab: #f4f4f4;
 }
 
@@ -84,27 +84,27 @@ html, body {
 
 /* ===== LCD — green-grey, black frame + silver bezel ===== */
 .lcd {
-  background: #c5d4b6;
-  border-radius: 4px;
-  padding: 7px 10px 8px;
-  min-height: 86px;
+  background: #c9d3b6;
+  border-radius: 3px;
+  padding: 6px 10px 7px;
+  min-height: 98px;
   box-shadow:
-    0 0 0 1px #8d9488,
-    0 0 0 7px #f7f8f9,
-    0 0 0 8px #d5d7dc,
-    0 3px 6px rgba(0,0,0,.12) inset;
-  margin: 2px 6px 14px;
+    0 0 0 1px #9aa392,
+    0 0 0 8px #f4f5f6,
+    0 0 0 9px #cfd2d6,
+    inset 0 1px 2px rgba(40,50,30,.12);
+  margin: 2px 6px 2px;
   position: relative;
   overflow: hidden;
 }
 .lcd-bar {
   display: none;
   position: absolute;
-  left: 12px;
-  top: 28px;
-  width: 5px;
-  height: 28px;
-  background: #1a2218;
+  left: 14px;
+  top: 30px;
+  width: 7px;
+  height: 42px;
+  background: #1c2418;
   border-radius: 1px;
   z-index: 2;
 }
@@ -112,21 +112,10 @@ html, body {
 .lcd-result.seg {
   font-family: "DSEG7", "Courier New", monospace;
   font-weight: 700;
-  letter-spacing: .06em;
-  font-size: 28px;
-}
-.lcd::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,.035) 2px,
-    rgba(0,0,0,.035) 3px
-  );
-  pointer-events: none;
+  letter-spacing: .04em;
+  font-size: 40px;
+  line-height: 1;
+  min-height: 44px;
 }
 .lcd-indicators {
   display: flex;
@@ -143,9 +132,15 @@ html, body {
 }
 .ind { opacity: 0; }
 .ind.active { opacity: 1; color: var(--lcd-ink); }
-.ind-box.active {
-  outline: none;
-  padding: 0;
+#ind-angle.active {
+  opacity: 1;
+  color: var(--lcd-ink);
+  border: 1.5px solid #1c2418;
+  padding: 0 2px 0;
+  line-height: 11px;
+  min-width: 12px;
+  text-align: center;
+  font-size: 9px;
 }
 .ind-right {
   margin-left: auto;
@@ -457,12 +452,26 @@ html, body {
   align-items: stretch;
 }
 .row-top {
-  grid-template-columns: 1fr 1fr 88px 1.2fr 0.9fr;
-  gap: 4.5px;
-  margin-bottom: 3px;
-  align-items: end;
+  grid-template-columns: 1.08fr 1fr 118px 1.2fr 1fr;
+  gap: 4px;
+  margin: 2px 0 0;
+  align-items: center;
+  min-height: 100px;
+  position: relative;
+  z-index: 3;
 }
 .row-4 { grid-template-columns: repeat(4, 1fr); }
+.row-prog {
+  grid-template-columns: 1.15fr 1.15fr 118px 1fr 1fr;
+  align-items: center;
+  margin-top: -8px;
+}
+.above-prog {
+  grid-template-columns: 1.15fr 1.15fr 118px 1fr 1fr;
+  margin-top: -28px;
+  position: relative;
+  z-index: 2;
+}
 .row-6 { grid-template-columns: repeat(6, 1fr); }
 .row-5 { grid-template-columns: repeat(5, 1fr); }
 
@@ -547,49 +556,75 @@ html, body {
 .above {
   display: grid;
   gap: 4.5px;
-  margin-bottom: -1px;
-  min-height: 11px;
+  margin-bottom: 1px;
+  min-height: 13px;
   pointer-events: none;
+  align-items: end;
 }
+.above.has-stack { min-height: 24px; }
 .above-4 { grid-template-columns: repeat(4, 1fr); }
+.replay-gap { display: block; min-height: 1px; }
 .above-6 { grid-template-columns: repeat(6, 1fr); }
 .above-5 { grid-template-columns: repeat(5, 1fr); }
 .above span {
   text-align: center;
-  font-size: 7.5px;
+  font-size: 9.5px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   color: var(--shift-col);
+}
+.above span.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  overflow: visible;
+}
+.above span.mark {
+  font-size: 7.5px;
+  letter-spacing: -.02em;
 }
 .above span.alpha { color: var(--alpha-col); }
 .above span.blue { color: var(--blue-lab); }
 .above span.split {
   display: flex;
   justify-content: space-between;
-  padding: 0 2px;
+  align-items: baseline;
+  gap: 3px;
+  width: 100%;
+  padding: 0 1px;
 }
 .above span.dim { opacity: .0; }
 
-/* Top keys — curved gray keys. SHIFT and ALPHA faces stay blank. */
+/* Top keys — irregular wedges that follow the REPLAY arc. Faces stay blank. */
 .key-pill {
-  border-radius: 42% 42% 48% 48% / 52% 52% 48% 48%;
-  min-height: 30px;
-  height: 32px;
+  border-radius: 0;
+  min-height: 36px;
+  height: 38px;
   padding: 2px 4px;
   align-items: center;
-  background: linear-gradient(180deg, #9aa1a9, #6e757e);
-  box-shadow:
-    0 2px 0 #5c636c,
-    0 1px 0 rgba(255,255,255,.35) inset;
+  background: linear-gradient(180deg, #9aa1a9 0%, #747b84 52%, #5e656e 100%);
+  box-shadow: none;
+  filter: drop-shadow(0 2px 0 #585f68) drop-shadow(0 1px 1px rgba(0,0,0,.24));
 }
 .key-pill .lab { font-size: 8px; letter-spacing: .02em; font-weight: 800; color: #f7f7f8; }
-.key-pill.key-func {
-  background: linear-gradient(180deg, #9aa1a9, #6e757e);
-  border-radius: 46% 46% 42% 42% / 58% 58% 42% 42%;
-  min-height: 30px;
-  height: 32px;
+.key-pill.key-func,
+.key-pill.key-mode,
+.key-pill.key-on {
+  background: linear-gradient(180deg, #9aa1a9 0%, #747b84 52%, #5e656e 100%);
+  border-radius: 0;
+  min-height: 36px;
+  height: 38px;
+}
+.key-shift-mod { clip-path: url(#clip-shift); }
+.key-alpha-mod { clip-path: url(#clip-alpha); height: 40px; margin-top: 6px; }
+.key-mode { clip-path: url(#clip-mode); height: 40px; margin-top: 6px; }
+.key-on { clip-path: url(#clip-on); }
+.key-pill:active, .key-pill.pressed {
+  transform: translateY(1px);
+  filter: drop-shadow(0 1px 0 #5a616a) brightness(.94);
 }
 .top-slot {
   display: flex;
@@ -601,26 +636,36 @@ html, body {
 }
 .top-slot .key { width: 100%; }
 .top-lab {
-  font-size: 8px;
+  font-size: 8.5px;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: .02em;
   line-height: 1;
+  text-align: center;
+  color: #3a3e44;
+  white-space: nowrap;
 }
 .top-lab.shift { color: #b8860b; }
 .top-lab.alpha { color: #c02828; }
+.top-lab .setup { color: #b8860b; margin-left: 3px; }
 .replay-well {
-  width: 84px;
-  height: 84px;
+  width: 118px;
+  height: 118px;
+  margin: 0 auto -46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e7e8eb;
+  background: #eceef1;
   box-shadow:
-    inset 0 2px 4px rgba(0,0,0,.16),
-    inset 0 -1px 0 rgba(255,255,255,.8),
+    inset 0 0 0 3px #9ea3aa,
+    inset 0 4px 6px rgba(0,0,0,.32),
+    inset 0 -2px 3px rgba(255,255,255,.9),
+    0 0 0 1px #d0d3d8,
     0 1px 0 #fff;
   justify-self: center;
+  align-self: start;
+  position: relative;
+  z-index: 4;
 }
 .key-shift-mod .lab { color: #e8b820; font-weight: 800; }
 .key-alpha-mod .lab { color: #e04848; font-weight: 800; }
@@ -633,11 +678,13 @@ html, body {
 
 /* Prog / FMLA — bright orange, rounded oval */
 .key-orange {
-  background: linear-gradient(180deg, #ff9a3c, #f07818 58%, #e06810);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.38), transparent 46%),
+    linear-gradient(180deg, #ffb15a, #f07818 58%, #dc6410);
   box-shadow:
     0 2px 0 #b85a10,
-    0 1px 0 rgba(255,255,255,.4) inset,
-    0 -1px 0 rgba(0,0,0,.12) inset;
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 -1px 0 rgba(0,0,0,.14) inset;
   min-height: 32px;
   border-radius: 999px;
   padding: 6px 2px 5px;
@@ -646,67 +693,89 @@ html, body {
 .key-orange .lab { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: .02em; }
 
 .key-num {
-  background: linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
-  min-height: 42px;
-  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 40px;
+  border-radius: 11px;
   box-shadow:
     0 2px 0 #050506,
-    0 1px 0 rgba(255,255,255,.16) inset;
+    0 1px 0 rgba(255,255,255,.22) inset;
 }
 .key-num .lab { font-size: 16px; font-weight: 800; }
 
 .key-op {
-  background: linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
-  min-height: 42px;
-  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 40px;
+  border-radius: 11px;
 }
 .key-op .lab { font-size: 16px; font-weight: 800; }
 
 /* DEL / AC — black keys, red lettering, same black as the number keys */
 .key-maroon {
-  background: linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
   box-shadow:
     0 2px 0 #050506,
-    0 1px 0 rgba(255,255,255,.16) inset;
-  min-height: 42px;
-  border-radius: 20px;
+    0 1px 0 rgba(255,255,255,.22) inset;
+  min-height: 40px;
+  border-radius: 11px;
 }
 .key-maroon .lab { font-size: 12px; font-weight: 800; color: #e23b3b; }
 
 .key-exe {
-  background: linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10);
-  min-height: 42px;
-  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+  min-height: 40px;
+  border-radius: 11px;
   box-shadow:
     0 2px 0 #050506,
-    0 1px 0 rgba(255,255,255,.12) inset;
+    0 1px 0 rgba(255,255,255,.18) inset;
 }
 .key-exe .lab { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
 
 .key-func {
-  min-height: 32px;
+  min-height: 30px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #3a3d44, #141518 58%, #0d0e11);
+  padding: 4px 2px 5px;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28), transparent 40%),
+    linear-gradient(180deg, #4a4e56 0%, #1a1c20 48%, #090a0c 100%);
+  box-shadow:
+    0 2px 0 #050506,
+    0 1px 0 rgba(255,255,255,.32) inset,
+    0 -1px 2px rgba(0,0,0,.35) inset;
 }
-.key-func .lab { font-size: 10.5px; }
-.key-ans { min-height: 42px; border-radius: 20px; background: linear-gradient(180deg, #3a3d44, #141518 55%, #0c0d10); }
+.key-func .lab { font-size: 11px; font-weight: 800; }
+.key-ans {
+  min-height: 40px;
+  border-radius: 11px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 42%),
+    linear-gradient(180deg, #3c4048, #16181c 52%, #0a0b0d);
+}
 .key-ans .lab { font-size: 12px; }
 
 /* Large circular REPLAY pad */
 .replay {
   position: relative;
-  width: 70px;
-  height: 70px;
+  width: 96px;
+  height: 96px;
   margin: 0 auto;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 28%, rgba(255,255,255,.38), transparent 46%),
-    linear-gradient(160deg, #c5c8ce, #9aa0a8 48%, #7e848c);
+    radial-gradient(circle at 36% 28%, rgba(255,255,255,.18), transparent 40%),
+    linear-gradient(165deg, #7c828a, #5c626a 52%, #4a5058);
   box-shadow:
-    0 3px 0 #6a7078,
-    0 1px 0 rgba(255,255,255,.55) inset,
-    0 -2px 3px rgba(0,0,0,.18) inset,
-    0 0 0 1px #8b9098;
+    0 3px 0 #555b63,
+    0 1px 0 rgba(255,255,255,.45) inset,
+    0 -3px 5px rgba(0,0,0,.22) inset,
+    0 0 0 1px #6e747c;
   overflow: hidden;
   justify-self: center;
   align-self: center;
@@ -793,17 +862,19 @@ html, body {
   .calc-shell { padding: 12px 8px 16px; border-radius: 20px 20px 40px 40px; }
   .calc { padding: 0; }
   .key { min-height: 30px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; border-radius: 10px; }
   .key .lab { font-size: 10px; }
   .key-num .lab, .key-op .lab { font-size: 14px; }
   .lcd-expr { font-size: 16px; min-height: 22px; }
   .lcd-result { font-size: 21px; }
-  .above span, .blue-labs span { font-size: 6.5px; }
+  .above span, .blue-labs span { font-size: 7.5px; }
   .row, .keys, .above { gap: 3.5px; }
   .key-orange { border-radius: 999px; min-height: 30px; }
-  .replay { width: 58px; height: 58px; }
-  .replay-well { width: 70px; height: 70px; }
-  .row-top { grid-template-columns: 1fr 1fr 74px 1.15fr 0.85fr; }
+  .replay { width: 80px; height: 80px; }
+  .replay-well { width: 100px; height: 100px; margin-bottom: -36px; }
+  .row-top { grid-template-columns: 1fr 1fr 100px 1.15fr 0.95fr; min-height: 100px; }
+  .row-prog, .above-prog { grid-template-columns: 1.1fr 1.1fr 100px 1fr 1fr; }
+  .lcd-result.seg { font-size: 34px; }
 }
 @media (min-width: 480px) {
   .calc-shell { width: 400px; }
@@ -812,6 +883,22 @@ html, body {
   </style>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <clipPath id="clip-shift" clipPathUnits="objectBoundingBox">
+        <path d="M0.18,0.05 C0.04,0.08 0.00,0.28 0.00,0.50 C0.00,0.74 0.06,0.95 0.20,0.97 L0.84,0.94 Q0.72,0.50 0.86,0.06 L0.24,0.03 Z"/>
+      </clipPath>
+      <clipPath id="clip-alpha" clipPathUnits="objectBoundingBox">
+        <path d="M0.16,0.08 C0.03,0.12 0.00,0.32 0.01,0.54 C0.02,0.78 0.08,0.97 0.24,0.99 L0.78,0.94 Q0.64,0.50 0.80,0.06 C0.58,0.02 0.30,0.04 0.16,0.08 Z"/>
+      </clipPath>
+      <clipPath id="clip-mode" clipPathUnits="objectBoundingBox">
+        <path d="M0.84,0.08 C0.97,0.12 1.00,0.32 0.99,0.54 C0.98,0.78 0.92,0.97 0.76,0.99 L0.22,0.94 Q0.36,0.50 0.20,0.06 C0.42,0.02 0.70,0.04 0.84,0.08 Z"/>
+      </clipPath>
+      <clipPath id="clip-on" clipPathUnits="objectBoundingBox">
+        <path d="M0.82,0.05 C0.96,0.08 1.00,0.28 1.00,0.50 C1.00,0.74 0.94,0.95 0.80,0.97 L0.16,0.94 Q0.28,0.50 0.14,0.06 L0.76,0.03 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
   <div class="page">
     <div class="calc-shell">
     <div class="calc" id="calc" role="application" aria-label="fx-50FH II style calculator">
@@ -831,7 +918,7 @@ html, body {
           <span id="ind-hyp" class="ind">hyp</span>
           <span id="ind-m" class="ind active">M</span>
           <span class="ind-right">
-            <span id="ind-angle" class="ind active">D</span>
+            <span id="ind-angle" class="ind ind-box active">D</span>
             <span id="ind-mode" class="ind">COMP</span>
           </span>
           <span id="ind-slots" class="slot-ind" aria-hidden="true"><i data-slot="1">P1</i><i data-slot="2">P2</i><i data-slot="3">P3</i><i data-slot="4">P4</i></span>
@@ -862,27 +949,29 @@ html, body {
           </div>
           </div>
           <div class="top-slot">
-            <span class="top-lab">&nbsp;</span>
-            <button type="button" class="key key-pill key-func" data-act="mode"
-              data-shift="setup" data-shift-lab="SETUP"><span class="lab tiny">MODE<br>SET UP</span></button>
+            <span class="top-lab mode">MODE <span class="setup">SET UP</span></span>
+            <button type="button" class="key key-pill key-mode" data-act="mode"
+              data-shift="setup" data-shift-lab="SETUP" aria-label="MODE"></button>
           </div>
           <div class="top-slot">
-            <span class="top-lab">&nbsp;</span>
-            <button type="button" class="key key-pill key-func" data-act="on"
-              data-shift="off" data-shift-lab="OFF"><span class="lab">ON</span></button>
+            <span class="top-lab on">ON</span>
+            <button type="button" class="key key-pill key-on" data-act="on"
+              data-shift="off" data-shift-lab="OFF" aria-label="ON"></button>
           </div>
         </div>
 
         <!-- Prog FMLA x⁻¹ x³ -->
-        <div class="above above-4">
+        <div class="above above-prog">
           <span>EXIT</span>
-          <span class="dim">·</span>
-          <span class="split"><span style="color:var(--shift-col)">x!</span><span class="blue" style="color:var(--blue-lab);font-size:6.5px">LOGIC</span></span>
+          <span class="dim"></span>
+          <span class="dim"></span>
+          <span class="split"><span>x!</span><span class="blue">LOGIC</span></span>
           <span>∛</span>
         </div>
-        <div class="row row-4">
+        <div class="row row-prog">
           <button type="button" class="key key-orange" data-act="prog" data-shift="exit" data-shift-lab="EXIT"><span class="lab">Prog</span></button>
           <button type="button" class="key key-orange" data-act="fmla"><span class="lab">FMLA</span></button>
+          <span class="replay-gap" aria-hidden="true"></span>
           <button type="button" class="key key-func" data-act="inv"
             data-shift="fact" data-shift-lab="x!"><span class="lab">x<sup>−1</sup></span></button>
           <button type="button" class="key key-func" data-act="cube"
@@ -892,11 +981,11 @@ html, body {
         <!-- ab/c √ x² ^ log ln -->
         <div class="above above-6">
           <span>d/c</span>
-          <span class="dim">·</span>
+          <span class="dim"></span>
           <span class="blue">DEC</span>
-          <span class="blue">HEX</span>
+          <span class="split"><span>x√</span><span class="blue">HEX</span></span>
           <span class="split"><span>10ˣ</span><span class="blue">BIN</span></span>
-          <span class="split"><span>eˣ</span><span class="blue">OCT</span></span>
+          <span class="split"><span>eˣ</span><span class="blue">OCT</span><span>e</span></span>
         </div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="frac"
@@ -913,8 +1002,8 @@ html, body {
 
         <!-- (−) °'" hyp sin cos tan -->
         <div class="above above-6">
-          <span class="alpha">A</span>
-          <span class="alpha">B</span>
+          <span class="split"><span>∠ π</span><span class="alpha">A</span></span>
+          <span class="split"><span>←</span><span class="alpha">B</span></span>
           <span class="alpha">C</span>
           <span class="split"><span>sin⁻¹</span><span class="alpha">D</span></span>
           <span class="split"><span>cos⁻¹</span><span class="alpha">E</span></span>
@@ -939,13 +1028,13 @@ html, body {
         </div>
 
         <!-- RCL ENG ( ) , M+ -->
-        <div class="above above-6">
+        <div class="above above-6 has-stack">
           <span>STO</span>
-          <span>←</span>
+          <span class="split"><span>←</span><span class="alpha">i</span></span>
           <span>%</span>
           <span class="split"><span>Abs</span><span class="alpha">X</span></span>
-          <span class="split"><span>; Conjg</span><span class="alpha">Y</span></span>
-          <span class="split"><span>M− DT</span><span class="alpha">M</span></span>
+          <span class="stack"><span class="split"><span>;</span><span class="alpha">Y</span></span><span>Conjg</span></span>
+          <span class="split"><span>M−</span><span class="alpha">M</span></span>
         </div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="rcl"
@@ -965,12 +1054,12 @@ html, body {
         </div>
 
         <!-- 7 8 9 DEL AC -->
-        <div class="above above-5">
+        <div class="above above-5 has-stack">
           <span>CONST</span>
-          <span class="dim">·</span>
+          <span class="dim"></span>
           <span class="split"><span>Larg</span><span>CLR</span></span>
           <span>INS</span>
-          <span>OFF</span>
+          <span class="stack"><span><span class="blue">DT</span> <span class="blue">CL</span></span><span>OFF</span></span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="7"><span class="lab">7</span></button>
@@ -1005,8 +1094,8 @@ html, body {
           <span>[S-SUM]</span>
           <span>[S-VAR]</span>
           <span>[P-CMD]</span>
-          <span>r∠θ Pol</span>
-          <span>a+bi Rec</span>
+          <span class="split"><span class="mark">r∠θ</span><span>Pol</span></span>
+          <span class="split"><span class="mark">a+bi</span><span>Rec</span></span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="1"><span class="lab">1</span></button>
