@@ -3182,6 +3182,10 @@ html, body {
       if ((ch === ":" || ch === "\n") && depth === 0) {
         if (cur.trim()) out.push(cur.trim());
         cur = "";
+      } else if (ch === "◢" && depth === 0) {
+        cur += ch;
+        if (cur.trim()) out.push(cur.trim());
+        cur = "";
       } else cur += ch;
     }
     if (cur.trim()) out.push(cur.trim());
