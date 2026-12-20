@@ -6,626 +6,286 @@
   <title>fx-50FH II style — 教育用網頁計數機</title>
   <style>
 :root {
-  --shell: #121314;
-  --shell-hi: #2a2c30;
-  --shell-edge: #0a0a0b;
-  --face: #c5c9d0;
-  --face-hi: #e8ebf0;
-  --face-mid: #d0d4db;
-  --face-lo: #a4a9b2;
-  --lcd-bg: #9aa88a;
-  --lcd-ink: #1a2214;
-  --lcd-dim: #6a7858;
-  --key-dark: #4a4e55;
-  --key-dark-hi: #5a5e66;
-  --key-num: #16171a;
-  --key-num-hi: #26282d;
-  --key-op: #2e3136;
-  --key-orange: #f07818;
-  --key-orange-hi: #ff9438;
-  --key-maroon: #6e2428;
-  --key-maroon-hi: #8a3238;
-  --key-replay: #b4b8c0;
-  --shift-col: #d4a010;
-  --alpha-col: #c02828;
-  --blue-lab: #1a5aa8;
-  --hkeaa: #c81818;
-  --super-fx: #2a6ab8;
-  --lab: #f4f4f4;
+  --face-hi: #ffffff;
+  --face-mid: #f4f5f6;
+  --face-lo: #dfe2e5;
+  --lcd-bg: #b3c6b1;
+  --lcd-ink: #14202e;
+  --key-hi: #2f333a;
+  --key-lo: #101216;
+  --key-orange: #f2760a;
+  --key-orange-hi: #ff8f2e;
+  --shift-col: #9a7b2d;
+  --alpha-col: #c0272d;
+  --blue-lab: #14707e;
+  --purple-lab: #6b2d7b;
+  --lab: #f7f7f7;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html, body {
-  min-height: 100%;
-  background: linear-gradient(165deg, #2a2c30 0%, #121416 100%);
+  height: 100%; overflow: hidden;
+  background: #0b0d0e;
   font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  color: #eee;
+  color: #111;
   -webkit-tap-highlight-color: transparent;
 }
-
 .page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 12px 28px;
-  gap: 14px;
+  height: 100dvh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0; gap: 8px;
 }
-
-/* Black plastic shell — thicker visible rim */
+/* Black outer rim, visible mainly at the bottom corners */
 .calc-shell {
-  width: min(380px, 100%);
-  background:
-    linear-gradient(180deg, #3a3c40 0%, var(--shell-hi) 8%, var(--shell) 55%, var(--shell-edge) 100%);
-  border-radius: 20px 20px 34px 34px;
-  padding: 12px 11px 16px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.18) inset,
-    0 -2px 4px rgba(0,0,0,.45) inset,
-    0 24px 52px rgba(0,0,0,.58),
-    0 3px 0 #000;
-  border: 1px solid #050505;
+  width: 440px; flex: none; transform-origin: top center;
+  background: linear-gradient(180deg, #26282b, #050607 70%);
+  border-radius: 30px 30px 110px 110px / 30px 30px 90px 90px;
+  padding: 3px 3px 14px;
+  box-shadow: 0 24px 52px rgba(0,0,0,.6);
 }
-
-/* Brushed silver faceplate */
+/* White faceplate */
 .calc {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.045) 0 1px,
-      transparent 1px 3px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0,0,0,.03) 0 1px,
-      transparent 1px 4px
-    ),
-    linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 28%, var(--face) 62%, var(--face-lo) 100%);
-  border-radius: 12px 12px 24px 24px;
-  padding: 9px 9px 11px;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.65) inset,
-    0 -1px 0 rgba(0,0,0,.14) inset,
-    0 2px 8px rgba(0,0,0,.22);
-  user-select: none;
-  position: relative;
-  border: 1px solid rgba(0,0,0,.12);
+  background: linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 45%, var(--face-lo) 100%);
+  border-radius: 27px 27px 104px 104px / 27px 27px 84px 84px;
+  padding: 22px 15px 36px;
+  display: flex; flex-direction: column;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(0,0,0,.14);
+  user-select: none; position: relative;
 }
-
-/* ===== Brand / solar ===== */
-.brand-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 8px;
-  padding: 1px 3px 2px;
+/* ===== 程式庫 button + dropdown ===== */
+.prog-lib-row { display: flex; justify-content: center; margin-bottom: 16px; position: relative; }
+.prog-lib-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: linear-gradient(180deg, #33373d, #14161a);
+  color: #fff; border: none; cursor: pointer;
+  font-size: 20px; font-weight: 600; letter-spacing: .14em;
+  padding: 9px 32px 10px 28px; border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  font-family: inherit;
 }
-
-.brand-block { color: #111; }
-.brand {
-  display: block;
-  font-weight: 900;
-  letter-spacing: .18em;
-  font-size: 14.5px;
-  line-height: 1.05;
-  font-family: Arial, Helvetica, "Helvetica Neue", sans-serif;
-  text-transform: uppercase;
+.prog-lib-btn .burger { color: var(--key-orange); font-size: 17px; letter-spacing: 0; }
+.prog-lib-btn .chev { font-size: 13px; opacity: .85; letter-spacing: 0; }
+.prog-lib-panel {
+  display: none; position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%); z-index: 50; width: min(368px, 96%);
+  background: #fff; border-radius: 14px; padding: 8px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.35); border: 1px solid #d8dbde;
 }
-.model {
-  display: block;
-  font-size: 11.5px;
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: .01em;
-  margin-top: 2px;
-  color: #1a1a1a;
-  font-family: Georgia, "Times New Roman", Times, serif;
+.prog-lib-panel.open { display: block; max-height: 62vh; overflow-y: auto; }
+.prog-lib-panel h3 { font-size: 12px; color: #8a8f96; letter-spacing: .12em; padding: 6px 10px 4px; }
+.prog-lib-panel button {
+  display: flex; width: 100%; align-items: baseline; gap: 10px;
+  background: none; border: none; cursor: pointer; text-align: left;
+  padding: 10px; border-radius: 9px; font-size: 16px; font-family: inherit; color: #16181b;
 }
-
-/* Solar cell — bronze/brown segmented panel */
-.solar {
-  width: 62px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 2px;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%),
-    repeating-linear-gradient(
-      90deg,
-      #4a3020 0 13px,
-      #2a1a10 13px 14px,
-      #3a2418 14px 27px,
-      #1e140c 27px 28px,
-      #453020 28px 41px,
-      #24180e 41px 42px,
-      #3e281c 42px 55px,
-      #1a120a 55px 56px,
-      #382418 56px 62px
-    );
-  border: 1px solid #1a1008;
-  box-shadow:
-    0 0 0 1px #7a7068,
-    0 1px 2px rgba(0,0,0,.4) inset,
-    0 1px 0 rgba(255,255,255,.25);
-}
-
-/* H.K.E.A.A. — five vertical orange/red ticks + red text; SUPER-FX PLUS blue */
-.approve-row {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 1px 3px 7px;
-  flex-wrap: nowrap;
-}
-.approve-dots {
-  display: inline-flex;
-  gap: 2.5px;
-  align-items: center;
-  flex-shrink: 0;
-}
-.approve-dots i {
-  display: block;
-  width: 3.5px;
-  height: 8px;
-  border-radius: 1px;
-  background: linear-gradient(180deg, #f07828, #d02818);
-  box-shadow: 0 0.5px 0 rgba(0,0,0,.25);
-  font-style: normal;
-}
-.approve-text {
-  color: var(--hkeaa);
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: .05em;
-  white-space: nowrap;
-  font-family: Arial, Helvetica, sans-serif;
-}
-.super-fx {
-  margin-left: auto;
-  font-size: 8.5px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: .05em;
-  color: var(--super-fx);
-  text-transform: uppercase;
-  font-family: Arial, Helvetica, sans-serif;
-  white-space: nowrap;
-}
-
-/* ===== LCD — green-grey, black frame + silver bezel ===== */
+.prog-lib-panel button:hover, .prog-lib-panel button:active { background: #f0f2f4; }
+.prog-lib-panel .pid { color: var(--key-orange); font-weight: 800; min-width: 34px; }
+.prog-lib-panel .pen { color: #8a8f96; font-size: 12px; white-space: nowrap; }
+.prog-lib-panel button { white-space: nowrap; }
+/* ===== LCD ===== */
 .lcd {
-  background: linear-gradient(180deg, #b0be9e, var(--lcd-bg) 40%, #8e9c7c);
-  border-radius: 3px;
-  padding: 6px 9px 7px;
-  min-height: 72px;
-  box-shadow:
-    0 0 0 2px #1e1e1e,
-    0 0 0 4px #9aa0a8,
-    0 0 0 5px #6a7078,
-    0 3px 7px rgba(0,0,0,.38) inset;
-  margin: 0 1px 9px;
-  position: relative;
-  overflow: hidden;
-}
-.lcd::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,0,0,.035) 2px,
-    rgba(0,0,0,.035) 3px
-  );
-  pointer-events: none;
+  background: linear-gradient(180deg, #bccdb9, var(--lcd-bg) 55%, #a9bda6);
+  border: 1.5px solid #5d6a5e; border-radius: 7px;
+  padding: 7px 14px 8px; min-height: 104px;
+  box-shadow: inset 0 2px 9px rgba(30,45,35,.28), 0 0 0 9px #f8f9f9, 0 0 0 10.5px #cfd3d7, 0 3px 7px rgba(0,0,0,.18);
+  margin: 0 11px 14px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
 }
 .lcd-indicators {
-  display: flex;
-  gap: 7px;
-  min-height: 12px;
+  display: flex; gap: 10px; min-height: 15px; align-items: flex-start;
   font-family: "Courier New", Consolas, monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--lcd-dim);
-  margin-bottom: 2px;
-  position: relative;
-  z-index: 1;
+  font-size: 12px; font-weight: 700; color: var(--lcd-ink);
+  position: relative; z-index: 1;
 }
-.ind { opacity: .22; }
-.ind.active { opacity: 1; color: var(--lcd-ink); }
-.ind-box.active {
-  outline: 1px solid var(--lcd-ink);
-  outline-offset: 1px;
-  padding: 0 1px;
-}
+.ind { opacity: 0; }
+.ind.active { opacity: 1; }
+#ind-m { margin-left: 34px; }
+#ind-angle { margin-left: auto; margin-right: 42px; }
+#ind-mode { display: none; }
+.ind-box.active { outline: 1.5px solid var(--lcd-ink); outline-offset: 1.5px; padding: 0 2px; }
 .lcd-expr, .lcd-result {
   font-family: "Courier New", Consolas, "Noto Sans Mono", monospace;
-  color: var(--lcd-ink);
-  text-align: right;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  position: relative;
-  z-index: 1;
+  color: var(--lcd-ink); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; position: relative; z-index: 1;
 }
-.lcd-expr {
-  min-height: 24px;
-  font-size: 18px;
-  letter-spacing: .02em;
-  opacity: .95;
-  text-align: left;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.lcd-result {
-  min-height: 28px;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  line-height: 1.15;
-}
-.lcd.error .lcd-result { font-size: 17px; letter-spacing: .05em; }
-.lcd.fmla-menu .lcd-result {
-  font-size: 15px;
-  letter-spacing: .02em;
-  font-weight: 700;
-  text-align: left;
-}
-.lcd.fmla-menu .lcd-expr { font-size: 15px; }
-.lcd.off { background: #5a6450; }
-.lcd.off .lcd-expr,
-.lcd.off .lcd-result,
-.lcd.off .ind { visibility: hidden; }
-
+.lcd-expr { min-height: 38px; font-size: 30px; font-weight: 700; line-height: 1.25; text-align: left; }
+.lcd-result { min-height: 46px; font-size: 47px; font-weight: 600; letter-spacing: -.04em; font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.1; text-align: right; margin-top: auto; }
+.lcd.error .lcd-result { font-size: 24px; }
+.lcd.fmla-menu .lcd-result { font-size: 19px; text-align: left; letter-spacing: .02em; }
+.lcd.fmla-menu .lcd-expr { font-size: 19px; min-height: 30px; }
+.lcd.off { background: #8b9a89; }
+.lcd.off .lcd-expr, .lcd.off .lcd-result, .lcd.off .ind { visibility: hidden; }
 /* ===== Keys ===== */
-.keys { display: flex; flex-direction: column; gap: 4.5px; }
-
-.row {
-  display: grid;
-  gap: 4.5px;
-  align-items: stretch;
-}
-.row-top {
-  grid-template-columns: 1fr 1fr 70px 1.15fr 0.85fr;
-  gap: 4.5px;
-  margin-bottom: 3px;
-  align-items: center;
-}
-.row-4 { grid-template-columns: repeat(4, 1fr); }
-.row-6 { grid-template-columns: repeat(6, 1fr); }
-.row-5 { grid-template-columns: repeat(5, 1fr); }
-
-.blue-labs {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4.5px;
-  margin: -1px 0 -2px;
-  min-height: 10px;
-  pointer-events: none;
-}
-.blue-labs span {
-  text-align: center;
-  font-size: 7px;
-  font-weight: 800;
-  color: var(--blue-lab);
-  letter-spacing: .02em;
-  line-height: 1;
-}
-
+.keys { display: flex; flex-direction: column; gap: 5px; flex: 1; justify-content: space-between; }
+.row { display: grid; gap: 7px; align-items: stretch; }
+.row-top { grid-template-columns: 1fr 1fr 100px 1fr 1fr; gap: 7px; align-items: center; }
+.row-4 { grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr; }
+.row-6 { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.row-5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .key {
-  position: relative;
-  border: none;
-  border-radius: 5px;
-  min-height: 34px;
-  padding: 10px 2px 4px;
-  cursor: pointer;
-  background: linear-gradient(180deg, var(--key-dark-hi), var(--key-dark));
+  position: relative; border: none; cursor: pointer;
+  border-radius: 17px 17px 19px 19px / 15px 15px 17px 17px;
+  min-height: 40px; padding: 4px 2px;
+  background: radial-gradient(120% 90% at 50% 0%, var(--key-hi), var(--key-lo) 72%);
   color: var(--lab);
-  box-shadow:
-    0 2.5px 0 #1e2024,
-    0 1px 0 rgba(255,255,255,.16) inset,
-    0 -1px 0 rgba(0,0,0,.2) inset;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  box-shadow: 0 3px 4px rgba(0,0,0,.4), inset 0 1.5px 1px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
   transition: transform .04s ease, filter .08s;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  font-family: inherit;
 }
-.key:active, .key.pressed {
-  transform: translateY(2px);
-  box-shadow: 0 0 0 #1e2024, 0 1px 2px rgba(0,0,0,.45) inset;
-  filter: brightness(.92);
-}
-.key .lab {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  pointer-events: none;
-}
-.key .lab.small { font-size: 9px; }
-.key .lab.tiny { font-size: 8px; line-height: 1.05; text-align: center; }
-.key .lab sup { font-size: .65em; }
-.key .face-shift, .key .face-alpha {
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  top: 2px;
-  font-size: 7px;
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
-  pointer-events: none;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.key .face-shift { color: var(--shift-col); }
-.key .face-alpha {
-  color: var(--alpha-col);
-  text-align: right;
-  left: auto;
-  width: 40%;
-}
-.key:has(.face-shift):has(.face-alpha) .face-shift {
-  text-align: left;
-  right: 42%;
-}
-
-/* Above-key printed labels (on silver face) */
-.above {
-  display: grid;
-  gap: 4.5px;
-  margin-bottom: -1px;
-  min-height: 11px;
-  pointer-events: none;
-}
-.above-4 { grid-template-columns: repeat(4, 1fr); }
+.key:active, .key.pressed { transform: translateY(2px); filter: brightness(1.25); box-shadow: 0 1px 2px rgba(0,0,0,.4), inset 0 2px 6px rgba(0,0,0,.6); }
+.key .lab { font-size: 19px; font-weight: 600; line-height: 1; pointer-events: none; }
+.key .lab.small { font-size: 14px; }
+.key .lab sup { font-size: .62em; }
+.key .lab .it { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.18em; }
+/* Printed labels above keys, on the white face */
+.above { display: grid; gap: 6px; min-height: 14px; align-items: end; pointer-events: none; margin-bottom: -2px; }
+.above-top { grid-template-columns: 1fr 1fr 100px 1fr 1fr; gap: 7px; }
+.above-4 { grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr; gap: 7px; }
 .above-6 { grid-template-columns: repeat(6, 1fr); }
-.above-5 { grid-template-columns: repeat(5, 1fr); }
-.above span {
-  text-align: center;
-  font-size: 7.5px;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  color: var(--shift-col);
+.above-5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.above > span {
+  text-align: center; font-size: 12px; font-weight: 700; line-height: 1.05;
+  white-space: nowrap; overflow: visible; color: var(--shift-col);
 }
-.above span.alpha { color: var(--alpha-col); }
-.above span.blue { color: var(--blue-lab); }
-.above span.split {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 2px;
-}
-.above span.dim { opacity: .0; }
-
-/* Top pill keys — flatter ovals */
+.above > span.big { font-size: 16px; }
+.above-top > span.big { font-size: 13px; text-align: center; }
+.above-top { margin-bottom: -26px; transform: translateY(12px); }
+.row-top { margin-top: 18px; }
+.replay { transform: translateY(47px); }
+.above > span.small { font-size: 10.5px; }
+.above > span.alpha { color: var(--alpha-col); }
+.above > span.blue { color: var(--blue-lab); }
+.above > span.dark { color: #23262b; }
+.above > span.split { display: flex; justify-content: space-between; align-items: baseline; padding: 0 3px; }
+.above > span.split .alpha { color: var(--alpha-col); }
+.above > span.split .blue { color: var(--blue-lab); }
+.above > span.split .dark { color: #23262b; }
+.above i.br { font-style: normal; color: var(--blue-lab); font-weight: 800; }
+.above i.brp { font-style: normal; color: var(--purple-lab); font-weight: 800; }
+.above .it { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+/* Top grey pill keys (blank faces; labels printed above) */
 .key-pill {
-  border-radius: 999px;
-  min-height: 24px;
-  height: 26px;
-  padding: 2px 4px;
-  align-items: center;
-  background: linear-gradient(180deg, #5a5e66, #3e4248);
-  box-shadow:
-    0 2px 0 #1a1c20,
-    0 1px 0 rgba(255,255,255,.2) inset;
+  min-height: 46px; height: 48px; margin: 0 3px;
+  background: radial-gradient(120% 100% at 50% 0%, #9aa0a7, #6f757d 75%);
+  box-shadow: 0 3px 4px rgba(0,0,0,.3), inset 0 1.5px 1px rgba(255,255,255,.55), inset 0 -3px 5px rgba(0,0,0,.3);
 }
-.key-pill .lab { font-size: 8.5px; letter-spacing: .03em; font-weight: 800; }
-.key-shift-mod .lab { color: #e8b820; font-weight: 800; }
-.key-alpha-mod .lab { color: #e04848; font-weight: 800; }
-.key-shift-mod.active-mod,
-.key-alpha-mod.active-mod {
-  outline: 2px solid #e8c040;
-  outline-offset: 1px;
-  filter: brightness(1.12);
-}
-
-/* Prog / FMLA — bright orange, rounded oval */
+.key-pill.kidney-l { border-radius: 54% 34% 38% 54% / 62% 54% 46% 54%; }
+.key-pill.kidney-r { border-radius: 34% 54% 54% 38% / 54% 62% 54% 46%; }
+.key-alpha-mod { transform: rotate(5deg) translateY(10px); }
+.row-top .key-pill[data-act="mode"] { transform: rotate(-5deg) translateY(10px); }
+.key-shift-mod.active-mod, .key-alpha-mod.active-mod { outline: 3px solid var(--key-orange); outline-offset: 1px; filter: brightness(1.15); }
+/* Prog / FMLA — orange ovals */
 .key-orange {
-  background: linear-gradient(180deg, var(--key-orange-hi), var(--key-orange) 55%, #d06010);
-  box-shadow:
-    0 2.5px 0 #7a3010,
-    0 1px 0 rgba(255,255,255,.35) inset,
-    0 -1px 0 rgba(0,0,0,.15) inset;
-  min-height: 32px;
-  border-radius: 16px;
-  padding: 6px 2px 5px;
-  align-items: center;
+  background: radial-gradient(120% 95% at 50% 0%, var(--key-orange-hi), var(--key-orange) 70%, #e06a08);
+  min-height: 42px; border-radius: 16px 16px 18px 18px / 15px 15px 17px 17px;
+  box-shadow: 0 3px 4px rgba(0,0,0,.35), inset 0 1.5px 1px rgba(255,255,255,.5), inset 0 -3px 5px rgba(140,60,0,.45);
 }
-.key-orange .lab { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: .02em; }
-
-.key-num {
-  background: linear-gradient(180deg, var(--key-num-hi), var(--key-num));
-  min-height: 40px;
-  border-radius: 6px;
-  box-shadow:
-    0 2.5px 0 #050506,
-    0 1px 0 rgba(255,255,255,.1) inset;
+.key-orange .lab { font-size: 20px; font-weight: 700; color: #fff; }
+.key-func { min-height: 40px; }
+.key-func .lab { font-size: 19px; }
+.key .lab-frac { font-size: 27px; font-weight: 600; }
+.key .lab-frac .frac-bc { font-size: 18px; vertical-align: 6px; margin-left: 2px; letter-spacing: .01em; }
+.key .lab-neg { font-size: 25px; font-weight: 600; letter-spacing: .04em; }
+.key .lab-sqrt { display: inline-flex; }
+.key .lab-sqrt svg { width: 32px; height: 25px; display: block; }
+.key .lab-pow { font-size: 24px; font-weight: 700; }
+.key .lab-dms { display: inline-flex; }
+.key .lab-dms svg { width: 46px; height: 24px; display: block; }
+.key .lab-comma { display: inline-flex; }
+.key .lab-comma svg { width: 16px; height: 22px; display: block; }
+.key .lab-dot { display: inline-flex; }
+.key .lab-dot svg { width: 14px; height: 14px; display: block; }
+.key .lab-paren { font-size: 24px; font-weight: 600; }
+.above .dark-i { color: #22262b; font-family: Georgia, "Times New Roman", serif; }
+.key-num, .key-op, .key-maroon, .key-exe, .key-ans {
+  min-height: 50px; border-radius: 20px 20px 23px 23px / 18px 18px 21px 21px;
 }
-.key-num .lab { font-size: 16px; font-weight: 800; }
-
-.key-op {
-  background: linear-gradient(180deg, #3a3e44, var(--key-op));
-  min-height: 40px;
-}
-.key-op .lab { font-size: 16px; font-weight: 800; }
-
-/* DEL / AC — black face, red legend */
-.key-maroon {
-  background: linear-gradient(180deg, #2a2c30, #0e0f12);
-  box-shadow:
-    0 2.5px 0 #000,
-    0 1px 0 rgba(255,255,255,.1) inset;
-  min-height: 40px;
-}
-.key-maroon .lab { font-size: 12px; font-weight: 800; color: #e04848; }
-
-.key-exe {
-  background: linear-gradient(180deg, #2e3036, #0e0f12);
-  min-height: 40px;
-  box-shadow:
-    0 2.5px 0 #000,
-    0 1px 0 rgba(255,255,255,.12) inset;
-}
-.key-exe .lab { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
-
-.key-func {
-  min-height: 32px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #585c64, #45494f);
-}
-.key-func .lab { font-size: 10.5px; }
-.key-ans { min-height: 40px; background: linear-gradient(180deg, #3a3e44, var(--key-op)); }
-.key-ans .lab { font-size: 12px; }
-
-/* Circular REPLAY pad — silver-grey plastic */
+.key-num .lab, .key-op .lab { font-size: 33px; font-weight: 600; }
+.key-maroon .lab { font-size: 25px; font-weight: 700; color: #e5484d; letter-spacing: .03em; }
+.key-ans .lab { font-size: 21px; font-weight: 700; letter-spacing: .01em; }
+.key .lab-exp { font-size: 21px; font-weight: 700; letter-spacing: .01em; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; transform: translateY(1px); }
+.key-exe .lab { font-size: 21px; font-weight: 800; letter-spacing: .03em; }
+/* Circular REPLAY pad */
 .replay {
-  position: relative;
-  width: 66px;
-  height: 66px;
-  margin: 0 auto;
+  position: relative; width: 104px; height: 94px; margin: 0 auto;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, rgba(255,255,255,.45), transparent 45%),
-    linear-gradient(160deg, #e0e4ec, var(--key-replay) 42%, #8a8e98);
-  box-shadow:
-    0 3px 0 #4a4e56,
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 -2px 3px rgba(0,0,0,.22) inset,
-    0 0 0 1px #6a6e76;
-  overflow: hidden;
-  justify-self: center;
-  align-self: center;
-  flex-shrink: 0;
-  -webkit-user-select: none;
-  user-select: none;
+  background: radial-gradient(circle at 36% 26%, #a8adb4, #7c828a 55%, #62676f);
+  box-shadow: 0 4px 6px rgba(0,0,0,.35), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -4px 7px rgba(0,0,0,.3), 0 0 0 1.5px #565b62;
+  overflow: hidden; justify-self: center; align-self: center; flex-shrink: 0;
+  -webkit-user-select: none; user-select: none;
 }
 .replay .r-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 7px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  color: #3a3e46;
-  pointer-events: none;
-  z-index: 3;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 13.5px; font-weight: 700; letter-spacing: .06em; color: rgba(76,81,88,.75);
+  pointer-events: none; z-index: 3;
 }
 .replay button.replay-btn {
-  /* Do NOT use .key — that min-height/chrome breaks the pad */
-  position: absolute;
-  border: none;
-  margin: 0;
-  padding: 0;
-  min-height: 0;
-  min-width: 0;
-  background: transparent;
-  color: #2e3238;
-  cursor: pointer;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: none;
-  border-radius: 0;
-  transform: none;
+  position: absolute; border: none; margin: 0; padding: 0; min-height: 0; min-width: 0;
+  background: transparent; color: rgba(60,65,72,.45); cursor: pointer;
+  font-size: 12px; font-weight: 800; line-height: 1; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; z-index: 2;
+  display: flex; align-items: center; justify-content: center; box-shadow: none;
 }
-.replay button.replay-btn:active,
-.replay button.replay-btn.pressed {
-  background: rgba(0,0,0,.14);
-  filter: none;
-  transform: none;
-  box-shadow: none;
-}
-/* Up/down: full-width strips (corners belong to ▲▼) */
-.replay .ru {
-  top: 0; left: 0; right: 0;
-  height: 36%;
-  align-items: flex-start;
-  padding-top: 3px;
-  z-index: 4;
-}
-.replay .rd {
-  bottom: 0; left: 0; right: 0;
-  height: 36%;
-  align-items: flex-end;
-  padding-bottom: 3px;
-  z-index: 4;
-}
-/* Left/right: side strips, inset vertically so they don't steal corners */
-.replay .rl {
-  left: 0; top: 28%; bottom: 28%;
-  width: 36%;
-  justify-content: flex-start;
-  padding-left: 3px;
-  z-index: 2;
-}
-.replay .rr {
-  right: 0; top: 28%; bottom: 28%;
-  width: 36%;
-  justify-content: flex-end;
-  padding-right: 3px;
-  z-index: 2;
-}
-
-.disclaimer {
-  max-width: 400px;
-  font-size: 11px;
-  line-height: 1.45;
-  color: #8a9098;
-  text-align: center;
-  padding: 0 8px;
-}
-
+.replay button.replay-btn:active, .replay button.replay-btn.pressed { background: rgba(0,0,0,.15); }
+.replay .ru { top: 0; left: 0; right: 0; height: 36%; align-items: flex-start; padding-top: 7px; z-index: 4; }
+.replay .rd { bottom: 0; left: 0; right: 0; height: 36%; align-items: flex-end; padding-bottom: 7px; z-index: 4; }
+.replay .rl { left: 0; top: 28%; bottom: 28%; width: 36%; justify-content: flex-start; padding-left: 7px; }
+.replay .rr { right: 0; top: 28%; bottom: 28%; width: 36%; justify-content: flex-end; padding-right: 7px; }
+.disclaimer { max-width: 420px; font-size: 10.5px; line-height: 1.45; color: #6d7278; text-align: center; padding: 2px 14px 14px; }
 @media (max-width: 380px) {
-  .calc-shell { padding: 9px 8px 13px; border-radius: 16px 16px 28px 28px; }
-  .calc { padding: 7px 6px 9px; }
-  .key { min-height: 30px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 36px; }
-  .key .lab { font-size: 10px; }
-  .key-num .lab, .key-op .lab { font-size: 14px; }
-  .lcd-expr { font-size: 16px; min-height: 22px; }
-  .lcd-result { font-size: 21px; }
-  .above span, .blue-labs span { font-size: 6.5px; }
-  .row, .keys, .above { gap: 3.5px; }
-  .key-orange { border-radius: 14px; min-height: 30px; }
-  .replay { width: 58px; height: 58px; }
-  .row-top { grid-template-columns: 1fr 1fr 60px 1.15fr 0.85fr; }
+  .calc { padding: 42px 10px 44px; }
+  .lcd { min-height: 118px; margin-bottom: 30px; }
+  .lcd-result { font-size: 40px; min-height: 44px; }
+  .lcd-expr { font-size: 26px; min-height: 36px; }
+  .above > span { font-size: 10px; }
+  .above > span.big { font-size: 13px; }
+  .key-func, .key { min-height: 42px; }
+  .key .lab, .key-func .lab { font-size: 15px; }
+  .key-orange { min-height: 40px; } .key-orange .lab { font-size: 17px; }
+  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 54px; }
+  .key-num .lab, .key-op .lab { font-size: 26px; }
+  .replay { width: 108px; height: 108px; }
+  .row-top, .above-top { grid-template-columns: 1fr 1fr 110px 1fr 1fr; }
 }
-@media (min-width: 480px) {
-  .calc-shell { width: 400px; }
-  .key-num, .key-op, .key-maroon, .key-exe, .key-ans { min-height: 42px; }
-}
-  </style>
+    .prgm-editor { margin: 14px 11px 0; background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  .prgm-head { display:flex; justify-content:space-between; align-items:center; font-weight:700; margin-bottom:8px; }
+  .prgm-editor textarea { width:100%; font-family: ui-monospace, Menlo, monospace; font-size:16px; padding:8px; border:1px solid #bbb; border-radius:8px; }
+  .prgm-foot { display:flex; gap:8px; align-items:center; margin-top:8px; }
+  .prgm-foot span { margin-right:auto; color:#555; font-size:13px; }
+  .prgm-foot button { padding:8px 16px; border-radius:8px; border:none; background:#f2760a; color:#fff; font-weight:700; cursor:pointer; }
+  .prgm-foot button:last-child { background:#888; }
+  .prgm-hint { font-size:12px; color:#666; margin-top:8px; line-height:1.5; }
+  .lcd.menu-small .lcd-result { font-size: 20px; text-align:left; letter-spacing:.01em; white-space:pre; font-family:ui-monospace,Menlo,monospace; }
+  .lcd.menu-small .lcd-expr { font-size: 19px; white-space:pre; font-family:ui-monospace,Menlo,monospace; }
+  .frac-sep{display:inline-block;width:.26em;height:.58em;border-right:.085em solid currentColor;border-bottom:.085em solid currentColor;margin:0 .14em;vertical-align:baseline}
+  .key.teach-next{outline:3px solid #e53935;outline-offset:2px;position:relative;z-index:5}
+  .teach-badge{position:absolute;top:-11px;right:-7px;background:#e53935;color:#fff;border-radius:50%;width:22px;height:22px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:6}
+  #teachBar{display:none;margin:0 11px 10px;background:#fff3f3;border:1.5px solid #e53935;border-radius:10px;padding:8px 12px;font-size:15px;color:#7a1010}
+  #teachBar.open{display:block}
+</style>
 </head>
 <body>
   <div class="page">
     <div class="calc-shell">
     <div class="calc" id="calc" role="application" aria-label="fx-50FH II style calculator">
-      <div class="brand-row">
-        <div class="brand-block">
-          <span class="brand">CASIO</span>
-          <span class="model">fx-50FH II</span>
+      <div class="prog-lib-row">
+        <button type="button" class="prog-lib-btn" id="progLibBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="burger">☰</span>程式庫<span class="chev">⌄</span>
+        </button>
+        <div class="prog-lib-panel" id="progLibPanel" role="menu">
+          <h3>程式 PROGRAM</h3>
+          <div id="progLibList"></div>
+          <h3>暫存器 REGISTERS</h3>
+          <div id="progLibRegs" style="padding:2px 10px 8px;font-size:13px;color:#555"></div>
+          <button type="button" id="progLibTeach"><span class="pid">教學</span>步驟記錄<span class="pen" id="teachState">關</span></button>
+          <div id="teachList" style="padding:2px 10px 8px;font-size:13px;color:#555"></div>
+          <h3>公式庫 FORMULA</h3>
+          <button type="button" id="progExport"><span class="pid">備份</span>匯出我入嘅 program<span class="pen">JSON</span></button>
+          <button type="button" id="progImport"><span class="pid">備份</span>匯入 program 備份<span class="pen">JSON</span></button>
+          <input type="file" id="progImportFile" accept=".json,application/json" style="display:none">
+          <button type="button" id="progLibFmla"><span class="pid">FMLA</span>內置公式<span class="pen">O1–O23</span></button>
         </div>
-        <span class="solar" title="Solar panel (decorative)"></span>
-      </div>
-      <div class="approve-row">
-        <span class="approve-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="approve-text">H.K.E.A.A. APPROVED</span>
-        <span class="super-fx">SUPER-FX PLUS</span>
       </div>
 
       <div class="lcd" id="lcd">
@@ -641,80 +301,87 @@ html, body {
         <div class="lcd-result" id="resultLine">0.</div>
       </div>
 
+      <div id="teachBar"></div>
       <div class="keys" id="keys">
         <!-- Top: SHIFT ALPHA | REPLAY | MODE SETUP ON -->
+        <div class="above above-top">
+          <span class="big" style="transform:translateX(2px)">SHIFT</span>
+          <span class="big alpha" style="transform:translate(4px,8px)">ALPHA</span>
+          <span></span>
+          <span class="split big" style="transform:translate(2px,11px);font-size:11px;letter-spacing:-.02em"><span class="dark">MODE</span><span>&nbsp;SETUP</span></span>
+          <span class="big dark">ON</span>
+        </div>
         <div class="row row-top">
-          <button type="button" class="key key-pill key-shift-mod" data-act="shift"><span class="lab">SHIFT</span></button>
-          <button type="button" class="key key-pill key-alpha-mod" data-act="alpha"><span class="lab">ALPHA</span></button>
+          <button type="button" class="key key-pill kidney-l key-shift-mod" data-act="shift" aria-label="SHIFT"></button>
+          <button type="button" class="key key-pill kidney-l key-alpha-mod" data-act="alpha" aria-label="ALPHA"></button>
           <div class="replay" aria-label="REPLAY">
             <span class="r-label">REPLAY</span>
-            <button type="button" class="replay-btn ru" data-act="up" aria-label="up" title="▲ history">▲</button>
-            <button type="button" class="replay-btn rl" data-act="left" aria-label="left" title="◀ cursor">◀</button>
-            <button type="button" class="replay-btn rr" data-act="right" aria-label="right" title="▶ cursor">▶</button>
-            <button type="button" class="replay-btn rd" data-act="down" aria-label="down" title="▼ history">▼</button>
+            <button type="button" class="replay-btn ru" data-act="up" aria-label="up" title="history"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(0deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
+            <button type="button" class="replay-btn rl" data-act="left" aria-label="left" title="cursor"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(-90deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
+            <button type="button" class="replay-btn rr" data-act="right" aria-label="right" title="cursor"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(90deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
+            <button type="button" class="replay-btn rd" data-act="down" aria-label="down" title="history"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(180deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
           </div>
-          <button type="button" class="key key-pill key-func" data-act="mode"
-            data-shift="setup" data-shift-lab="SETUP"><span class="lab tiny">MODE<br>SET UP</span></button>
-          <button type="button" class="key key-pill key-func" data-act="on"
-            data-shift="off" data-shift-lab="OFF"><span class="lab">ON</span></button>
+          <button type="button" class="key key-pill kidney-r" data-act="mode" aria-label="MODE SETUP"
+            data-shift="setup" data-shift-lab="SETUP"></button>
+          <button type="button" class="key key-pill kidney-r" data-act="on" aria-label="ON"
+            data-shift="off" data-shift-lab="OFF"></button>
         </div>
 
         <!-- Prog FMLA x⁻¹ x³ -->
         <div class="above above-4">
-          <span>EXIT</span>
-          <span class="dim">·</span>
-          <span class="split"><span style="color:var(--shift-col)">x!</span><span class="blue" style="color:var(--blue-lab);font-size:6.5px">LOGIC</span></span>
-          <span>∛</span>
+          <span class="big">EXIT</span>
+          <span></span>
+          <span></span>
+          <span class="split"><span class="it">x!</span><span class="blue">LOGIC</span></span>
+          <span><sup>3</sup>√</span>
         </div>
         <div class="row row-4">
           <button type="button" class="key key-orange" data-act="prog" data-shift="exit" data-shift-lab="EXIT"><span class="lab">Prog</span></button>
           <button type="button" class="key key-orange" data-act="fmla"><span class="lab">FMLA</span></button>
+          <span></span>
           <button type="button" class="key key-func" data-act="inv"
-            data-shift="fact" data-shift-lab="x!"><span class="lab">x<sup>−1</sup></span></button>
+            data-shift="logic" data-shift-lab="x!"><span class="lab"><span class="it">x</span><sup>−1</sup></span></button>
           <button type="button" class="key key-func" data-act="cube"
-            data-shift="cbrt" data-shift-lab="∛"><span class="lab">x<sup>3</sup></span></button>
+            data-shift="cbrt" data-shift-lab="∛"><span class="lab"><span class="it">x</span><sup>3</sup></span></button>
         </div>
 
         <!-- ab/c √ x² ^ log ln -->
         <div class="above above-6">
           <span>d/c</span>
-          <span class="dim">·</span>
+          <span></span>
           <span class="blue">DEC</span>
-          <span class="blue">HEX</span>
-          <span>10ˣ</span>
-          <span>eˣ</span>
+          <span class="split"><span><sup class="it">x</sup>√</span><span class="blue">HEX</span></span>
+          <span class="split"><span>10<sup class="it">x</sup></span><span class="blue">BIN</span></span>
+          <span class="split"><span><span class="it">e</span><sup class="it">x</sup></span><span class="blue">OCT</span><span class="alpha it">e</span></span>
         </div>
         <div class="row row-6">
           <button type="button" class="key key-func" data-act="frac"
-            data-shift="mixed" data-shift-lab="d/c"><span class="lab">aᵇ/ᶜ</span></button>
-          <button type="button" class="key key-func" data-act="sqrt"><span class="lab">√</span></button>
+            data-shift="mixed" data-shift-lab="d/c"><span class="lab lab-frac">a<span class="frac-bc">b/c</span></span></button>
+          <button type="button" class="key key-func" data-act="sqrt"><span class="lab lab-sqrt"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M2 13 L8 13 L14 25 L21 4 L35 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           <button type="button" class="key key-func" data-act="sqr"
-            data-shift="root" data-shift-lab="ˣ√"><span class="lab">x²</span></button>
-          <button type="button" class="key key-func" data-act="pow"><span class="lab">^</span></button>
+            data-shift="root" data-shift-lab="ˣ√"><span class="lab"><span class="it">x</span><sup>2</sup></span></button>
+          <button type="button" class="key key-func" data-act="pow"><span class="lab lab-pow">∧</span></button>
           <button type="button" class="key key-func" data-act="log"
             data-shift="tenx" data-shift-lab="10ˣ"><span class="lab">log</span></button>
           <button type="button" class="key key-func" data-act="ln"
             data-shift="ex" data-shift-lab="eˣ"><span class="lab">ln</span></button>
         </div>
 
-        <div class="blue-labs" aria-hidden="true">
-          <span></span><span></span><span>BIN</span><span>OCT</span><span></span><span></span>
-        </div>
 
         <!-- (−) °'" hyp sin cos tan -->
         <div class="above above-6">
-          <span class="alpha">A</span>
-          <span class="alpha">B</span>
-          <span class="alpha">C</span>
-          <span class="split"><span>sin⁻¹</span><span class="alpha">D</span></span>
-          <span class="split"><span>cos⁻¹</span><span class="alpha">E</span></span>
-          <span class="split"><span>tan⁻¹</span><span class="alpha">F</span></span>
+          <span class="split"><span><i class="brp">[</i>∠<i class="brp">]</i></span><span><i class="br">[</i><span class="alpha">A</span><i class="br">]</i></span></span>
+          <span class="split"><span>←</span><span><i class="br">[</i><span class="alpha">B</span><i class="br">]</i></span></span>
+          <span><i class="br">[</i><span class="alpha">C</span><i class="br">]</i></span>
+          <span class="split"><span>sin<sup>−1</sup></span><span><i class="br">[</i><span class="alpha">D</span><i class="br">]</i></span></span>
+          <span class="split"><span>cos<sup>−1</sup></span><span class="blue">E</span></span>
+          <span class="split"><span>tan<sup>−1</sup></span><span class="blue">F</span></span>
         </div>
         <div class="row row-6">
-          <button type="button" class="key key-func" data-act="neg"
-            data-alpha="A" data-alpha-lab="A"><span class="lab">(−)</span></button>
+          <button type="button" class="key key-func" data-act="neg" data-shift="angle"
+            data-alpha="A" data-alpha-lab="A"><span class="lab lab-neg">(–)</span></button>
           <button type="button" class="key key-func" data-act="dms"
-            data-alpha="B" data-alpha-lab="B"><span class="lab">° ′ ″</span></button>
+            data-alpha="B" data-alpha-lab="B"><span class="lab lab-dms"><svg viewBox="0 0 57 26" aria-hidden="true"><circle cx="6" cy="15" r="3.6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M19 6c3 0 5 2.2 5 5.2 0 4.2-3 7.4-7.4 9.3l-1.2-3.2c2-.9 3.2-2 3.4-3.8-2.2-.2-3.8-1.9-3.8-4C15 7.6 16.7 6 19 6z" fill="currentColor" transform="translate(2 1) scale(.92)"/><path d="M19 6c3 0 5 2.2 5 5.2 0 4.2-3 7.4-7.4 9.3l-1.2-3.2c2-.9 3.2-2 3.4-3.8-2.2-.2-3.8-1.9-3.8-4C15 7.6 16.7 6 19 6z" fill="currentColor" transform="translate(15 1) scale(.92)"/><path d="M19 6c3 0 5 2.2 5 5.2 0 4.2-3 7.4-7.4 9.3l-1.2-3.2c2-.9 3.2-2 3.4-3.8-2.2-.2-3.8-1.9-3.8-4C15 7.6 16.7 6 19 6z" fill="currentColor" transform="translate(28 1) scale(.92)"/></svg></span></button>
           <button type="button" class="key key-func" data-act="hyp"
             data-alpha="C" data-alpha-lab="C"><span class="lab">hyp</span></button>
           <button type="button" class="key key-func" data-act="sin"
@@ -731,7 +398,7 @@ html, body {
         <!-- RCL ENG ( ) , M+ -->
         <div class="above above-6">
           <span>STO</span>
-          <span>←</span>
+          <span class="split"><span>←</span><span class="it dark-i">i</span></span>
           <span>%</span>
           <span class="split"><span>Abs</span><span class="alpha">X</span></span>
           <span class="split"><span>;</span><span class="alpha">Y</span></span>
@@ -743,12 +410,12 @@ html, body {
           <button type="button" class="key key-func" data-act="eng"
             data-shift="engback" data-shift-lab="←"><span class="lab">ENG</span></button>
           <button type="button" class="key key-func" data-act="lparen"
-            data-shift="percent" data-shift-lab="%"><span class="lab">(</span></button>
+            data-shift="percent" data-shift-lab="%"><span class="lab"><span class="lab lab-paren">(</span></button>
           <button type="button" class="key key-func" data-act="rparen"
             data-shift="abs" data-shift-lab="Abs"
-            data-alpha="X" data-alpha-lab="X"><span class="lab">)</span></button>
-          <button type="button" class="key key-func" data-act="comma"
-            data-alpha="Y" data-alpha-lab="Y"><span class="lab">,</span></button>
+            data-alpha="X" data-alpha-lab="X"><span class="lab"><span class="lab lab-paren">)</span></button>
+          <button type="button" class="key key-func" data-act="comma" data-shift="semi"
+            data-alpha="Y" data-alpha-lab="Y"><span class="lab lab-comma"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M10.5 2c2.8 0 4.7 2.1 4.7 4.9 0 4-2.8 7-7 8.8l-1.1-3c1.9-.8 3-1.9 3.2-3.6-2.1-.2-3.6-1.8-3.6-3.8C6.7 3.5 8.3 2 10.5 2z" fill="currentColor" transform="translate(0 3)"/></svg></span></button>
           <button type="button" class="key key-func" data-act="mplus"
             data-shift="mminus" data-shift-lab="M−"
             data-alpha="M" data-alpha-lab="M"><span class="lab">M+</span></button>
@@ -756,78 +423,89 @@ html, body {
 
         <!-- 7 8 9 DEL AC -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span class="dim">·</span>
+          <span>CONST</span>
+          <span><i class="brp">[</i>arg<i class="brp">]</i></span>
           <span>CLR</span>
-          <span>OFF</span>
+          <span class="split small"><span>INS</span><span><i class="brp">[</i>Conjg<i class="brp">]</i></span></span>
+          <span class="split small"><span class="blue">DT</span><span><i class="br">[</i>CL<i class="br">]</i></span><span>OFF</span></span>
         </div>
         <div class="row row-5">
-          <button type="button" class="key key-num" data-act="7"><span class="lab">7</span></button>
-          <button type="button" class="key key-num" data-act="8"><span class="lab">8</span></button>
-          <button type="button" class="key key-num" data-act="9"><span class="lab">9</span></button>
+          <button type="button" class="key key-num" data-act="7" data-shift="const"><span class="lab">7</span></button>
+          <button type="button" class="key key-num" data-act="8" data-shift="arg"><span class="lab">8</span></button>
+          <button type="button" class="key key-num" data-act="9" data-shift="clr"><span class="lab">9</span></button>
           <button type="button" class="key key-maroon" data-act="del"
-            data-shift="ins" data-shift-lab="CLR"><span class="lab">DEL</span></button>
+            data-shift="conjg" data-shift-lab="INS"><span class="lab">DEL</span></button>
           <button type="button" class="key key-maroon" data-act="ac"
             data-shift="off2" data-shift-lab="OFF"><span class="lab">AC</span></button>
         </div>
 
         <!-- 4 5 6 × ÷ -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span>P</span>
-          <span>C</span>
+          <span></span><span></span><span></span>
+          <span>nPr</span>
+          <span>nCr</span>
         </div>
         <div class="row row-5">
           <button type="button" class="key key-num" data-act="4"><span class="lab">4</span></button>
           <button type="button" class="key key-num" data-act="5"><span class="lab">5</span></button>
           <button type="button" class="key key-num" data-act="6"><span class="lab">6</span></button>
           <button type="button" class="key key-op" data-act="mul"
-            data-shift="npr" data-shift-lab="P"><span class="lab">×</span></button>
+            data-shift="npr" data-shift-lab="nPr"><span class="lab">×</span></button>
           <button type="button" class="key key-op" data-act="div"
-            data-shift="ncr" data-shift-lab="C"><span class="lab">÷</span></button>
+            data-shift="ncr" data-shift-lab="nCr"><span class="lab">÷</span></button>
         </div>
 
         <!-- 1 2 3 + − -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span>Pol(</span>
-          <span>Rec(</span>
+          <span><i class="br">[</i>S-SUM<i class="br">]</i></span>
+          <span><i class="br">[</i>S-VAR<i class="br">]</i></span>
+          <span><i class="brp">[</i>P-CMD<i class="brp">]</i></span>
+          <span class="split small"><span><i class="brp">[</i>►r∠θ<i class="brp">]</i></span><span>Pol</span></span>
+          <span class="split small"><span><i class="brp">[</i>►a+b<span class="it">i</span><i class="brp">]</i></span><span>Rec</span></span>
         </div>
         <div class="row row-5">
-          <button type="button" class="key key-num" data-act="1"><span class="lab">1</span></button>
-          <button type="button" class="key key-num" data-act="2"><span class="lab">2</span></button>
-          <button type="button" class="key key-num" data-act="3"><span class="lab">3</span></button>
-          <button type="button" class="key key-op" data-act="add"
+          <button type="button" class="key key-num" data-act="1" data-shift="ssum"><span class="lab">1</span></button>
+          <button type="button" class="key key-num" data-act="2" data-shift="svar"><span class="lab">2</span></button>
+          <button type="button" class="key key-num" data-act="3" data-shift="pcmd"><span class="lab">3</span></button>
+          <button type="button" class="key key-op" data-act="add" data-shift="pol"
             data-shift="pol" data-shift-lab="Pol("><span class="lab">+</span></button>
-          <button type="button" class="key key-op" data-act="sub"
+          <button type="button" class="key key-op" data-act="sub" data-shift="rec"
             data-shift="rec" data-shift-lab="Rec("><span class="lab">−</span></button>
         </div>
 
         <!-- 0 . EXP Ans EXE -->
         <div class="above above-5">
-          <span class="dim">·</span>
-          <span class="dim">·</span>
-          <span>π</span>
+          <span>Rnd</span>
+          <span>Ran#</span>
+          <span class="it">π</span>
           <span>DRG►</span>
-          <span>Re⇔Im</span>
+          <span><i class="brp">[</i>Re⇔Im<i class="brp">]</i></span>
         </div>
         <div class="row row-5">
-          <button type="button" class="key key-num" data-act="0"><span class="lab">0</span></button>
-          <button type="button" class="key key-num" data-act="dot"><span class="lab">.</span></button>
+          <button type="button" class="key key-num" data-act="0" data-shift="rnd"><span class="lab">0</span></button>
+          <button type="button" class="key key-num" data-act="dot" data-shift="ran"><span class="lab lab-dot"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3.6" fill="currentColor"/></svg></span></button>
           <button type="button" class="key key-num" data-act="exp"
             data-shift="pi" data-shift-lab="π"
-            data-alpha="econst" data-alpha-lab="e"><span class="lab small">EXP</span></button>
+            data-alpha="econst" data-alpha-lab="e"><span class="lab lab-exp">EXP</span></button>
           <button type="button" class="key key-ans" data-act="ans"
             data-shift="drg" data-shift-lab="DRG►"><span class="lab">Ans</span></button>
-          <button type="button" class="key key-exe" data-act="eq"><span class="lab">EXE</span></button>
+          <button type="button" class="key key-exe" data-act="eq" data-shift="reim"><span class="lab">EXE</span></button>
         </div>
       </div>
     </div>
+    </div>
+
+    <div class="prgm-editor" id="prgmEditor" hidden style="display:none">
+      <div class="prgm-head"><span id="prgmTitle">PRGM EDIT</span>
+        <select id="prgmMode"><option>COMP</option><option>CMPLX</option><option>SD</option><option>REG</option></select>
+      </div>
+      <textarea id="prgmText" rows="7" spellcheck="false"
+        placeholder="?→A:?→B:A+B◢"></textarea>
+      <div class="prgm-foot"><span id="prgmBytes"></span>
+        <button type="button" id="prgmSave">儲存</button>
+        <button type="button" id="prgmCancel">取消</button>
+      </div>
+      <p class="prgm-hint">指令：?→A 輸入、◢ 顯示、: 分隔、If/Then/Else/IfEnd、While/WhileEnd、For/To/Step/Next、Lbl/Goto、Break、ClrStat、ClrMemory、DT（SD/REG）。4 個程式共用 680 bytes。</p>
     </div>
 
     <p class="disclaimer">
@@ -840,7 +518,7 @@ html, body {
   "use strict";
 
   const MAX_DIGITS = 12;
-  const FRAC_SEP = "」";
+  const FRAC_SEP = "┘";
 
   const state = {
     power: true,
@@ -855,7 +533,7 @@ html, body {
     result: "0.",
     ans: 0,
     memory: 0,
-    vars: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, X: 0, Y: 0 },
+    vars: { A: 0, B: 0, C: 0, D: 0, X: 0, Y: 0 },
     justEvaluated: false,
     error: null,
     history: [],
@@ -868,6 +546,12 @@ html, body {
     rclPending: false,
     stoValue: null,
     confirmVar: null,
+    disp: { type: "Norm", digits: 1 },   // Fix/Sci/Norm
+    menuPage: 1,
+    base: 10,                            // BASE mode radix
+    stat: { sd: [], reg: [], regType: "Lin" },
+    prgm: { action: null, slot: 0, run: null },
+    showIm: false,
     fmla: {
       phase: "no",     // no | input | result | multi | error
       index: 0,
@@ -913,6 +597,10 @@ html, body {
     updateDisplay();
   }
 
+  function sciExp(n) {
+    const sign = n < 0 ? "-" : "";
+    return toSuperscript(sign + String(Math.abs(n)).padStart(2, "0"));
+  }
   function toSuperscript(n) {
     const map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
     return String(n).split("").map((c) => map[c] || c).join("");
@@ -920,13 +608,30 @@ html, body {
 
   function formatNumber(n) {
     if (!isFinite(n)) return null;
+    if (state.mode === "BASE" && Number.isInteger(n)) {
+      if (n < 0 && state.base !== 10) {
+        // fx-50FH II: negative BIN/OCT/HEX shown in two's complement
+        // (BIN 10 bits, OCT/HEX 32 bits); DEC keeps the minus sign.
+        const bits = state.base === 2 ? 10 : 32;
+        const u = ((n % Math.pow(2, bits)) + Math.pow(2, bits)) % Math.pow(2, bits);
+        return u.toString(state.base).toUpperCase();
+      }
+      const neg = n < 0;
+      return (neg ? "-" : "") + Math.abs(n).toString(state.base).toUpperCase();
+    }
+    if (state.disp.type === "Fix") return n.toFixed(state.disp.digits);
+    if (state.disp.type === "Sci") {
+      const m = n.toExponential(Math.max(0, state.disp.digits - 1))
+        .match(/^(-?)(\d+(?:\.\d+)?)e([+-]?\d+)$/);
+      if (m) return (m[1] || "") + m[2] + " ×10" + sciExp(parseInt(m[3], 10));
+    }
     if (Object.is(n, -0)) n = 0;
     const abs = Math.abs(n);
-    if (abs !== 0 && (abs >= 1e10 || abs < 1e-9)) {
+    if (abs !== 0 && (abs >= 1e10 || abs < 0.01)) {
       const m = n.toExponential(9).match(/^(-?)(\d+(?:\.\d+)?)e([+-]?\d+)$/);
       if (m) {
-        let mant = m[2].replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "").replace(/\.$/, "");
-        return (m[1] || "") + mant + "×10" + toSuperscript(parseInt(m[3], 10));
+        let mant = m[2].replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, ".");
+        return (m[1] || "") + mant + " ×10" + sciExp(parseInt(m[3], 10));
       }
     }
     let s = Number(n.toPrecision(10)).toString();
@@ -935,7 +640,7 @@ html, body {
       const m = Number(n).toExponential(9).match(/^(-?)(\d+(?:\.\d+)?)e([+-]?\d+)$/);
       if (m) {
         let mant = m[2].replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
-        return (m[1] || "") + mant + "×10" + toSuperscript(parseInt(m[3], 10));
+        return (m[1] || "") + mant + " ×10" + sciExp(parseInt(m[3], 10));
       }
     }
     return s;
@@ -1087,12 +792,14 @@ html, body {
     const s = f.sign < 0 ? "-" : "";
     if (f.num === 0) return s + String(f.whole);
     if (f.whole === 0) return s + f.num + FRAC_SEP + f.den;
+    if (state.fracDisp === "improper") return s + Math.abs(f.improperNum) + FRAC_SEP + f.denOut;
     return s + f.whole + FRAC_SEP + f.num + FRAC_SEP + f.den;
   }
 
   function tokenDisplay(tok) {
     if (tok === "nCr") return "C";
     if (tok === "nPr") return "P";
+    if (tok === "(−)") return "−";
     return tok;
   }
 
@@ -1100,18 +807,18 @@ html, body {
 
   function isDigitLike(t) { return /^[0-9.]$/.test(t) || t === "×10^"; }
   function isBinaryOp(t) {
-    return t === "+" || t === "−" || t === "×" || t === "÷" || t === "^" || t === "nCr" || t === "nPr" || t === "ˣ√";
+    return t === "+" || t === "−" || t === "×" || t === "÷" || t === "^" || t === "nCr" || t === "nPr" || t === "ˣ√" || t === "and" || t === "or" || t === "xor" || t === "xnor";
   }
-  function isPostfix(t) { return t === "²" || t === "³" || t === "⁻¹" || t === "!" || t === "%"; }
+  function isPostfix(t) { return t === "²" || t === "³" || t === "⁻¹" || t === "!" || t === "%" || t === "ŷ" || t === "x̂" || t === "ᵈ" || t === "ʳ" || t === "ᵍ"; }
   function isPrefixFunc(t) {
-    return /^(sin|cos|tan|sin⁻¹|cos⁻¹|tan⁻¹|sinh|cosh|tanh|sinh⁻¹|cosh⁻¹|tanh⁻¹|log|ln|√|³√|10\^|e\^|Abs)$/.test(t);
+    return /^(sin|cos|tan|sin⁻¹|cos⁻¹|tan⁻¹|sinh|cosh|tanh|sinh⁻¹|cosh⁻¹|tanh⁻¹|log|ln|√|³√|10\^|e\^|Abs|arg|Conjg|Rnd|Not|Neg)$/.test(t);
   }
 
   function isNumberPart(t) {
     return /^[0-9.]$/.test(t) || t === FRAC_SEP || t === "×10^" || t === "°";
   }
   function isVarToken(t) {
-    return t === "M" || t === "Ans" || t === "π" || t === "e" || t === "i" || /^[A-FXY]$/.test(t);
+    return t === "M" || t === "Ans" || t === "π" || t === "e" || t === "i" || /^[ABCDXY]$/.test(t) || (state.mode === "BASE" && /^[A-F]$/.test(t));
   }
   /** Left token can end a value (for Casio implicit ×) */
   function isValueEnd(t) {
@@ -1119,12 +826,15 @@ html, body {
   }
   /** Right token can start a value */
   function isValueStart(t) {
-    return t === "(" || isNumberPart(t) || isVarToken(t) || isPrefixFunc(t) || t === "(−)";
+    return t === "(" || isNumberPart(t) || isVarToken(t) || isPrefixFunc(t) || t === "(−)" || t === "Pol" || t === "Rec" || t === "Ran#";
   }
   function needsImplicitMul(left, right) {
     if (!isValueEnd(left) || !isValueStart(right)) return false;
     // Keep multi-digit / scientific numbers intact (8 then B → mul; 8 then 0 → same number)
     if (isNumberPart(left) && isNumberPart(right)) return false;
+    // EXP exponent sign belongs to the number: 1.5×10^(−)3, not ×(−)3
+    if (left === "×10^" && (right === "(−)" || right === "−" || right === "+")) return false;
+    if (state.mode === "BASE" && /^[0-9A-F]$/.test(left) && /^[0-9A-F]$/.test(right)) return false;
     return true;
   }
   /** LCD may show 8B; evaluation sees 8×B */
@@ -1147,7 +857,7 @@ html, body {
       state.cursor = 0;
     }
     if (state.justEvaluated && !isPostfix(tok) && tok !== ")" && !isBinaryOp(tok)) {
-      if (tok === "Ans" || isDigitLike(tok) || isPrefixFunc(tok) || tok === "(" || tok === "π" || tok === "e" || tok === "i" || tok === FRAC_SEP || tok === "(−)" || tok === "M" || tok === "°" || /^[A-FXY]$/.test(tok)) {
+      if (tok === "Ans" || isDigitLike(tok) || isPrefixFunc(tok) || tok === "(" || tok === "π" || tok === "e" || tok === "i" || tok === FRAC_SEP || tok === "(−)" || tok === "M" || tok === "°" || /^[ABCDXY]$/.test(tok)) {
         state.expr = [];
         state.cursor = 0;
       }
@@ -1224,17 +934,30 @@ html, body {
 
   function parseFractionTokens(tokens, i) {
     let s = "";
-    while (i < tokens.length && (/^[0-9.]$/.test(tokens[i]) || tokens[i] === FRAC_SEP || tokens[i] === "×10^" || tokens[i] === "°")) {
-      if (tokens[i] === "×10^") s += "e";
-      else if (tokens[i] === FRAC_SEP) s += "|";
-      else if (tokens[i] === "°") s += "°";
-      else s += tokens[i];
+    while (i < tokens.length) {
+      const t = tokens[i];
+      const prev = i > 0 ? tokens[i - 1] : null;
+      if (/^[0-9.]$/.test(t) || t === FRAC_SEP || t === "×10^" || t === "°") {
+        if (t === "×10^") s += "e";
+        else if (t === FRAC_SEP) s += "|";
+        else if (t === "°") s += "°";
+        else s += t;
+      } else if ((t === "(−)" || t === "−") && prev === "×10^") {
+        s += "-"; // EXP negative exponent: 1.5×10^(−)3
+      } else if (t === "+" && prev === "×10^") {
+        s += "+";
+      } else break;
       i++;
     }
     return { s, next: i };
   }
 
   function parseNumberString(s) {
+    // Reject malformed numbers instead of silently dropping the tail
+    // (1.2.3, 1.5×10^3.5, double EXP): each |- or °-separated part must
+    // be a plain decimal with at most one EXP exponent.
+    const partOk = (p) => /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(p);
+    if (s.split(/[|°]/).some((p) => p !== "" && !partOk(p))) throw new Err("Syntax ERROR");
     if (s.indexOf("°") !== -1) {
       const nums = s.replace(/°$/, "").split("°");
       if (nums.some((p) => p === "" || !isFinite(parseFloat(p)))) throw new Err("Syntax ERROR");
@@ -1265,6 +988,11 @@ html, body {
 
   function evaluate(tokens) {
     if (!tokens.length) return 0;
+    tokens = tokens.slice();
+    // Casio: closing parentheses before EXE may be omitted
+    let depth = 0;
+    tokens.forEach(function (t) { if (t === "(") depth++; else if (t === ")") depth--; });
+    while (depth-- > 0) tokens.push(")");
     tokens = insertImplicitMuls(tokens);
     let pos = 0;
     function peek() { return tokens[pos]; }
@@ -1272,6 +1000,22 @@ html, body {
     function expect(t) { if (peek() !== t) throw new Err("Syntax ERROR"); consume(); }
 
     function parseExpr() {
+      let left = parseLogic();
+      return left;
+    }
+    function parseLogic() {
+      let left = parseAddSub();
+      while (["and","or","xor","xnor"].indexOf(peek()) !== -1) {
+        const op = consume();
+        const right = parseAddSub();
+        const L = requireReal(left), R = requireReal(right);
+        if (!Number.isInteger(L) || !Number.isInteger(R)) throw new Err("Math ERROR");
+        left = op === "and" ? (L & R) : op === "or" ? (L | R)
+          : op === "xor" ? (L ^ R) : ~(L ^ R);
+      }
+      return left;
+    }
+    function parseAddSub() {
       let left = parseTerm();
       while (peek() === "+" || peek() === "−") {
         const op = consume();
@@ -1281,6 +1025,24 @@ html, body {
       return left;
     }
     function parseTerm() {
+      let left0 = parseCombo();
+      if (peek() === "∠") {
+        consume();
+        const ang = requireReal(parseCombo());
+        const r = requireReal(left0);
+        return simplifyComplex(r * Math.cos(toRadians(ang)), r * Math.sin(toRadians(ang)));
+      }
+      // fall through to × ÷ handling with left0
+      let left = left0;
+      while (peek() === "×" || peek() === "÷") {
+        const op = consume();
+        const right = parseCombo();
+        if (op === "×") left = cMul(left, right);
+        else left = cDiv(left, right);
+      }
+      return left;
+    }
+    function parseTermOld() {
       let left = parseCombo();
       while (peek() === "×" || peek() === "÷") {
         const op = consume();
@@ -1301,6 +1063,11 @@ html, body {
       return left;
     }
     function parsePower() {
+      // Casio priority: powers/roots (and postfix x²/!) bind tighter than
+      // the (−) prefix, so (−)2^2 = −(2^2) = −4, like (−)2²; only
+      // ((−)2)^2 = 4. Keep the sign outside the whole power.
+      if (peek() === "(−)" || peek() === "−") { consume(); return cNeg(parsePower()); }
+      if (peek() === "+") { consume(); return parsePower(); }
       let left = parseUnary();
       if (peek() === "ˣ√") {
         consume();
@@ -1329,24 +1096,48 @@ html, body {
       if (peek() === "−") { consume(); return cNeg(parseUnary()); }
       if (peek() === "+") { consume(); return parseUnary(); }
       const p = peek();
+      if (p === "Pol" || p === "Rec") {
+        consume(); expect("(");
+        const a = requireReal(parseExpr()); expect(",");
+        const b = requireReal(parseExpr()); expect(")");
+        if (p === "Pol") {
+          const r = Math.hypot(a, b);
+          state.vars.Y = fromRadians(Math.atan2(b, a));
+          return applyPostfixes(r);
+        }
+        state.vars.Y = a * Math.sin(toRadians(b));
+        return applyPostfixes(a * Math.cos(toRadians(b)));
+      }
       if (p && isPrefixFunc(p)) {
         const fn = consume();
         let arg;
-        if (peek() === "(") { consume(); arg = parseExpr(); expect(")"); }
+        if (peek() === "(") {
+          consume(); arg = parseExpr();
+          if (fn === "log" && peek() === ",") {
+            consume();
+            const val = requireReal(parseExpr());
+            expect(")");
+            const base = requireReal(arg);
+            if (base <= 0 || base === 1 || val <= 0) throw new Err("Math ERROR");
+            return applyPostfixes(Math.log(val) / Math.log(base));
+          }
+          expect(")");
+        }
         else arg = parseUnary();
-        return applyPrefix(fn, arg);
+        return applyPostfixes(applyPrefix(fn, arg));
       }
       return parsePostfix();
     }
     function parsePostfix() {
-      let val = parsePrimary();
+      return applyPostfixes(parsePrimary());
+    }
+    function applyPostfixes(val) {
       while (true) {
         const p = peek();
         if (p === "²") { consume(); val = cMul(val, val); }
         else if (p === "³") {
           consume();
-          const r = requireReal(val);
-          val = r * r * r;
+          val = cMul(cMul(val, val), val);
         }
         else if (p === "⁻¹") { consume(); val = cDiv(1, val); }
         else if (p === "!") {
@@ -1359,6 +1150,13 @@ html, body {
           consume();
           val = requireReal(val) / 100;
         }
+        else if (p === "ᵈ" || p === "ʳ" || p === "ᵍ") {
+          consume();
+          const src = p === "ᵈ" ? "DEG" : p === "ʳ" ? "RAD" : "GRA";
+          const toDeg = { DEG: 1, RAD: 180 / Math.PI, GRA: 0.9 };
+          const fromDeg = { DEG: 1, RAD: Math.PI / 180, GRA: 10 / 9 };
+          val = requireReal(val) * toDeg[src] * fromDeg[state.angle];
+        }
         else break;
         if (!isFiniteValue(val)) throw new Err("Math ERROR");
       }
@@ -1369,7 +1167,11 @@ html, body {
       if (p === undefined) throw new Err("Syntax ERROR");
       if (p === "(") { consume(); const v = parseExpr(); expect(")"); return v; }
       if (p === "Ans") { consume(); return state.ans; }
+      if (p === "Ran#") { consume(); return Math.floor(Math.random() * 1000) / 1000; }
       if (p === "π") { consume(); return Math.PI; }
+      let constHit = null;
+      try { constHit = CONST_LIB.find(function (c) { return c[0] === p; }); } catch (e) {}
+      if (constHit && p !== "e" && !/^[ABCDXY]$/.test(p) && !(state.mode === "BASE" && /^[A-F]$/.test(p))) { consume(); return constHit[1]; }
       if (p === "e") { consume(); return Math.E; }
       if (p === "i") { consume(); return { re: 0, im: 1 }; }
       if (p === "M") {
@@ -1378,7 +1180,15 @@ html, body {
         if (isComplex(v)) return { re: v.re, im: v.im };
         return (typeof v === "number" && isFinite(v)) ? v : 0;
       }
-      if (/^[A-FXY]$/.test(p)) {
+      if (state.mode === "BASE" && /^[0-9A-F]$/.test(p)) {
+        let str = "";
+        while (peek() !== undefined && /^[0-9A-F]$/.test(peek())) str += consume();
+        const v = parseInt(str, state.base);
+        if (!isFinite(v) || str.split("").some((c) => parseInt(c, 16) >= state.base))
+          throw new Err("Syntax ERROR");
+        return v;
+      }
+      if (/^[ABCDXY]$/.test(p)) {
         consume();
         const v = state.vars[p];
         if (isComplex(v)) return { re: v.re, im: v.im };
@@ -1392,6 +1202,22 @@ html, body {
       throw new Err("Syntax ERROR");
     }
     function applyPrefix(fn, x) {
+      if (fn === "arg") {
+        const c = asComplex(x);
+        if (c.re === 0 && c.im === 0) throw new Err("Math ERROR");
+        return fromRadians(Math.atan2(c.im, c.re));
+      }
+      if (fn === "Conjg") { const c = asComplex(x); return simplifyComplex(c.re, -c.im); }
+      if (fn === "Rnd") {
+        x = requireReal(x);
+        if (state.disp.type === "Fix") {
+          const f = Math.pow(10, state.disp.digits);
+          return Math.round(x * f) / f;
+        }
+        return Number(x.toPrecision(10));
+      }
+      if (fn === "Not") { x = requireReal(x); if (!Number.isInteger(x)) throw new Err("Math ERROR"); return ~x; }
+      if (fn === "Neg") { x = requireReal(x); if (!Number.isInteger(x)) throw new Err("Math ERROR"); return -x; }
       if (fn === "Abs") {
         let r = cAbs(x);
         if (Math.abs(r) < 1e-12) r = 0;
@@ -1947,14 +1773,12 @@ html, body {
       updateDisplay();
       return true;
     }
-    if (act === "shift") {
-      state.shift = !state.shift;
-      state.alpha = false;
-      updateDisplay();
+    if (act === "shift" || act === "alpha" || act === "hyp") {
+      insertInputKey(act);
       return true;
     }
-    // Allow SHIFT+EXIT while in FMLA
-    if (state.shift) {
+    // Allow SHIFT+EXIT while in FMLA (other SHIFT combos are input in input phase)
+    if (state.shift && state.fmla.phase !== "input") {
       const btn = document.querySelector(`[data-act="${act}"]`);
       if (btn && btn.dataset.shift === "exit") {
         state.shift = false;
@@ -2063,17 +1887,7 @@ html, body {
         return true;
       }
       // digit / ops for number entry — reuse insertToken path lightly
-      const digitMap = {
-        "0":"0","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9",
-        "dot":".", "sub":"−", "add":"+", "mul":"×", "div":"÷",
-        "lparen":"(", "rparen":")", "pow":"^", "neg":"(−)", "exp":"×10^",
-        "ans":"Ans", "sqrt":"√", "pi":"π",
-      };
-      if (digitMap[act]) {
-        insertToken(digitMap[act]);
-        updateDisplay();
-        return true;
-      }
+      insertInputKey(act);
       return true;
     }
 
@@ -2130,10 +1944,10 @@ html, body {
       el.expr.textContent = "FMLA O01-O23";
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
+        if (i === state.cursor) exprStr += state.insertMode ? "|" : "▁";
         exprStr += state.expr[i];
       }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
+      if (state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
       el.result.textContent = state.expr.length ? exprStr : "No?▌";
       return true;
     }
@@ -2164,10 +1978,10 @@ html, body {
       }
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
+        if (i === state.cursor) exprStr += state.insertMode ? "|" : "▁";
         exprStr += state.expr[i];
       }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
+      if (state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
       el.result.textContent = exprStr || (spec.optional ? String(spec.default) + "?" : "");
       // For optional with empty: show default as ghost on result already
       if (!state.expr.length && spec.optional) {
@@ -2194,7 +2008,7 @@ html, body {
   /* -------- PROG lightweight program runner (P2 simultaneous) -------- */
   const PROG_LIB = [
     {
-      id: 2, zh: "聯立方程", en: "Simultaneous",
+      id: 2, zh: "聯立方程", en: "Simultaneous", installed: true,
       vars: [
         { key: "A", prompt: "A?" },
         { key: "B", prompt: "B?" },
@@ -2218,7 +2032,194 @@ html, body {
         ]};
       },
     },
+    {
+      // Cosine Formula (49 Bytes in the reference video): one program for
+      // SSS find-angle and SAS find-side. Third input: side C as a positive
+      // number, or included angle θ as a negative number (-θ).
+      // Only memory M is used; A/B/C/D/X/Y are left untouched, and the
+      // result goes to Ans so the next run can take Ans as an input.
+      id: 4, zh: "餘弦公式", en: "49 Bytes · 只用 M",
+      installed: false, onlyM: true,
+      vars: [
+        { key: "a", prompt: "A?" },
+        { key: "b", prompt: "B?" },
+        { key: "c", prompt: "C/−θ?" },
+      ],
+      compute(v) {
+        const a = v.a, b = v.b, c = v.c;
+        if (!(a > 0) || !(b > 0) || c === 0) throw new Err("Math ERROR");
+        if (c > 0) {
+          const cos = (a * a + b * b - c * c) / (2 * a * b);
+          if (cos < -1 - 1e-12 || cos > 1 + 1e-12) throw new Err("Math ERROR");
+          const ang = fromRadians(Math.acos(Math.max(-1, Math.min(1, cos))));
+          return { multi: [{ label: "θ=", value: ang }] };
+        }
+        const side = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(toRadians(-c)));
+        return { multi: [{ label: "C=", value: side }] };
+      },
+    },
+
+    {
+      id: 11, zh: "二次方程・頂點判別", en: "COMP", installed: false,
+      vars: [{key:"A",prompt:"A?"},{key:"B",prompt:"B?"},{key:"C",prompt:"C?"}],
+      compute(v) {
+        const A=v.A,B=v.B,C=v.C;
+        if (A===0) throw new Err("Math ERROR");
+        const D=B*B-4*A*C, xv=-B/(2*A), yv=C-B*B/(4*A);
+        const items=[{label:"Δ=",value:D},{label:"Xv=",value:xv},{label:"Yv=",value:yv}];
+        if (D>=0) {
+          items.push({label:"X1=",value:(-B+Math.sqrt(D))/(2*A)});
+          items.push({label:"X2=",value:(-B-Math.sqrt(D))/(2*A)});
+        } else {
+          const re=xv, im=Math.sqrt(-D)/Math.abs(2*A);
+          items.push({label:"X1=",value:re,text:formatNumber(re)+"+"+formatNumber(im)+"i"});
+          items.push({label:"X2=",value:re,text:formatNumber(re)+"-"+formatNumber(im)+"i"});
+        }
+        return { multi: items };
+      },
+    },
+    {
+      id: 12, zh: "順逆四心・三半徑", en: "90B · CMPLX", installed: false,
+      vars: [{key:"ax",prompt:"Ax?"},{key:"ay",prompt:"Ay?"},{key:"bx",prompt:"Bx?"},
+             {key:"by",prompt:"By?"},{key:"cx",prompt:"Cx?"},{key:"cy",prompt:"Cy?"}],
+      compute(v) {
+        const A=[v.ax,v.ay],B=[v.bx,v.by],C=[v.cx,v.cy];
+        const d=(P,Q)=>Math.hypot(P[0]-Q[0],P[1]-Q[1]);
+        const a=d(B,C),b=d(C,A),c=d(A,B);
+        if (a===0||b===0||c===0) throw new Err("Math ERROR");
+        const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+        const D=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));
+        if (Math.abs(D)<1e-12) throw new Err("Math ERROR");
+        const sq=P=>P[0]*P[0]+P[1]*P[1];
+        const O=[(sq(A)*(B[1]-C[1])+sq(B)*(C[1]-A[1])+sq(C)*(A[1]-B[1]))/D,
+                 (sq(A)*(C[0]-B[0])+sq(B)*(A[0]-C[0])+sq(C)*(B[0]-A[0]))/D];
+        const H=[A[0]+B[0]+C[0]-2*O[0],A[1]+B[1]+C[1]-2*O[1]];
+        const per=a+b+c;
+        const I=[(a*A[0]+b*B[0]+c*C[0])/per,(a*A[1]+b*B[1]+c*C[1])/per];
+        const area=Math.abs(D)/4, R=a*b*c/(4*area), r=2*area/per;
+        const pt=(label,P)=>({label:label,value:P[0],text:formatNumber(P[0])+(P[1]>=0?"+":"")+formatNumber(P[1])+"i"});
+        return { multi: [pt("G=",G),pt("H=",H),pt("O=",O),pt("I=",I),
+          {label:"R=",value:R},{label:"r=",value:r}] };
+      },
+    },
+    {
+      id: 13, zh: "三次方程", en: "CMPLX", installed: false,
+      vars: [{key:"A",prompt:"A?"},{key:"B",prompt:"B?"},{key:"C",prompt:"C?"},{key:"D",prompt:"D?"}],
+      compute(v) {
+        if (v.A===0) throw new Err("Math ERROR");
+        const a=v.B/v.A,b=v.C/v.A,c=v.D/v.A;
+        const p=b-a*a/3, q=2*a*a*a/27-a*b/3+c;
+        const disc=(q/2)*(q/2)+(p/3)*(p/3)*(p/3);
+        const items=[];
+        const cbrt=x=>Math.sign(x)*Math.pow(Math.abs(x),1/3);
+        if (disc>0) {
+          const u=cbrt(-q/2+Math.sqrt(disc)), w=cbrt(-q/2-Math.sqrt(disc));
+          const x1=u+w-a/3, re=-(u+w)/2-a/3, im=Math.abs(u-w)*Math.sqrt(3)/2;
+          items.push({label:"X1=",value:x1});
+          items.push({label:"X2=",value:re,text:formatNumber(re)+"+"+formatNumber(im)+"i"});
+          items.push({label:"X3=",value:re,text:formatNumber(re)+"-"+formatNumber(im)+"i"});
+        } else {
+          const m=2*Math.sqrt(-p/3);
+          const ang=Math.acos(Math.max(-1,Math.min(1,3*q/(p*m))))/3;
+          for (let k=0;k<3;k++)
+            items.push({label:"X"+(k+1)+"=",value:m*Math.cos(ang-2*Math.PI*k/3)-a/3});
+        }
+        return { multi: items };
+      },
+    },
+    {
+      id: 14, zh: "兩點直線", en: "79B · COMP", installed: false,
+      vars: [{key:"A",prompt:"Ax?"},{key:"B",prompt:"Ay?"},{key:"C",prompt:"Bx?"},{key:"D",prompt:"By?"}],
+      compute(v) {
+        const dx=v.C-v.A, dy=v.D-v.B;
+        if (dx===0&&dy===0) throw new Err("Math ERROR");
+        const items=[{label:"Dist=",value:Math.hypot(dx,dy)}];
+        if (dx===0) items.push({label:"M=",value:0,text:"Undefined"});
+        else {
+          const m=dy/dx;
+          items.push({label:"M=",value:m});
+          items.push({label:"c=",value:v.B-m*v.A});
+          if (m!==0) {
+            items.push({label:"M⊥=",value:-1/m});
+            items.push({label:"c⊥=",value:v.B+v.A/m});
+          }
+        }
+        return { multi: items };
+      },
+    },
+    {
+      id: 15, zh: "圓外一點作切線", en: "83B · CMPLX", installed: false,
+      vars: [{key:"A",prompt:"A?"},{key:"B",prompt:"B?"},{key:"C",prompt:"C?"},
+             {key:"X",prompt:"Px?"},{key:"Y",prompt:"Py?"}],
+      compute(v) {
+        // circle x^2+y^2+Ax+By+C=0, external point P
+        const ox=-v.A/2, oy=-v.B/2;
+        const r2=ox*ox+oy*oy-v.C;
+        if (r2<=0) throw new Err("Math ERROR");
+        const dx=v.X-ox, dy=v.Y-oy, d2=dx*dx+dy*dy;
+        if (d2<=r2) throw new Err("Math ERROR");
+        const d=Math.sqrt(d2), r=Math.sqrt(r2);
+        const base=r2/d2, h=r*Math.sqrt(d2-r2)/d2;
+        const t1=[ox+base*dx-h*dy, oy+base*dy+h*dx];
+        const t2=[ox+base*dx+h*dy, oy+base*dy-h*dx];
+        const pt=(label,P)=>({label:label,value:P[0],text:formatNumber(P[0])+(P[1]>=0?"+":"")+formatNumber(P[1])+"i"});
+        return { multi: [{label:"Len=",value:Math.sqrt(d2-r2)},pt("T1=",t1),pt("T2=",t2)] };
+      },
+    },
+    {
+      id: 16, zh: "線性規劃自動版", en: "138B · REG", installed: false,
+      vars: [{key:"p",prompt:"p?"},{key:"q",prompt:"q?"},{key:"r",prompt:"r?"},
+             {key:"a1",prompt:"a1?"},{key:"b1",prompt:"b1?"},{key:"c1",prompt:"c1?"},
+             {key:"a2",prompt:"a2?"},{key:"b2",prompt:"b2?"},{key:"c2",prompt:"c2?"},
+             {key:"a3",prompt:"a3?"},{key:"b3",prompt:"b3?"},{key:"c3",prompt:"c3?"},
+             {key:"a4",prompt:"a4?"},{key:"b4",prompt:"b4?"},{key:"c4",prompt:"c4?"}],
+      compute(v) {
+        // P=px+qy+r, constraints ai x+bi y+ci>=0 (all-zero constraint = unused)
+        const cons=[[v.a1,v.b1,v.c1],[v.a2,v.b2,v.c2],[v.a3,v.b3,v.c3],[v.a4,v.b4,v.c4]]
+          .filter(c=>c[0]!==0||c[1]!==0);
+        if (cons.length<2) throw new Err("Math ERROR");
+        const vals=[];
+        for (let i=0;i<cons.length;i++) for (let j=i+1;j<cons.length;j++) {
+          const [a1,b1,c1]=cons[i],[a2,b2,c2]=cons[j];
+          const det=a1*b2-a2*b1;
+          if (Math.abs(det)<1e-12) continue;
+          const x=(b1*c2-b2*c1)/det, y=(c1*a2-c2*a1)/det;
+          if (cons.every(c=>c[0]*x+c[1]*y+c[2]>=-1e-9))
+            vals.push(v.p*x+v.q*y+v.r);
+        }
+        if (!vals.length) throw new Err("Math ERROR");
+        return { multi: [{label:"Min=",value:Math.min.apply(null,vals)},
+                         {label:"Max=",value:Math.max.apply(null,vals)}] };
+      },
+    },
+    {
+      id: 17, zh: "二項展開係數", en: "COMP", installed: false,
+      vars: [{key:"N",prompt:"n?"}],
+      compute(v) {
+        const n=v.N;
+        if (!Number.isInteger(n)||n<0||n>30) throw new Err("Math ERROR");
+        const items=[]; let c=1;
+        for (let k=0;k<=n;k++) {
+          items.push({label:"C"+k+"=",value:c});
+          c=c*(n-k)/(k+1);
+        }
+        return { multi: items };
+      },
+    },
   ];
+
+  // Restore which library programs were installed into Prog slots
+  try {
+    const saved = JSON.parse(localStorage.getItem("casio-prog-installed") || "[]");
+    PROG_LIB.forEach(function (p) { if (saved.indexOf(p.id) !== -1) p.installed = true; });
+  } catch (e) {}
+  function progSaveInstalled() {
+    try {
+      localStorage.setItem("casio-prog-installed",
+        JSON.stringify(PROG_LIB.filter(function (p) { return p.installed; })
+          .map(function (p) { return p.id; })));
+    } catch (e) {}
+  }
 
   function progById(id) {
     for (let i = 0; i < PROG_LIB.length; i++) {
@@ -2255,10 +2256,11 @@ html, body {
   function progAcceptNo() {
     try {
       const n = progParseNo();
-      const found = progById(n);
-      if (!found) throw new Err("Math ERROR");
-      progStartProgram(found.idx);
-      updateDisplay();
+      const userProg = prgmLoad()[n];
+      if (userProg && userProg.text && userProg.text.trim()) {
+        state.menu = null; prgmStartRun(n); updateDisplay(); return;
+      }
+      throw new Err("No Program");
     } catch (e) {
       state.menu = "PROG";
       state.prog.phase = "error";
@@ -2353,6 +2355,7 @@ html, body {
         state.prog.phase = "multi";
         const item = out.multi[0];
         state.ans = typeof item.value === "number" ? item.value : state.ans;
+        if (p.onlyM && typeof item.value === "number") state.memory = item.value;
         state.result = item.text || formatNumber(item.value);
         state.justEvaluated = true;
         state.error = null;
@@ -2370,6 +2373,51 @@ html, body {
       return;
     }
     updateDisplay();
+  }
+
+  // Token keys usable while a PROG / FMLA / PRGM input prompt is waiting.
+  // Returns true when the key was consumed as expression input.
+  function insertInputKey(act) {
+    if (act === "shift") { state.shift = !state.shift; state.alpha = false; updateDisplay(); return true; }
+    if (act === "alpha") { state.alpha = !state.alpha; state.shift = false; updateDisplay(); return true; }
+    if (act === "hyp") { state.hyp = !state.hyp; updateDisplay(); return true; }
+    const btn = document.querySelector(`[data-act="${act}"]`);
+    if (state.shift) {
+      const allowed = ["pi","asin","acos","atan","cbrt","tenx","ex","root","abs",
+        "arg","conjg","pol","rec","rnd","ran","percent","npr","ncr","angle","semi"];
+      if (btn && allowed.indexOf(btn.dataset.shift) !== -1) {
+        const sh = btn.dataset.shift;
+        state.shift = false;
+        dispatchShift(sh);
+        return true;
+      }
+      return false;
+    }
+    if (state.alpha) {
+      state.alpha = false;
+      if (btn && btn.dataset.alpha) { dispatchAlpha(btn.dataset.alpha); return true; }
+      updateDisplay();
+      return true;
+    }
+    const map = {
+      "0":"0","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9",
+      "dot":".", "sub":"−", "add":"+", "mul":"×", "div":"÷",
+      "lparen":"(", "rparen":")", "pow":"^", "neg":"(−)", "exp":"×10^",
+      "ans":"Ans", "sqrt":"√", "sin": state.hyp ? "sinh" : "sin",
+      "cos": state.hyp ? "cosh" : "cos", "tan": state.hyp ? "tanh" : "tan",
+      "log":"log", "ln":"ln", "sqr":"²", "cube":"³", "inv":"⁻¹",
+      "comma":",", "dms":"°", "frac":FRAC_SEP,
+    };
+    if (act === "eng" && state.mode === "CMPLX") {
+      insertToken("i"); updateDisplay(); return true;
+    }
+    if (map[act]) {
+      if (act === "sin" || act === "cos" || act === "tan") state.hyp = false;
+      insertToken(map[act]);
+      updateDisplay();
+      return true;
+    }
+    return false;
   }
 
   function progHandle(act) {
@@ -2390,13 +2438,11 @@ html, body {
       fmlaOpen();
       return true;
     }
-    if (act === "shift") {
-      state.shift = !state.shift;
-      state.alpha = false;
-      updateDisplay();
+    if (act === "shift" || act === "alpha" || act === "hyp") {
+      insertInputKey(act);
       return true;
     }
-    if (state.shift) {
+    if (state.shift && state.prog.phase !== "input") {
       const btn = document.querySelector(`[data-act="${act}"]`);
       if (btn && btn.dataset.shift === "exit") {
         state.shift = false;
@@ -2498,17 +2544,7 @@ html, body {
         updateDisplay();
         return true;
       }
-      const digitMap = {
-        "0":"0","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9",
-        "dot":".", "sub":"−", "add":"+", "mul":"×", "div":"÷",
-        "lparen":"(", "rparen":")", "pow":"^", "neg":"(−)", "exp":"×10^",
-        "ans":"Ans", "sqrt":"√", "pi":"π",
-      };
-      if (digitMap[act]) {
-        insertToken(digitMap[act]);
-        updateDisplay();
-        return true;
-      }
+      insertInputKey(act);
       return true;
     }
 
@@ -2546,16 +2582,17 @@ html, body {
     el.indMode.textContent = (phase === "input" || phase === "multi") && p ? pLabel : "PROG";
     el.indMode.classList.add("active");
     el.lcd.classList.toggle("fmla-menu", phase === "no");
+    el.lcd.classList.toggle("menu-small", phase === "no");
 
     if (phase === "no") {
-      el.expr.textContent = "Prog";
+      bigMenu([["P1","1"],["P2","2"],["P3","3"],["P4","4"]], false);
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
+        if (i === state.cursor) exprStr += state.insertMode ? "|" : "▁";
         exprStr += state.expr[i];
       }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
-      el.result.textContent = state.expr.length ? exprStr : "No?▌";
+      if (state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
+      if (state.expr.length) el.result.textContent = exprStr;
       return true;
     }
     if (phase === "error") {
@@ -2574,16 +2611,19 @@ html, body {
       el.expr.textContent = pLabel + " " + p.zh + " " + spec.prompt;
       let exprStr = "";
       for (let i = 0; i < state.expr.length; i++) {
-        if (i === state.cursor) exprStr += "▌";
+        if (i === state.cursor) exprStr += state.insertMode ? "|" : "▁";
         exprStr += state.expr[i];
       }
-      if (state.cursor >= state.expr.length) exprStr += "▌";
-      el.result.textContent = exprStr;
+      if (state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
+      if (!state.expr.length && /^[ABCDXY]$/.test(spec.key)) {
+        const old = state.vars[spec.key];
+        el.result.textContent = formatValue(old) || "0.";
+      } else el.result.textContent = exprStr;
       return true;
     }
     if (phase === "multi") {
       const item = state.prog.multi.items[state.prog.multi.i];
-      el.expr.textContent = pLabel + " " + item.label;
+      el.expr.textContent = "◢ " + item.label;
       el.result.textContent = item.text || formatNumber(item.value);
       return true;
     }
@@ -2594,7 +2634,8 @@ html, body {
   function letterFromButton(btn) {
     if (!btn || !btn.dataset.alpha) return null;
     const a = btn.dataset.alpha;
-    if (a === "M" || /^[A-FXY]$/.test(a)) return a;
+    if (a === "M" || /^[ABCDXY]$/.test(a)) return a;
+    if (state.mode === "BASE" && (a === "E" || a === "F")) return a;
     return null;
   }
 
@@ -2656,6 +2697,7 @@ html, body {
     state.justEvaluated = true;
     state.error = null;
     state.confirmVar = letter;
+    state.confirmExpr = String(formatValue(v) || "").replace(/\.$/, "") + "→" + letter;
     clearMods();
     updateDisplay();
   }
@@ -2709,7 +2751,14 @@ html, body {
         updateDisplay();
         return;
       }
-      const val = evaluate(state.expr);
+      let val;
+      const lastTok = state.expr[state.expr.length - 1];
+      if ((lastTok === "ŷ" || lastTok === "x̂") && state.mode === "REG") {
+        const inp = requireReal(evaluate(state.expr.slice(0, -1)));
+        val = lastTok === "ŷ" ? regPredictY(inp) : regPredictX(inp);
+      } else {
+        val = evaluate(state.expr);
+      }
       state.ans = val;
       state.history.push({ expr: state.expr.slice(), value: val });
       if (state.history.length > 30) state.history.shift();
@@ -2721,7 +2770,13 @@ html, body {
       } else {
         const frac = toFraction(val);
         state.lastFraction = frac;
-        if (state.showFraction && fractionFits(val, frac)) {
+        if (state.expr.indexOf("°") !== -1) {
+          state.showDms = true;
+          state.result = formatDms(val);
+        } else if (state.expr.indexOf(FRAC_SEP) !== -1 && fractionFits(val, frac)) {
+          state.showFraction = true;
+          state.result = formatFraction(frac);
+        } else if (state.showFraction && fractionFits(val, frac)) {
           state.result = formatFraction(frac);
         } else {
           state.result = formatNumber(val);
@@ -2772,8 +2827,17 @@ html, body {
     }
     state.histBrowsing = false;
     if (state.cursor > 0) {
-      state.expr.splice(state.cursor - 1, 1);
-      state.cursor--;
+      // fx-50FH II: sin( / log( / √( etc. are one unit; DEL removes both
+      const prev = state.expr[state.cursor - 1];
+      const prev2 = state.expr[state.cursor - 2];
+      if (prev === "(" && prev2 &&
+          (isPrefixFunc(prev2) || prev2 === "Pol" || prev2 === "Rec")) {
+        state.expr.splice(state.cursor - 2, 2);
+        state.cursor -= 2;
+      } else {
+        state.expr.splice(state.cursor - 1, 1);
+        state.cursor--;
+      }
     }
     updateDisplay();
   }
@@ -2781,11 +2845,28 @@ html, body {
   function toEng(v, dir) {
     if (v === 0) return "0";
     const sign = v < 0 ? "-" : "";
-    v = Math.abs(v);
-    let exp = Math.floor(Math.log10(v));
-    exp = Math.floor(exp / 3) * 3 + dir * 3;
-    const mant = v / Math.pow(10, exp);
-    return sign + Number(mant.toPrecision(10)) + "×10" + toSuperscript(exp);
+    const av = Math.abs(v);
+    let exp;
+    if (state.engState && state.engState.v === v) {
+      exp = state.engState.exp + dir * 3;
+    } else if (dir > 0) {
+      exp = Math.floor(Math.floor(Math.log10(av)) / 3) * 3;
+    } else {
+      exp = Math.floor(Math.floor(Math.log10(av)) / 3) * 3 - 3;
+    }
+    state.engState = { v: v, exp: exp };
+    const mant = av / Math.pow(10, exp);
+    return sign + Number(mant.toPrecision(10)) + " ×10" + sciExp(exp);
+  }
+  function formatDms(v) {
+    const sign = v < 0 ? "-" : "";
+    let a = Math.abs(v);
+    let d = Math.floor(a);
+    let m = Math.floor((a - d) * 60);
+    let sec = Math.round(((a - d) * 60 - m) * 60 * 100) / 100;
+    if (sec >= 60) { sec -= 60; m++; }
+    if (m >= 60) { m -= 60; d++; }
+    return sign + d + "°" + m + "°" + sec + (Number.isInteger(sec) ? "." : "");
   }
 
   function cycleAngle() {
@@ -2842,33 +2923,795 @@ html, body {
     updateDisplay();
   }
 
+
+  /* -------- CONST scientific constants (SHIFT 7, No.01-40) -------- */
+  const CONST_LIB = [
+    ["mp",1.67262192369e-27],["mn",1.67492749804e-27],["me",9.1093837015e-31],
+    ["mμ",1.883531627e-28],["a0",5.29177210903e-11],["h",6.62607015e-34],
+    ["μN",5.0507837461e-27],["μB",9.2740100783e-24],["ħ",1.054571817e-34],
+    ["α",7.2973525693e-3],["re",2.8179403262e-15],["λc",2.42631023867e-12],
+    ["γp",2.6752218744e8],["λcp",1.32140985539e-15],["λcn",1.31959090581e-15],
+    ["R∞",10973731.56816],["u",1.66053906660e-27],["μp",1.41060679736e-26],
+    ["μe",-9.2847647043e-24],["μn",-9.6623651e-27],["μm",-4.49044830e-26],
+    ["F",96485.33212],["e",1.602176634e-19],["NA",6.02214076e23],
+    ["k",1.380649e-23],["Vm",2.241396954e-2],["R",8.314462618],
+    ["c0",299792458],["c1",3.741771852e-16],["c2",1.438776877e-2],
+    ["σ",5.670374419e-8],["ε0",8.8541878128e-12],["μ0",1.25663706212e-6],
+    ["Φ0",2.067833848e-15],["g",9.80665],["G0",7.748091729e-5],
+    ["Z0",376.730313668],["t",273.15],["G",6.67430e-11],["atm",101325],
+  ];
+
+  /* -------- Statistics SD / REG -------- */
+  function statPairs() {
+    if (state.mode === "REG") return state.stat.reg;
+    return state.stat.sd.map(function (d) { return [d[0], d[1]]; });
+  }
+  function sdStats() {
+    let n = 0, sx = 0, sx2 = 0;
+    state.stat.sd.forEach(function (d) { n += d[1]; sx += d[0] * d[1]; sx2 += d[0] * d[0] * d[1]; });
+    if (!n) throw new Err("Math ERROR");
+    const mean = sx / n;
+    const varn = sx2 / n - mean * mean;
+    return { n: n, sx: sx, sx2: sx2, mean: mean,
+      sdn: Math.sqrt(Math.max(0, varn)),
+      sdn1: n > 1 ? Math.sqrt(Math.max(0, varn * n / (n - 1))) : NaN };
+  }
+  function regTransform(x, y, type) {
+    switch (type) {
+      case "Log": if (x <= 0) throw new Err("Math ERROR"); return [Math.log(x), y];
+      case "Exp": if (y <= 0) throw new Err("Math ERROR"); return [x, Math.log(y)];
+      case "Pwr": if (x <= 0 || y <= 0) throw new Err("Math ERROR"); return [Math.log(x), Math.log(y)];
+      case "Inv": if (x === 0) throw new Err("Math ERROR"); return [1 / x, y];
+      default: return [x, y];
+    }
+  }
+  function regStats() {
+    const type = state.stat.regType;
+    const pts = state.stat.reg;
+    if (pts.length < 2) throw new Err("Math ERROR");
+    if (type === "Quad") {
+      // least squares y = A + Bx + Cx^2 via normal equations
+      let S = [0,0,0,0,0], T = [0,0,0];
+      pts.forEach(function (pt) {
+        const x = pt[0], y = pt[1];
+        const pw = [1, x, x*x, x*x*x, x*x*x*x];
+        for (let i = 0; i < 5; i++) S[i] += pw[i];
+        T[0] += y; T[1] += x * y; T[2] += x * x * y;
+      });
+      const M = [[S[0],S[1],S[2],T[0]],[S[1],S[2],S[3],T[1]],[S[2],S[3],S[4],T[2]]];
+      for (let i = 0; i < 3; i++) {
+        let piv = i;
+        for (let r = i; r < 3; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+        if (Math.abs(M[piv][i]) < 1e-14) throw new Err("Math ERROR");
+        const tmp = M[i]; M[i] = M[piv]; M[piv] = tmp;
+        for (let r = 0; r < 3; r++) {
+          if (r === i) continue;
+          const f = M[r][i] / M[i][i];
+          for (let c = i; c < 4; c++) M[r][c] -= f * M[i][c];
+        }
+      }
+      return { quad: true, A: M[0][3]/M[0][0], B: M[1][3]/M[1][1], C: M[2][3]/M[2][2], n: pts.length };
+    }
+    let n = 0, sx = 0, sy = 0, sx2 = 0, sy2 = 0, sxy = 0;
+    pts.forEach(function (pt) {
+      const t = regTransform(pt[0], pt[1], type);
+      n++; sx += t[0]; sy += t[1]; sx2 += t[0]*t[0]; sy2 += t[1]*t[1]; sxy += t[0]*t[1];
+    });
+    const den = n * sx2 - sx * sx;
+    if (den === 0) throw new Err("Math ERROR");
+    const B = (n * sxy - sx * sy) / den;
+    const A = (sy - B * sx) / n;
+    const rDen = Math.sqrt(den * (n * sy2 - sy * sy));
+    const r = rDen === 0 ? NaN : (n * sxy - sx * sy) / rDen;
+    const mx = sx / n, my = sy / n;
+    return { n: n, sx: sx, sy: sy, sx2: sx2, sy2: sy2, sxy: sxy, A: A, B: B, r: r,
+      xmean: mx, ymean: my,
+      xsdn: Math.sqrt(Math.max(0, sx2/n - mx*mx)),
+      ysdn: Math.sqrt(Math.max(0, sy2/n - my*my)) };
+  }
+  function regPredictY(x) {
+    const st = regStats(), type = state.stat.regType;
+    if (st.quad) return st.A + st.B * x + st.C * x * x;
+    const t = regTransform(x, 1, type);
+    let y = st.A + st.B * t[0];
+    if (type === "Exp" || type === "Pwr") y = Math.exp(y);
+    return y;
+  }
+  function regPredictX(y) {
+    const st = regStats(), type = state.stat.regType;
+    if (st.quad || st.B === 0) throw new Err("Math ERROR");
+    let ty = y;
+    if (type === "Exp" || type === "Pwr") { if (y <= 0) throw new Err("Math ERROR"); ty = Math.log(y); }
+    const tx = (ty - st.A) / st.B;
+    if (type === "Log" || type === "Pwr") return Math.exp(tx);
+    if (type === "Inv") { if (tx === 0) throw new Err("Math ERROR"); return 1 / tx; }
+    return tx;
+  }
+  function statAddData() {
+    // expr: SD "x" or "x;f" ; REG "x,y"
+    const toks = state.expr.slice();
+    let sep = -1, sepTok = state.mode === "REG" ? "," : ";";
+    for (let i = 0; i < toks.length; i++) if (toks[i] === sepTok) { sep = i; break; }
+    let a, b = 1;
+    if (sep === -1) {
+      if (state.mode === "REG") throw new Err("Syntax ERROR");
+      a = requireReal(evaluate(toks));
+    } else {
+      a = requireReal(evaluate(toks.slice(0, sep)));
+      b = requireReal(evaluate(toks.slice(sep + 1)));
+    }
+    if (state.mode === "SD") {
+      if (!Number.isInteger(b) || b <= 0) throw new Err("Math ERROR");
+      state.stat.sd.push([a, b]);
+      const st = sdStats();
+      state.result = "n=" + st.n;
+    } else {
+      state.stat.reg.push([a, b]);
+      state.result = "n=" + state.stat.reg.length;
+    }
+    state.ans = a;
+    state.expr = []; state.cursor = 0;
+    state.justEvaluated = true; state.error = null;
+    updateDisplay();
+  }
+  function statMenuItems(kind) {
+    // kind: SSUM | SVAR ; returns [label, valueFn]
+    if (state.mode === "REG") {
+      if (kind === "SSUM") return [
+        ["Σx²", function(){return regStats().sx2;}],["Σx", function(){return regStats().sx;}],
+        ["n", function(){return regStats().n;}],["Σy²", function(){return regStats().sy2;}],
+        ["Σy", function(){return regStats().sy;}],["Σxy", function(){return regStats().sxy;}]];
+      return [
+        ["x̄", function(){return regStats().xmean;}],["xσn", function(){return regStats().xsdn;}],
+        ["ŷ", null],["ȳ", function(){return regStats().ymean;}],
+        ["yσn", function(){return regStats().ysdn;}],["x̂", null],
+        ["A", function(){return regStats().A;}],["B", function(){return regStats().B;}],
+        ["r", function(){return regStats().r;}]];
+    }
+    if (kind === "SSUM") return [
+      ["Σx²", function(){return sdStats().sx2;}],["Σx", function(){return sdStats().sx;}],
+      ["n", function(){return sdStats().n;}]];
+    return [
+      ["x̄", function(){return sdStats().mean;}],["xσn", function(){return sdStats().sdn;}],
+      ["xσn-1", function(){return sdStats().sdn1;}]];
+  }
+
+  /* -------- PRGM user programs (MODE 6) -------- */
+  let prgmCache = null;
+  function prgmLoad() {
+    if (prgmCache) return JSON.parse(JSON.stringify(prgmCache));
+    try { prgmCache = JSON.parse(localStorage.getItem("casio-user-programs") || "{}"); }
+    catch (e) { prgmCache = {}; }
+    return JSON.parse(JSON.stringify(prgmCache));
+  }
+  function prgmSaveAll(obj) {
+    prgmCache = JSON.parse(JSON.stringify(obj));
+    try { localStorage.setItem("casio-user-programs", JSON.stringify(obj)); } catch (e) {}
+  }
+  function prgmBytes(text) {
+    // Casio byte count: each command/function/symbol is 1 byte,
+    // however many characters it takes to type here (→, ◢, If, sin…).
+    let t = String(text || "").replace(/[ \t]/g, "");
+    const words = ["ClrMemory","ClrStat","WhileEnd","sinh⁻¹","cosh⁻¹","tanh⁻¹",
+      "sin⁻¹","cos⁻¹","tan⁻¹","IfEnd","While","Break","Then","Else","Goto","Lbl",
+      "For","Next","Step","To","If","Fix","Sci","Norm","sinh","cosh","tanh",
+      "sin","cos","tan","log","ln","Abs","arg","Conjg","Rnd","Pol","Rec","Ans",
+      "Ran#","nCr","nPr","and","or","xor","xnor","×10^","⁻¹"];
+    words.forEach(function (w) { t = t.split(w).join("\u0001"); });
+    return Array.from(t).length;
+  }
+  function pcmdPages() {
+    // Real fx-50FH II P-CMD menu order (SHIFT+3 / Prog in PRGM EDIT):
+    // REPLAY right pages forward, left pages back (wraps to If/Then).
+    return [
+      [["?","?"],["\u2192","\u2192"],[":",":"],["\u25e2","\u25e2"]],
+      [["\u21d2","\u21d2"],["=","="],["\u2260","\u2260"]],
+      [[">",">"],["<","<"],["\u2265","\u2265"],["\u2264","\u2264"]],
+      [["Goto","Goto "],["Lbl","Lbl "]],
+      [["While","While "],["WhileEnd","WhileEnd"]],
+      [["Next","Next"],["Break","Break"]],
+      [["For","For "],["To","To "],["Step","Step "]],
+      [["Else","Else"],["IfEnd","IfEnd"]],
+      [["If","If "],["Then","Then"]],
+    ];
+  }
+  function prgmTotalBytes(obj) {
+    let t = 0;
+    Object.keys(obj).forEach(function (k) { t += prgmBytes(obj[k].text || ""); });
+    return t;
+  }
+  function progTextToTokens(src) {
+    // Convert program expression text to evaluate() tokens
+    const toks = [];
+    let i = 0;
+    const words = ["sin⁻¹","cos⁻¹","tan⁻¹","sinh⁻¹","cosh⁻¹","tanh⁻¹","sinh","cosh","tanh",
+      "sin","cos","tan","log","ln","Abs","arg","Conjg","Rnd","Pol","Rec","Ans","Ran#",
+      "ClrStat","ClrMemory","minX","maxX","minY","maxY","ε0","C0","nCr","nPr","and","or","xor","xnor"];
+    while (i < src.length) {
+      const ch = src[i];
+      if (ch === " " || ch === "\n" || ch === "\t") { i++; continue; }
+      let matched = false;
+      for (let w = 0; w < words.length; w++) {
+        if (src.startsWith(words[w], i)) { toks.push(words[w]); i += words[w].length; matched = true; break; }
+      }
+      if (matched) continue;
+      if (/[0-9.]/.test(ch)) { toks.push(ch); i++; continue; }
+      if (ch === "-" && (toks.length === 0 || ["(","+","−","×","÷","^",","].indexOf(toks[toks.length-1]) !== -1)) {
+        toks.push("(−)"); i++; continue;
+      }
+      const map = { "+":"+","-":"−","*":"×","×":"×","/":"÷","÷":"÷","^":"^","(":"(",")":")",
+        ",":",","²":"²","³":"³","!":"!","%":"%","π":"π","√":"√","」":FRAC_SEP,"┘":FRAC_SEP,
+        "⁻":"⁻¹","θ":"θ" };
+      if (src.startsWith("⁻¹", i)) { toks.push("⁻¹"); i += 2; continue; }
+      if (src.startsWith("×10^", i) || src.startsWith("E", i) && /[0-9]/.test(src[i-1]||"")) {
+        if (src.startsWith("×10^", i)) { toks.push("×10^"); i += 4; continue; }
+      }
+      if (/[ABCDXYMie]/.test(ch)) { toks.push(ch); i++; continue; }
+      if (map[ch]) { toks.push(map[ch]); i++; continue; }
+      throw new Err("Syntax ERROR");
+    }
+    return toks;
+  }
+  function progEvalText(src) {
+    src = src.trim();
+    if (!src) throw new Err("Syntax ERROR");
+    // comparisons for If/While
+    const cmp = src.match(/^(.+?)(≧|≦|≥|≤|≠|>|<|=)(.+)$/);
+    if (cmp && !/^(If|While)/.test(src)) {
+      const L = requireReal(progEvalText(cmp[1]));
+      const R = requireReal(progEvalText(cmp[3]));
+      switch (cmp[2]) {
+        case "=": return Math.abs(L - R) < 1e-12 ? 1 : 0;
+        case "≠": return Math.abs(L - R) >= 1e-12 ? 1 : 0;
+        case ">": return L > R ? 1 : 0;
+        case "<": return L < R ? 1 : 0;
+        case "≧": case "≥": return L >= R ? 1 : 0;
+        case "≦": case "≤": return L <= R ? 1 : 0;
+      }
+    }
+    if (src === "ε0" || src === "C0") return 0;
+    return evaluate(progTextToTokens(src));
+  }
+  function prgmSplitStatements(text) {
+    const out = [];
+    let cur = "", depth = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if ((ch === ":" || ch === "\n") && depth === 0) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = "";
+      } else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function prgmStartRun(slot) {
+    const all = prgmLoad();
+    const prog = all[slot];
+    if (!prog || !prog.text.trim()) {
+      setError("No Program"); return;
+    }
+    if (prog.mode && prog.mode !== "COMP") state.mode = prog.mode;
+    state.prgm.run = {
+      slot: slot,
+      stmts: prgmSplitStatements(prog.text),
+      pc: 0, waiting: null, output: null, steps: 0,
+      forStack: [],
+    };
+    state.menu = "PRGMRUN";
+    state.expr = []; state.cursor = 0; state.error = null;
+    prgmStep();
+  }
+  function prgmStep() {
+    const run = state.prgm.run;
+    if (!run) return;
+    try {
+      while (run.pc < run.stmts.length) {
+        if (++run.steps > 20000) throw new Err("Math ERROR");
+        const st = run.stmts[run.pc];
+        let m;
+        if ((m = st.match(/^\?\s*→\s*([ABCDXYM])$/))) {
+          run.waiting = m[1];
+          state.expr = []; state.cursor = 0; state.justEvaluated = false;
+          updateDisplay(); return;
+        }
+        if (st.indexOf("\u21d2") !== -1) {
+          const parts = st.split("\u21d2");
+          if (parts.length !== 2 || !parts[1].trim()) throw new Err("Syntax ERROR");
+          if (requireReal(progEvalText(parts[0]))) {
+            run.stmts[run.pc] = parts[1].trim();
+          } else run.pc++;
+          continue;
+        }
+        if (st === "ClrStat") { state.stat.sd = []; state.stat.reg = []; run.pc++; continue; }
+        if (st === "ClrMemory") {
+          state.vars = { A:0,B:0,C:0,D:0,X:0,Y:0 }; state.memory = 0; run.pc++; continue;
+        }
+        if ((m = st.match(/^Lbl\s*(\d)$/))) { run.pc++; continue; }
+        if ((m = st.match(/^Goto\s*(\d)$/))) {
+          const idx = run.stmts.findIndex(function (x) {
+            return new RegExp("^Lbl\\s*" + m[1] + "$").test(x);
+          });
+          if (idx === -1) throw new Err("Syntax ERROR");
+          run.pc = idx + 1; continue;
+        }
+        if (st === "Break") {
+          // jump past matching WhileEnd/Next
+          let depth = 0, j = run.pc + 1;
+          while (j < run.stmts.length) {
+            if (/^(While|For)\b/.test(run.stmts[j])) depth++;
+            if (/^(WhileEnd|Next)$/.test(run.stmts[j])) { if (!depth) break; depth--; }
+            j++;
+          }
+          run.pc = j + 1; continue;
+        }
+        if ((m = st.match(/^If\s+(.+)$/))) {
+          const cond = requireReal(progEvalText(m[1]));
+          if (cond) { run.pc++; continue; }
+          // skip to Else or IfEnd at same depth
+          let depth = 0, j = run.pc + 1;
+          while (j < run.stmts.length) {
+            if (/^If\b/.test(run.stmts[j])) depth++;
+            else if (run.stmts[j] === "IfEnd") { if (!depth) break; depth--; }
+            else if (run.stmts[j] === "Else" && !depth) break;
+            j++;
+          }
+          run.pc = j + 1; continue;
+        }
+        if (st === "Then" || st === "IfEnd") { run.pc++; continue; }
+        if (st === "Else") {
+          let depth = 0, j = run.pc + 1;
+          while (j < run.stmts.length) {
+            if (/^If\b/.test(run.stmts[j])) depth++;
+            else if (run.stmts[j] === "IfEnd") { if (!depth) break; depth--; }
+            j++;
+          }
+          run.pc = j + 1; continue;
+        }
+        if ((m = st.match(/^While\s+(.+)$/))) {
+          const cond = requireReal(progEvalText(m[1]));
+          if (cond) { run.pc++; continue; }
+          let depth = 0, j = run.pc + 1;
+          while (j < run.stmts.length) {
+            if (/^While\b/.test(run.stmts[j])) depth++;
+            else if (run.stmts[j] === "WhileEnd") { if (!depth) break; depth--; }
+            j++;
+          }
+          run.pc = j + 1; continue;
+        }
+        if (st === "WhileEnd") {
+          let depth = 0, j = run.pc - 1;
+          while (j >= 0) {
+            if (run.stmts[j] === "WhileEnd") depth++;
+            else if (/^While\b/.test(run.stmts[j])) { if (!depth) break; depth--; }
+            j--;
+          }
+          run.pc = j; continue;
+        }
+        if ((m = st.match(/^For\s+(.+?)\s*→\s*([ABCDXYM])\s+To\s+(.+?)(?:\s+Step\s+(.+))?$/))) {
+          const start = requireReal(progEvalText(m[1]));
+          const end = requireReal(progEvalText(m[3]));
+          const step = m[4] ? requireReal(progEvalText(m[4])) : 1;
+          const cur = run.forStack.length && run.forStack[run.forStack.length-1].pc === run.pc
+            ? null : start;
+          if (cur !== null) {
+            if (m[2] === "M") state.memory = start; else state.vars[m[2]] = start;
+            run.forStack.push({ pc: run.pc, var: m[2], end: end, step: step });
+          }
+          const v = m[2] === "M" ? state.memory : state.vars[m[2]];
+          if ((step > 0 && v > end) || (step < 0 && v < end)) {
+            run.forStack.pop();
+            let depth = 0, j = run.pc + 1;
+            while (j < run.stmts.length) {
+              if (/^For\b/.test(run.stmts[j])) depth++;
+              else if (run.stmts[j] === "Next") { if (!depth) break; depth--; }
+              j++;
+            }
+            run.pc = j + 1; continue;
+          }
+          run.pc++; continue;
+        }
+        if (st === "Next") {
+          const f = run.forStack[run.forStack.length - 1];
+          if (!f) throw new Err("Syntax ERROR");
+          if (f.var === "M") state.memory += f.step; else state.vars[f.var] += f.step;
+          run.pc = f.pc; continue;
+        }
+        if ((m = st.match(/^(Fix|Sci|Norm)\s*(\d)$/))) {
+          state.disp = { type: m[1], digits: parseInt(m[2], 10) };
+          run.pc++; continue;
+        }
+        if (/DT$/.test(st)) {
+          // e.g. "x,y DT" or "x DT" in SD/REG program
+          const body = st.replace(/\s*DT$/, "");
+          const parts = body.split(",");
+          if (state.mode === "REG" || parts.length === 2) {
+            state.stat.reg.push([requireReal(progEvalText(parts[0])),
+              requireReal(progEvalText(parts[1]))]);
+          } else {
+            state.stat.sd.push([requireReal(progEvalText(body)), 1]);
+          }
+          run.pc++; continue;
+        }
+        const out = st.endsWith("◢");
+        const body = out ? st.slice(0, -1) : st;
+        const assign = body.match(/^(.+?)→([ABCDXYM])$/);
+        let val;
+        if (assign) {
+          val = progEvalText(assign[1]);
+          if (assign[2] === "M") state.memory = val; else state.vars[assign[2]] = val;
+        } else if (/^[ABCDXYM]\+$/.test(body) || body === "M+") {
+          state.memory = cAdd(state.memory, 1); val = state.memory;
+        } else if (body === "M-") {
+          state.memory = cAdd(state.memory, -1); val = state.memory;
+        } else {
+          val = progEvalText(body);
+        }
+        state.ans = val;
+        run.pc++;
+        if (out) {
+          run.output = val;
+          state.result = formatValue(val);
+          state.justEvaluated = true;
+          updateDisplay(); return;
+        }
+      }
+      // finished
+      const last = state.ans;
+      state.prgm.run = null;
+      state.menu = null;
+      state.result = formatValue(last);
+      state.justEvaluated = true;
+      state.expr = []; state.cursor = 0;
+      updateDisplay();
+    } catch (e) {
+      state.prgm.run = null;
+      state.menu = null;
+      setError(e.message || "Math ERROR");
+    }
+  }
+  function prgmRunHandle(act) {
+    const run = state.prgm.run;
+    if (!run) { state.menu = null; updateDisplay(); return; }
+    if (act === "ac" || act === "on") {
+      state.prgm.run = null; state.menu = null; doAC(); return;
+    }
+    if (run.waiting) {
+      if (act === "eq") {
+        try {
+          const v = state.expr.length ? evaluate(state.expr) : 0;
+          if (run.waiting === "M") state.memory = v; else state.vars[run.waiting] = v;
+          state.ans = v;
+          run.waiting = null;
+          run.pc++;
+          state.expr = []; state.cursor = 0;
+          prgmStep();
+        } catch (e) { setError(e.message || "Math ERROR"); }
+        return;
+      }
+      if (act === "del") {
+        if (state.cursor > 0) { state.expr.splice(state.cursor - 1, 1); state.cursor--; }
+        updateDisplay(); return;
+      }
+      if (act === "left" || act === "right") {
+        if (act === "left" && state.cursor > 0) state.cursor--;
+        if (act === "right" && state.cursor < state.expr.length) state.cursor++;
+        updateDisplay(); return;
+      }
+      insertInputKey(act);
+      return;
+    }
+    if (act === "eq") { run.output = null; prgmStep(); return; }
+    if (act === "del") {
+      state.prgm.run = null; state.menu = null; updateDisplay(); return;
+    }
+  }
+  function prgmOpenEditor(slot) {
+    const all = prgmLoad();
+    const prog = all[slot] || { text: "", mode: "COMP" };
+    state.prgm.slot = slot;
+    state.prgm.edit = { slot: slot, text: prog.text || "", mode: prog.mode || "COMP", pcmd: 0 };
+    state.menu = "PRGMEDIT";
+    updateDisplay();
+  }
+  function prgmEditHandle(act) {
+    const ed = state.prgm.edit;
+    const btn = window.__lastBtn;
+    const ins = function (t) { ed.text += t;
+      const all = prgmLoad(); all[ed.slot] = { text: ed.text, mode: ed.mode };
+      if (prgmTotalBytes(all) <= 680) prgmSaveAll(all); };
+    if (ed.pcmd) {
+      const pages = pcmdPages();
+      if (act === "right" || act === "down") ed.pcmd = ed.pcmd % pages.length + 1;
+      else if (act === "left" || act === "up") ed.pcmd = (ed.pcmd + pages.length - 2) % pages.length + 1;
+      else if (/^[1-9]$/.test(act) && pages[ed.pcmd - 1][Number(act) - 1]) {
+        ins(pages[ed.pcmd - 1][Number(act) - 1][1]); ed.pcmd = 0;
+      }
+      else if (act === "del" || act === "ac" || act === "prog") ed.pcmd = 0;
+      updateDisplay(); return;
+    }
+    if (ed.clr) {
+      if (act === "1") ins("ClrMemory");
+      else if (act === "2") ins("ClrStat");
+      ed.clr = false; clearMods(); updateDisplay(); return;
+    }
+    if (act === "shift") { state.shift = !state.shift; state.alpha = false; updateDisplay(); return; }
+    if (act === "alpha") { state.alpha = !state.alpha; state.shift = false; updateDisplay(); return; }
+    if (act === "ac" || act === "on") {
+      const all = prgmLoad();
+      all[ed.slot] = { text: ed.text, mode: ed.mode };
+      if (prgmTotalBytes(all) <= 680) prgmSaveAll(all);
+      state.prgm.edit = null; state.menu = null;
+      if (act === "on") {
+        state.mode = "COMP"; state.expr = []; state.cursor = 0;
+        state.result = "0."; state.justEvaluated = false;
+      } else {
+        state.menu = "PRGMSLOT"; state.prgm.action = "EDIT";
+      }
+      state.justEvaluated = true; clearMods(); updateDisplay(); return;
+    }
+    if (act === "del") {
+      ed.text = ed.text.slice(0, -1);
+      const all = prgmLoad(); all[ed.slot] = { text: ed.text, mode: ed.mode }; prgmSaveAll(all);
+      updateDisplay(); return;
+    }
+    if (act === "prog") { ed.pcmd = 1; updateDisplay(); return; }
+    if (act === "eq") { ins(":"); updateDisplay(); return; }
+    if (ed.text.endsWith("→") && btn && btn.dataset.alpha &&
+        /^[ABCDXYM]$/.test(btn.dataset.alpha)) {
+      ins(btn.dataset.alpha); clearMods(); updateDisplay(); return;
+    }
+    if (state.alpha && btn && btn.dataset.alpha) {
+      ins(btn.dataset.alpha); clearMods(); updateDisplay(); return;
+    }
+    if (state.shift) {
+      const sh = { inv:"x!", cube:"³√(", sqrt:"ˣ√", sqr:"", log:"10^(", ln:"e^(",
+        sin:"sin⁻¹(", cos:"cos⁻¹(", tan:"tan⁻¹(", mul:" nCr ", div:" nPr ",
+        rcl:"→", sto:"←", comma:";", lparen:"Abs(", mplus:"M-", "3":"", "7":"CONST " };
+      if (act === "3") { ed.pcmd = 1; }
+      else if (act === "9") { ed.clr = true; }
+      else if (sh[act] !== undefined) ins(sh[act]);
+      clearMods(); updateDisplay(); return;
+    }
+    const map = { add:"+", sub:"-", mul:"×", div:"÷", lparen:"(", rparen:")",
+      pow:"^", sqr:"²", cube:"³", inv:"⁻¹", sqrt:"√(", log:"log(", ln:"ln(",
+      sin:"sin(", cos:"cos(", tan:"tan(", neg:"-", frac:"┘", dot:".",
+      comma:",", ans:"Ans", exp:"×10^", dms:"°", hyp:"hyp " };
+    if (/^[0-9]$/.test(act)) ins(act);
+    else if (act === "mplus") ins(ed.mode === "SD" || ed.mode === "REG" ? "DT" : "M+");
+    else if (map[act]) ins(map[act]);
+    updateDisplay();
+  }
+
+
+  function menuPickHandle(act) {
+    const menu = state.menu;
+    if (act === "ac" || act === "del") {
+      if (menu === "CONST" && state.constBuf) {
+        state.constBuf = state.constBuf.slice(0, -1); updateDisplay(); return;
+      }
+      state.menu = null; state.expr = []; state.cursor = 0; updateDisplay(); return;
+    }
+    clearMods();
+    if (menu === "CONST") {
+      if (/^[0-9]$/.test(act)) {
+        state.constBuf = (state.constBuf || "") + act;
+        if (state.constBuf.length >= 2) {
+          const n = parseInt(state.constBuf, 10);
+          state.constBuf = ""; state.menu = null;
+          if (n >= 1 && n <= 40) {
+            insertToken(CONST_LIB[n - 1][0]);
+          } else setError("Math ERROR");
+        }
+        updateDisplay(); return;
+      }
+      if (act === "eq" && state.constBuf) {
+        const n = parseInt(state.constBuf, 10);
+        state.constBuf = ""; state.menu = null;
+        if (n >= 1 && n <= 40) insertToken(CONST_LIB[n - 1][0]);
+        else setError("Math ERROR");
+        updateDisplay(); return;
+      }
+      return;
+    }
+    if (menu === "LOGIC") {
+      if (act === "right" || act === "down") { state.menuPage = 2; updateDisplay(); return; }
+      if (act === "left" || act === "up") { state.menuPage = 1; updateDisplay(); return; }
+      const ops = { "1":"and","2":"or","3":"xor","4":"xnor","5":"Not","6":"Neg" };
+      state.menu = null;
+      if (ops[act]) insertToken(ops[act]);
+      updateDisplay(); return;
+    }
+    if (menu === "CLR") {
+      state.menu = null;
+      if (act === "1") {
+        state.vars = { A:0,B:0,C:0,D:0,X:0,Y:0 }; state.memory = 0;
+        state.stat.sd = []; state.stat.reg = []; state.ans = 0;
+        state.result = "Data Clear";
+      } else if (act === "2") {
+        state.mode = "COMP"; state.angle = "DEG"; state.disp = { type:"Norm", digits:1 };
+        state.result = "Mode cleared";
+      } else if (act === "3") {
+        state.vars = { A:0,B:0,C:0,D:0,X:0,Y:0 }; state.memory = 0;
+        state.stat.sd = []; state.stat.reg = []; state.ans = 0;
+        state.mode = "COMP"; state.angle = "DEG"; state.disp = { type:"Norm", digits:1 };
+        state.history = [];
+        state.result = "Data Clear";
+      }
+      state.justEvaluated = true;
+      updateDisplay(); return;
+    }
+    // SSUM / SVAR
+    const items = statMenuItems(menu);
+    const statPages = Math.ceil(items.length / 3);
+    if (act === "right" || act === "down") {
+      state.menuPage = Math.min(statPages, (state.menuPage || 1) + 1); updateDisplay(); return;
+    }
+    if (act === "left" || act === "up") {
+      state.menuPage = Math.max(1, (state.menuPage || 1) - 1); updateDisplay(); return;
+    }
+    const idx = parseInt(act, 10) - 1;
+    state.menu = null;
+    if (idx >= 0 && idx < items.length) {
+      const item = items[idx];
+      try {
+        if (item[1] === null) {
+          // ŷ / x̂ : prompt via expression "valueŷ" handled in doEquals
+          insertToken(item[0]);
+        } else {
+          const v = item[1]();
+          if (!isFinite(v)) throw new Err("Math ERROR");
+          insertNumberValue(v);
+          state.result = item[0] + "=" + formatNumber(v);
+        }
+      } catch (e) { setError(e.message || "Math ERROR"); return; }
+    }
+    updateDisplay();
+  }
+
   function handle(act) {
+    if (act === "on" && !state.shift) {
+      if (state.prgm.edit) {
+        const ed = state.prgm.edit, all = prgmLoad();
+        all[ed.slot] = { text: ed.text, mode: ed.mode };
+        if (prgmTotalBytes(all) <= 680) prgmSaveAll(all);
+      }
+      state.power = true; state.mode = "COMP"; state.menu = null;
+      state.prgm.edit = null; state.prgm.run = null;
+      state.expr = []; state.cursor = 0; state.error = null;
+      state.result = "0."; state.justEvaluated = true;
+      clearMods(); updateDisplay(); return;
+    }
     if (!state.power && act !== "on") return;
 
     if (state.menu === "MODE") {
       clearMods();
-      if (act === "1") { state.mode = "COMP"; state.menu = null; }
-      else if (act === "2") {
-        state.mode = "CMPLX";
-        state.menu = null;
-        state.expr = [];
-        state.cursor = 0;
-        state.result = "0.";
-        state.justEvaluated = true;
-        state.error = null;
+      const modes = { "1":"COMP","2":"CMPLX","3":"BASE","4":"SD","5":"REG","6":"PRGM" };
+      if (act === "mode") { state.menuPage = state.menuPage === 1 ? 2 : 1; updateDisplay(); return; }
+      if (act === "right" || act === "down") { state.menuPage = 2; updateDisplay(); return; }
+      if (act === "left" || act === "up") { state.menuPage = 1; updateDisplay(); return; }
+      if (modes[act]) {
+        const m = modes[act];
+        state.expr = []; state.cursor = 0; state.error = null;
+        state.result = "0."; state.justEvaluated = true;
+        if (m === "PRGM") { state.menu = "PRGM"; state.menuPage = 1; }
+        else if (m === "REG") { state.menu = "REGTYPE"; state.menuPage = 1; }
+        else { state.mode = m; state.menu = null; if (m === "BASE") state.base = 10; }
       }
-      else if (act === "3") { state.mode = "EQN"; state.menu = null; state.result = "EQN: soon"; state.justEvaluated = true; }
       else if (act === "ac" || act === "del" || act === "on") state.menu = null;
       updateDisplay();
       return;
     }
-    if (state.menu === "SETUP") {
+    if (state.menu === "REGTYPE") {
       clearMods();
-      if (act === "1") { state.angle = "DEG"; state.menu = null; }
-      else if (act === "2") { state.angle = "RAD"; state.menu = null; }
-      else if (act === "3") { state.angle = "GRA"; state.menu = null; }
+      if (act === "right" || act === "down") { state.menuPage = 2; updateDisplay(); return; }
+      if (act === "left" || act === "up") { state.menuPage = 1; updateDisplay(); return; }
+      const types = { "1":"Lin","2":"Log","3":"Exp","4":"Pwr","5":"Inv","6":"Quad" };
+      if (types[act]) {
+        state.mode = "REG"; state.stat.regType = types[act];
+        state.stat.reg = []; state.menu = null;
+        state.result = "REG " + types[act]; state.justEvaluated = true;
+      }
       else if (act === "ac" || act === "del") state.menu = null;
       updateDisplay();
+      return;
+    }
+    if (state.menu === "PRGM") {
+      clearMods();
+      if (["1","2","3"].indexOf(act) !== -1) {
+        state.prgm.action = { "1":"EDIT","2":"RUN","3":"DEL" }[act];
+        state.menu = "PRGMSLOT";
+      }
+      else if (act === "ac" || act === "del") state.menu = null;
+      updateDisplay();
+      return;
+    }
+    if (state.menu === "PRGMSLOT") {
+      clearMods();
+      if (["1","2","3","4"].indexOf(act) !== -1) {
+        const slot = parseInt(act, 10);
+        const action = state.prgm.action;
+        state.menu = null;
+        if (action === "EDIT") {
+          const existing = prgmLoad()[slot];
+          if (existing && existing.text) prgmOpenEditor(slot);
+          else { state.prgm.slot = slot; state.menu = "PRGMMODE"; state.menuPage = 1; }
+        }
+        else if (action === "RUN") prgmStartRun(slot);
+        else {
+          const all = prgmLoad(); delete all[slot]; prgmSaveAll(all);
+          state.result = "P" + slot + " 已刪除"; state.justEvaluated = true;
+        }
+      }
+      else if (act === "ac" || act === "del") state.menu = null;
+      updateDisplay();
+      return;
+    }
+    if (state.menu === "PRGMMODE") {
+      clearMods();
+      if (act === "right" || act === "down") state.menuPage = 2;
+      else if (act === "left" || act === "up") state.menuPage = 1;
+      else if (act === "1" || act === "2") {
+        const modes = state.menuPage === 1 ? ["COMP","CMPLX"] : ["SD","REG"];
+        const slot = state.prgm.slot;
+        const all = prgmLoad();
+        all[slot] = { text: "", mode: modes[parseInt(act,10)-1] };
+        prgmSaveAll(all);
+        prgmOpenEditor(slot);
+      }
+      else if (act === "ac" || act === "del") state.menu = null;
+      updateDisplay(); return;
+    }
+    if (state.menu === "PRGMRUN") { prgmRunHandle(act); return; }
+    if (state.menu === "PRGMEDIT") { prgmEditHandle(act); return; }
+    if (state.menu === "DRG") {
+      clearMods();
+      const target = { "1": "ᵈ", "2": "ʳ", "3": "ᵍ" }[act];
+      if (target) {
+        state.menu = null;
+        state.justEvaluated = false;
+        insertToken(target);
+      }
+      if (act === "ac" || act === "del") state.menu = null;
+      updateDisplay();
+      return;
+    }
+    if (state.menu === "CONTRAST") {
+      clearMods();
+      if (act === "right" || act === "up") state.contrast = Math.min(5, (state.contrast || 3) + 1);
+      else if (act === "left" || act === "down") state.contrast = Math.max(1, (state.contrast || 3) - 1);
+      else if (act === "eq" || act === "ac" || act === "del") state.menu = null;
+      updateDisplay();
+      return;
+    }
+    if (state.menu === "SETUP") {
+      const pages = [
+        [["Deg","1"],["Rad","2"],["Gra","3"]],
+        [["Fix","1"],["Sci","2"],["Norm","3"]],
+        [["ab/c","1"],["d/c","2"]],
+        [["a+bi","1"],["r∠θ","2"]],
+        [["Contrast","1"]],
+      ];
+      bigMenu(pages[state.menuPage - 1], true);
+      return;
+    }
+    if (state.menu === "DISP") {
+      clearMods();
+      if (/^[0-9]$/.test(act)) {
+        state.disp.digits = parseInt(act, 10);
+        state.menu = null;
+        state.result = formatValue(state.ans);
+        state.justEvaluated = true;
+      }
+      else if (act === "ac" || act === "del") state.menu = null;
+      updateDisplay();
+      return;
+    }
+    if (state.menu === "CONST" || state.menu === "LOGIC" ||
+        state.menu === "SSUM" || state.menu === "SVAR" || state.menu === "CLR") {
+      menuPickHandle(act);
       return;
     }
     if (state.menu === "FMLA") {
@@ -2960,9 +3803,49 @@ html, body {
     switch (s) {
       case "setup":
         state.menu = "SETUP";
-        state.result = "1:Deg 2:Rad 3:Gra";
+        state.menuPage = 1;
         state.justEvaluated = true;
         break;
+      case "const":
+        state.menu = "CONST"; state.constBuf = ""; break;
+      case "logic":
+        if (state.mode === "BASE") { state.menu = "LOGIC"; state.menuPage = 1; }
+        else insertToken("!");
+        break;
+      case "arg":
+        if (state.mode === "CMPLX") { insertToken("arg"); insertToken("("); }
+        break;
+      case "conjg":
+        if (state.mode === "CMPLX") { insertToken("Conjg"); insertToken("("); }
+        else state.insertMode = !state.insertMode;
+        break;
+      case "clr": state.menu = "CLR"; break;
+      case "ssum":
+        if (state.mode === "SD" || state.mode === "REG") { state.menu = "SSUM"; state.menuPage = 1; }
+        break;
+      case "svar":
+        if (state.mode === "SD" || state.mode === "REG") { state.menu = "SVAR"; state.menuPage = 1; }
+        break;
+      case "pcmd":
+        state.menu = "PRGM"; break;
+      case "pol": insertToken("Pol"); insertToken("("); break;
+      case "rec": insertToken("Rec"); insertToken("("); break;
+      case "rnd": insertToken("Rnd"); insertToken("("); break;
+      case "ran": insertToken("Ran#"); break;
+      case "semi": insertToken(";"); break;
+      case "angle":
+        if (state.mode === "CMPLX") insertToken("∠");
+        break;
+      case "reim": {
+        if (isComplex(state.ans)) {
+          state.showIm = !state.showIm;
+          state.result = state.showIm
+            ? formatPlainComp(state.ans.im) + "i"
+            : formatValue(state.ans);
+          state.justEvaluated = true;
+        }
+        break;
+      }
       case "off":
       case "off2":
         state.power = false;
@@ -2973,19 +3856,19 @@ html, body {
         else state.menu = null;
         break;
       case "cube": insertToken("³"); break;
-      case "cbrt": insertToken("³√"); break;
-      case "tenx": insertToken("10^"); break;
-      case "ex": insertToken("e^"); break;
-      case "asin": insertToken(state.hyp ? "sinh⁻¹" : "sin⁻¹"); state.hyp = false; break;
-      case "acos": insertToken(state.hyp ? "cosh⁻¹" : "cos⁻¹"); state.hyp = false; break;
-      case "atan": insertToken(state.hyp ? "tanh⁻¹" : "tan⁻¹"); state.hyp = false; break;
+      case "cbrt": insertToken("³√"); insertToken("("); break;
+      case "tenx": insertToken("10^"); insertToken("("); break;
+      case "ex": insertToken("e^"); insertToken("("); break;
+      case "asin": insertToken(state.hyp ? "sinh⁻¹" : "sin⁻¹"); insertToken("("); state.hyp = false; break;
+      case "acos": insertToken(state.hyp ? "cosh⁻¹" : "cos⁻¹"); insertToken("("); state.hyp = false; break;
+      case "atan": insertToken(state.hyp ? "tanh⁻¹" : "tan⁻¹"); insertToken("("); state.hyp = false; break;
       case "fact": insertToken("!"); break;
       case "percent": insertToken("%"); break;
       case "mminus": memoryAdd(-1); return;
       case "npr": insertToken("nPr"); break;
       case "ncr": insertToken("nCr"); break;
       case "pi": insertToken("π"); break;
-      case "abs": insertToken("Abs"); break;
+      case "abs": insertToken("Abs"); insertToken("("); break;
       case "rcl":
         beginRcl();
         return;
@@ -3025,7 +3908,7 @@ html, body {
           state.justEvaluated = true;
         } catch (e) { setError(e.message || "Math ERROR"); return; }
         break;
-      case "drg": cycleAngle(); break;
+      case "drg": state.menu = "DRG"; state.justEvaluated = true; break;
       case "ins": state.insertMode = !state.insertMode; break;
       default: break;
     }
@@ -3039,7 +3922,8 @@ html, body {
       updateDisplay();
       return;
     }
-    if (a === "M" || /^[A-FXY]$/.test(a)) {
+    if (a === "M" || /^[ABCDXY]$/.test(a) ||
+        (state.mode === "BASE" && /^[A-F]$/.test(a))) {
       insertToken(a);
       updateDisplay();
       return;
@@ -3048,6 +3932,17 @@ html, body {
   }
 
   function dispatchNormal(act) {
+    // BASE mode: blue DEC/HEX/BIN/OCT keys (√ x² log ln)
+    if (state.mode === "BASE" && !state.justEvaluated || state.mode === "BASE") {
+      const radix = { sqrt: 10, sqr: 16, log: 2, ln: 8 };
+      if (radix[act]) {
+        state.base = radix[act];
+        state.result = formatValue(state.ans);
+        state.justEvaluated = true;
+        updateDisplay();
+        return;
+      }
+    }
     switch (act) {
       case "0": case "1": case "2": case "3": case "4":
       case "5": case "6": case "7": case "8": case "9":
@@ -3063,12 +3958,12 @@ html, body {
       case "sqr": insertToken("²"); break;
       case "cube": insertToken("³"); break;
       case "inv": insertToken("⁻¹"); break;
-      case "sqrt": insertToken("√"); break;
-      case "log": insertToken("log"); break;
-      case "ln": insertToken("ln"); break;
-      case "sin": insertToken(state.hyp ? "sinh" : "sin"); state.hyp = false; break;
-      case "cos": insertToken(state.hyp ? "cosh" : "cos"); state.hyp = false; break;
-      case "tan": insertToken(state.hyp ? "tanh" : "tan"); state.hyp = false; break;
+      case "sqrt": insertToken("√"); insertToken("("); break;
+      case "log": insertToken("log"); insertToken("("); break;
+      case "ln": insertToken("ln"); insertToken("("); break;
+      case "sin": insertToken(state.hyp ? "sinh" : "sin"); insertToken("("); state.hyp = false; break;
+      case "cos": insertToken(state.hyp ? "cosh" : "cos"); insertToken("("); state.hyp = false; break;
+      case "tan": insertToken(state.hyp ? "tanh" : "tan"); insertToken("("); state.hyp = false; break;
       case "neg": insertToken("(−)"); break;
       case "frac":
         // After a result: toggle F↔D; while editing: insert fraction mark
@@ -3083,7 +3978,7 @@ html, body {
       case "del": doDEL(); return;
       case "mode":
         state.menu = "MODE";
-        state.result = "1:COMP 2:CMPLX 3:EQN";
+        state.menuPage = 1;
         state.justEvaluated = true;
         clearMods();
         break;
@@ -3099,7 +3994,12 @@ html, body {
       case "sto":
         beginSto();
         return;
-      case "mplus": memoryAdd(1); return;
+      case "mplus":
+        if (state.mode === "SD" || state.mode === "REG") {
+          try { statAddData(); } catch (e) { setError(e.message || "Math ERROR"); }
+          return;
+        }
+        memoryAdd(1); return;
       case "fd":
         toggleFractionDecimal();
         return;
@@ -3117,7 +4017,12 @@ html, body {
           state.justEvaluated = true;
         } catch (e) { setError(e.message || "Math ERROR"); return; }
         break;
-      case "dms": insertToken("°"); break;
+      case "dms":
+        if (state.justEvaluated && typeof state.ans === "number") {
+          state.showDms = !state.showDms;
+          state.result = state.showDms ? formatDms(state.ans) : formatValue(state.ans);
+        } else insertToken("°");
+        break;
       case "up":
         // After EXE or while browsing history: ▲ previous entry.
         // While editing a formula: ▲ jumps to the start (Casio REPLAY).
@@ -3133,19 +4038,44 @@ html, body {
       case "left":
         if (state.justEvaluated) { state.justEvaluated = false; state.cursor = state.expr.length; }
         state.histBrowsing = false;
-        if (state.cursor > 0) state.cursor--;
+        if (state.cursor > 0) {
+          state.cursor--;
+          const t = state.expr[state.cursor];
+          const t0 = state.expr[state.cursor - 1];
+          if (t === "(" && t0 && (isPrefixFunc(t0) || t0 === "Pol" || t0 === "Rec")) state.cursor--;
+        }
         break;
       case "right":
         if (state.justEvaluated) { state.justEvaluated = false; state.cursor = state.expr.length; }
         state.histBrowsing = false;
-        if (state.cursor < state.expr.length) state.cursor++;
+        if (state.cursor < state.expr.length) {
+          const t = state.expr[state.cursor];
+          state.cursor++;
+          if (t && (isPrefixFunc(t) || t === "Pol" || t === "Rec") &&
+              state.expr[state.cursor] === "(") state.cursor++;
+        }
         break;
       default: break;
     }
     updateDisplay();
   }
 
+  function lcdHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .split(FRAC_SEP).join('<span class="frac-sep"></span>');
+  }
+  function bigMenu(cols, arrows) {
+    el.expr.innerHTML = '<span style="display:flex;width:100%;font-size:31px;align-items:flex-end">' +
+      (arrows ? '<span style="transform:translateY(-4px);font-size:20px">◄</span>' : '') +
+      cols.map(function(c){return '<span style="flex:1;text-align:center">'+c[0]+'</span>';}).join("") +
+      (arrows ? '<span style="transform:translateY(-4px);font-size:20px">►</span>' : '') + '</span>';
+    el.result.innerHTML = '<span style="display:flex;width:100%;font-size:46px;box-sizing:border-box">' +
+      cols.map(function(c){return '<span style="flex:1;text-align:center">'+c[1]+'</span>';}).join("") +
+      '</span>';
+  }
   function updateDisplay() {
+    el.lcd.style.filter = "contrast(" + (0.75 + (state.contrast || 3) * 0.12) + ") brightness(" + (0.92 + (state.contrast || 3) * 0.04) + ")";
     el.lcd.classList.toggle("off", !state.power);
     el.lcd.classList.toggle("error", !!state.error);
     if (state.menu !== "FMLA" && state.menu !== "PROG") el.lcd.classList.remove("fmla-menu");
@@ -3157,15 +4087,144 @@ html, body {
       : state.memory !== 0);
     el.indAngle.textContent = state.angle === "DEG" ? "D" : state.angle === "RAD" ? "R" : "G";
     el.indAngle.classList.add("active");
-    el.indMode.textContent = state.mode === "COMP" ? "COMP" : state.mode;
+    el.indMode.textContent = state.mode === "BASE"
+      ? ({10:"DEC",16:"HEX",2:"BIN",8:"OCT"})[state.base]
+      : state.mode === "REG" ? "REG" : state.mode;
     el.indMode.classList.add("active");
     if (el.shiftBtn) el.shiftBtn.classList.toggle("active-mod", state.shift);
     if (el.alphaBtn) el.alphaBtn.classList.toggle("active-mod", state.alpha);
 
     if (!state.power) { el.expr.textContent = ""; el.result.textContent = ""; return; }
 
-    if (state.menu === "MODE") { el.expr.textContent = "MODE"; el.result.textContent = "1:COMP 2:CMPLX 3:EQN"; return; }
-    if (state.menu === "SETUP") { el.expr.textContent = "SETUP"; el.result.textContent = "1:Deg 2:Rad 3:Gra"; return; }
+    el.lcd.classList.toggle("menu-small",
+      ["MODE","SETUP","REGTYPE","PRGM","PRGMSLOT","PRGMEDIT","LOGIC","SSUM","SVAR","CLR","CONST","DISP","DRG"].indexOf(state.menu) !== -1);
+    if (state.menu === "MODE") {
+      bigMenu(state.menuPage === 1
+        ? [["COMP","1"],["CMPLX","2"],["BASE","3"]]
+        : [["SD","4"],["REG","5"],["PRGM","6"]], true);
+      return;
+    }
+    if (state.menu === "REGTYPE") {
+      bigMenu(state.menuPage === 2
+        ? [["Pwr","4"],["Inv","5"],["Quad","6"]]
+        : [["Lin","1"],["Log","2"],["Exp","3"]], true);
+      return;
+    }
+    if (state.menu === "PRGM") {
+      bigMenu([["EDIT","1"],["RUN","2"],["DEL","3"]], false);
+      return;
+    }
+    if (state.menu === "PRGMEDIT" && state.prgm.edit) {
+      const ed = state.prgm.edit;
+      el.indMode.textContent = "PRGM P" + ed.slot;
+      if (ed.pcmd) {
+        bigMenu(pcmdPages()[ed.pcmd - 1].map(function (c, i) {
+          return [c[0], String(i + 1)];
+        }), true);
+      } else {
+        el.expr.innerHTML = '<span style="font-size:31px;letter-spacing:1px">' + ed.text.slice(-16)
+          .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+          .split("→").join('<span style="font-size:1.1em;font-weight:900">→</span>') + "|</span>";
+        el.result.innerHTML = '<span style="display:flex;width:100%;font-size:46px">' +
+          '<span style="margin-left:58%">' +
+          String(prgmBytes(ed.text)).padStart(3, "0") + '</span></span>';
+      }
+      return;
+    }
+    if (state.menu === "PRGMMODE") {
+      const cols = state.menuPage === 1
+        ? [["MODE:COMP","1"],["CMPLX","2"]] : [["MODE:SD","1"],["REG","2"]];
+      el.expr.innerHTML = '<span style="display:flex;width:100%;font-size:31px;align-items:flex-end">' +
+        '<span style="transform:translateY(-4px);font-size:20px">◄</span>' +
+        cols.map(function(c){return '<span style="flex:1;text-align:center">'+c[0]+'</span>';}).join("") +
+        '<span style="transform:translateY(-4px);font-size:20px">►</span></span>';
+      el.result.innerHTML = '<span style="display:flex;width:100%;font-size:46px;box-sizing:border-box">' +
+        '<span style="flex:1;text-align:center;padding-left:70px">'+cols[0][1]+'</span>' +
+        '<span style="flex:1;text-align:left;padding-left:38px">'+cols[1][1]+'</span>' +
+        '</span>';
+      return;
+    }
+    if (state.menu === "PRGMSLOT") {
+      el.expr.innerHTML = '<span style="font-size:31px">' +
+        state.prgm.action + ' Program</span>';
+      el.result.innerHTML = '<span style="display:flex;width:100%;font-size:46px">' +
+        '<span>P-1234</span><span style="margin-left:auto">' +
+        (680 - prgmTotalBytes(prgmLoad())) + '</span></span>';
+      return;
+    }
+    if (state.menu === "PRGMRUN") {
+      const run = state.prgm.run;
+      el.indMode.textContent = "P" + (run ? run.slot : "");
+      if (run && run.waiting) {
+        el.expr.textContent = run.waiting + "?";
+        let str = "";
+        for (let i = 0; i < state.expr.length; i++) {
+          if (i === state.cursor) str += "▌";
+          str += tokenDisplay(state.expr[i]);
+        }
+        if (state.cursor >= state.expr.length) str += "▌";
+        el.result.textContent = str;
+      } else {
+        el.expr.textContent = "P" + (run ? run.slot : "") + " ◢";
+        el.result.textContent = state.result;
+      }
+      return;
+    }
+    if (state.menu === "SETUP") {
+      const pages = [
+        [["Deg","1"],["Rad","2"],["Gra","3"]],
+        [["Fix","1"],["Sci","2"],["Norm","3"]],
+        [["ab/c","1"],["d/c","2"]],
+        [["a+bi","1"],["r∠θ","2"]],
+        [["Contrast","1"]],
+      ];
+      bigMenu(pages[state.menuPage - 1], true);
+      return;
+    }
+    if (state.menu === "DRG") {
+      bigMenu([["D","1"],["R","2"],["G","3"]], false);
+      return;
+    }
+    if (state.menu === "CONTRAST") {
+      el.expr.textContent = "Contrast ◄ ►";
+      el.result.textContent = "■".repeat(state.contrast || 3) + "□".repeat(5 - (state.contrast || 3));
+      return;
+    }
+    if (state.menu === "DISP") {
+      el.expr.textContent = state.disp.type;
+      el.result.textContent = "0-9 ?";
+      return;
+    }
+    if (state.menu === "CONST") {
+      el.expr.textContent = "CONST No?";
+      el.result.textContent = (state.constBuf || "") + "▌";
+      return;
+    }
+    if (state.menu === "LOGIC") {
+      el.expr.textContent = state.menuPage === 2 ? "◄xnor  Not  Neg" : "and  or  xor  ►";
+      el.result.textContent = state.menuPage === 2 ? " 4     5    6" : "1    2   3";
+      return;
+    }
+    if (state.menu === "CLR") {
+      el.expr.textContent = "CLR";
+      el.result.textContent = "1:Memory 2:Mode 3:All";
+      return;
+    }
+    if (state.menu === "SSUM" || state.menu === "SVAR") {
+      const items = statMenuItems(state.menu);
+      const pages = Math.ceil(items.length / 3);
+      const page = Math.min(Math.max(state.menuPage || 1, 1), pages);
+      const start = (page - 1) * 3;
+      const slice = items.slice(start, start + 3);
+      const vis = function (t) { return t.replace(/[\u0300-\u036f]/g, "").length; };
+      const pad = function (t) { return t + " ".repeat(Math.max(0, 7 - vis(t))); };
+      el.expr.textContent = (page > 1 ? "◄" : "")
+        + slice.map(function (it) { return pad(it[0]); }).join("").trimEnd()
+        + (page < pages ? "  ►" : "");
+      el.result.textContent = (page > 1 ? " " : "")
+        + slice.map(function (it, i) { return pad(String(start + i + 1)); }).join("").trimEnd();
+      return;
+    }
     if (state.menu === "PROG") { progUpdateDisplay(); return; }
     if (state.menu === "FMLA") { fmlaUpdateDisplay(); return; }
     if (state.stoPending) {
@@ -3180,30 +4239,46 @@ html, body {
       return;
     }
     if (state.confirmVar) {
-      el.expr.textContent = state.confirmVar + "=";
+      el.expr.innerHTML = lcdHtml(state.confirmExpr || (state.confirmVar + "="));
       el.result.textContent = state.result;
       return;
     }
 
     if (state.error) {
-      el.expr.textContent = exprToString();
+      el.expr.innerHTML = lcdHtml(exprToString());
       el.result.textContent = state.error;
       return;
     }
 
     let exprStr = "";
     for (let i = 0; i < state.expr.length; i++) {
-      if (!state.justEvaluated && i === state.cursor) exprStr += "▌";
+      if (!state.justEvaluated && i === state.cursor) exprStr += state.insertMode ? "|" : "▁";
       exprStr += tokenDisplay(state.expr[i]);
     }
-    if (!state.justEvaluated && state.cursor >= state.expr.length) exprStr += "▌";
-    el.expr.textContent = exprStr || (state.justEvaluated ? exprToString() : "");
-    el.result.textContent = state.result;
+    if (!state.justEvaluated && state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
+    el.expr.innerHTML = lcdHtml(exprStr || (state.justEvaluated ? exprToString() : ""));
+    el.result.innerHTML = lcdHtml(state.result);
   }
 
   document.getElementById("keys").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-act]");
     if (!btn) return;
+    if (window.__teach && window.__teach.on && btn.dataset.act !== "ac") {
+      window.__teach.steps.push(btn.textContent.trim() || btn.dataset.act);
+      document.querySelectorAll(".teach-next").forEach(function (e) {
+        e.classList.remove("teach-next");
+        const bd = e.querySelector(".teach-badge"); if (bd) bd.remove();
+      });
+      btn.classList.add("teach-next");
+      const badge = document.createElement("span");
+      badge.className = "teach-badge";
+      badge.textContent = window.__teach.steps.length;
+      btn.appendChild(badge);
+      const tl = document.getElementById("teachList");
+      if (tl) tl.textContent = "共 " + window.__teach.steps.length + " 步：" +
+        window.__teach.steps.join(" → ");
+    }
+    window.__lastBtn = btn;
     btn.classList.add("pressed");
     setTimeout(() => btn.classList.remove("pressed"), 80);
     handle(btn.dataset.act);
@@ -3222,6 +4297,73 @@ html, body {
     const act = keyMap[e.key];
     if (act) { e.preventDefault(); handle(act); }
   });
+
+  // 程式庫 dropdown: list PROG_LIB programs + FMLA entry
+  (function progLibMenu() {
+    const btn = document.getElementById("progLibBtn");
+    const panel = document.getElementById("progLibPanel");
+    const list = document.getElementById("progLibList");
+    if (!btn || !panel || !list) return;
+    const regsEl = document.getElementById("progLibRegs");
+    function paintRegs() {
+      if (!regsEl) return;
+      const parts = ["A","B","C","D","X","Y"].map(function (k) {
+        return k + "=" + (formatValue(state.vars[k]) || "0.");
+      });
+      parts.push("M=" + (formatValue(state.memory) || "0."));
+      parts.push("Ans=" + (formatValue(state.ans) || "0."));
+      regsEl.textContent = parts.join("  ");
+    }
+    paintRegs();
+    btn.addEventListener("click", paintRegs);
+    window.__teach = { on: false, steps: [] };
+    const teachBtn = document.getElementById("progLibTeach");
+    if (teachBtn) teachBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      window.__teach.on = !window.__teach.on;
+      if (window.__teach.on) window.__teach.steps = [];
+      document.getElementById("teachState").textContent = window.__teach.on ? "開" : "關";
+      document.getElementById("teachList").textContent = "";
+    });
+    const fmlaBtn = document.getElementById("progLibFmla");
+    document.getElementById("progExport").addEventListener("click", function () {
+      const data = { programs: prgmLoad(),
+        installed: JSON.parse(localStorage.getItem("casio-prog-installed") || "[]") };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "casio-programs-backup.json";
+      a.click(); URL.revokeObjectURL(a.href);
+    });
+    const importFile = document.getElementById("progImportFile");
+    document.getElementById("progImport").addEventListener("click", function () { importFile.click(); });
+    importFile.addEventListener("change", function () {
+      const f = importFile.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        const data = JSON.parse(t);
+        if (data.programs) prgmSaveAll(data.programs);
+        if (data.installed) localStorage.setItem("casio-prog-installed", JSON.stringify(data.installed));
+        state.result = "備份已匯入"; state.justEvaluated = true;
+        panel.classList.remove("open"); updateDisplay();
+      }).catch(function () { state.result = "匯入失敗"; updateDisplay(); });
+    });
+    if (fmlaBtn) fmlaBtn.addEventListener("click", function () {
+      panel.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      fmlaOpen();
+    });
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.contains(e.target)) {
+        panel.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  })();
 
   updateDisplay();
 
@@ -3243,9 +4385,17 @@ html, body {
   assertEval(["√", "1", "6"], 4, "√16");
   assertEval(["log", "1", "0", "0"], 2, "log100");
   assertEval(["1", FRAC_SEP, "2"], 0.5, "1」2");
+  assertEval(["(", "2", "+", "3"], 5, "omit close paren");
+  assertEval(["Pol", "(", "3", ",", "4"], 5, "Pol omit close");
   assertEval(["3", FRAC_SEP, "4"], 0.75, "3」4");
   assertEval(["5", "!"], 120, "5!");
   assertEval(["1", "0", "nCr", "3"], 120, "10nCr3");
+  assertEval(["1", ".", "5", "×10^", "(−)", "3"], 0.0015, "1.5EXP-3");
+  assertEval(["1", "×10^", "−", "2", "+", "1"], 1.01, "1EXP-2+1");
+  assertEval(["(−)", "2", "^", "2"], -4, "(−)2^2");
+  assertEval(["(", "(−)", "2", ")", "^", "2"], 4, "((−)2)^2");
+  assertEval(["(−)", "sin", "(", "3", "0", ")", "^", "2"], -0.25, "(−)sin(30)^2");
+  assertEval(["2", "^", "(−)", "2", "^", "2"], 0.0625, "2^(−)2^2");
 
   // PROG self-tests (P2 simultaneous)
   (function progSelfTest() {
@@ -3262,6 +4412,14 @@ html, body {
     let threw = false;
     try { p2.compute({ A: 1, B: 1, C: 0, D: 2, E: 2, F: 0 }); } catch (e) { threw = e.message === "Math ERROR"; }
     console.log((threw ? "OK" : "FAIL") + " PROG P2 singular → Math ERROR");
+    const p4 = progById(4).prog;
+    check("P4 SSS 5,6,7 angle", p4.compute({ a: 5, b: 6, c: 7 }).multi[0].value,
+      Math.acos(0.2) * 180 / Math.PI);
+    check("P4 SAS 5,8,-70 side", p4.compute({ a: 5, b: 8, c: -70 }).multi[0].value,
+      Math.sqrt(89 - 80 * Math.cos(70 * Math.PI / 180)));
+    let threw4 = false;
+    try { p4.compute({ a: 1, b: 2, c: 10 }); } catch (e) { threw4 = e.message === "Math ERROR"; }
+    console.log((threw4 ? "OK" : "FAIL") + " PROG P4 impossible triangle → Math ERROR");
   })();
 
   // FMLA self-tests
@@ -3306,6 +4464,80 @@ html, body {
     check("2π/π", ["2", "π", "÷", "π"], 2);
   })();
 
+
+  // Full-modes self-tests (BASE/SD/REG/CONST/Fix/PRGM)
+  (function fullModesSelfTest() {
+    function check(label, got, exp, tol) {
+      tol = tol || 1e-9;
+      const ok = typeof got === "number" && Math.abs(got - exp) < tol;
+      console.log((ok ? "OK" : "FAIL") + " FULL " + label + " => " + got +
+        (ok ? "" : " (expected " + exp + ")"));
+    }
+    state.mode = "BASE"; state.base = 16;
+    check("HEX FF", evaluate(["F","F"]), 255);
+    check("HEX A and C", evaluate(["A","and","C"]), 8);
+    check("HEX 5 or 3", evaluate(["5","or","3"]), 7);
+    state.base = 2;
+    check("BIN 1010", evaluate(["1","0","1","0"]), 10);
+    console.log((formatNumber(255) === "11111111" ? "OK" : "FAIL") + " FULL BIN display 255");
+    state.mode = "COMP"; state.base = 10;
+    state.stat.sd = [[2,1],[4,1],[4,1],[4,1],[5,1],[5,1],[7,1],[9,1]];
+    const sd = sdStats();
+    check("SD mean", sd.mean, 5);
+    check("SD sdn", sd.sdn, 2);
+    check("SD n", sd.n, 8);
+    state.mode = "REG"; state.stat.regType = "Lin";
+    state.stat.reg = [[1,2],[2,4],[3,6]];
+    const rg = regStats();
+    check("REG A", rg.A, 0); check("REG B", rg.B, 2); check("REG r", rg.r, 1);
+    check("REG predictY(4)", regPredictY(4), 8);
+    check("REG predictX(8)", regPredictX(8), 4);
+    state.stat.regType = "Quad";
+    state.stat.reg = [[0,1],[1,3],[2,7],[3,13]];
+    const q = regStats();
+    check("REG Quad A", q.A, 1); check("REG Quad B", q.B, 1); check("REG Quad C", q.C, 1);
+    state.mode = "COMP";
+    console.log((CONST_LIB.length === 40 ? "OK" : "FAIL") + " FULL CONST 40 entries");
+    check("CONST c0", CONST_LIB[27][1], 299792458);
+    state.disp = { type: "Fix", digits: 2 };
+    console.log((formatNumber(3.14159) === "3.14" ? "OK" : "FAIL") + " FULL Fix2 display");
+    check("Rnd Fix2", evaluate(["Rnd","(","3",".","1","4","1","5","9",")"]), 3.14);
+    state.disp = { type: "Norm", digits: 1 };
+    check("Pol(3,4)", evaluate(["Pol","(","3",",","4",")"]), 5);
+    check("Pol theta in Y", state.vars.Y, Math.atan2(4,3)*180/Math.PI);
+    check("Rec x", evaluate(["Rec","(","5",",","0",")"]), 5);
+    state.mode = "CMPLX";
+    check("arg(1+i)", evaluate(["arg","(","1","+","i",")"]), 45);
+    const cj = evaluate(["Conjg","(","2","+","3","i",")"]);
+    check("Conjg im", cj.im, -3);
+    state.mode = "COMP";
+    console.log((state.vars.E === undefined && state.vars.F === undefined ? "OK" : "FAIL") +
+      " FULL E/F not variables");
+    check("PRGM eval 2A+1", (state.vars.A = 3, progEvalText("2A+1")), 7);
+    check("PRGM cmp A>2", progEvalText("A>2"), 1);
+    check("PRGM bytes ?→A:A×2◢", prgmBytes("?→A:A×2◢"), 8);
+    check("PRGM bytes If/Then/IfEnd", prgmBytes("If A>0:Then:1◢:IfEnd"), 11);
+    check("PRGM bytes cond jump", prgmBytes("A\u22650\u21d2Goto 1"), 6);
+    check("PRGM cmp A\u22653", (state.vars.A = 3, progEvalText("A\u22653")), 1);
+    console.log((pcmdPages().length === 9 && pcmdPages()[1][0][0] === "\u21d2" &&
+      pcmdPages()[8][0][0] === "If" ? "OK" : "FAIL") + " FULL P-CMD 9 pages");
+    state.mode = "BASE"; state.base = 16;
+    console.log((formatNumber(-1) === "FFFFFFFF" ? "OK" : "FAIL") + " FULL HEX -1 two's complement");
+    state.base = 2;
+    console.log((formatNumber(-11) === "1111110101" ? "OK" : "FAIL") + " FULL BIN Not(1010) display");
+    state.mode = "CMPLX"; state.base = 10;
+    const cube = evaluate(["(","1","+","i",")","³"]);
+    check("CMPLX (1+i)³ re", cube.re, -2); check("CMPLX (1+i)³ im", cube.im, 2);
+    state.mode = "COMP";
+    const stmts = prgmSplitStatements("?→A:If A>0:Then:1◢:Else:2◢:IfEnd");
+    console.log((stmts.length === 7 ? "OK" : "FAIL") + " FULL PRGM split " + stmts.length);
+    state.vars.A = 0; state.vars.Y = 0;
+    state.stat.sd = []; state.stat.reg = []; state.stat.regType = "Lin";
+    state.mode = "COMP"; state.base = 10; state.ans = 0; state.memory = 0;
+    state.expr = []; state.cursor = 0; state.result = "0.";
+    state.justEvaluated = false; state.error = null;
+  })();
+
   // Deep-link: open FMLA menu when URL has #fmla or ?fmla=1 (demo / screenshot)
   try {
     if (/[?&#]fmla(=1)?\b/i.test(location.href)) fmlaOpen();
@@ -3313,6 +4545,20 @@ html, body {
 })();
 
 
+</script>
+<script>
+(function(){
+  var shell=document.querySelector('.calc-shell');
+  function fit(){
+    shell.style.transform='none';
+    var w=shell.offsetWidth,h=shell.offsetHeight;
+    var sc=Math.min(window.innerWidth/w,window.innerHeight/h);
+    shell.style.transform='scale('+sc+')';
+  }
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  fit();
+})();
 </script>
 </body>
 </html>
