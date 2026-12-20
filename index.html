@@ -516,7 +516,7 @@ html, body {
 
 (function () {
   "use strict";
-  const CALC_VERSION = 89;
+  const CALC_VERSION = 90;
   if (location.protocol.indexOf("http") === 0) {
     fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.text(); })
@@ -3192,7 +3192,7 @@ html, body {
       if ((ch === ":" || ch === "\n") && depth === 0) {
         if (cur.trim()) out.push(cur.trim());
         cur = "";
-      } else if (ch === "◢" && depth === 0) {
+      } else if (ch === "◢") { depth = 0;
         cur += ch;
         if (cur.trim()) out.push(cur.trim());
         cur = "";
