@@ -516,6 +516,16 @@ html, body {
 
 (function () {
   "use strict";
+  const CALC_VERSION = 89;
+  if (location.protocol.indexOf("http") === 0) {
+    fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        const m = t.match(/CALC_VERSION = (\d+)/);
+        if (m && Number(m[1]) > CALC_VERSION)
+          location.replace(location.pathname + "?v=" + m[1]);
+      }).catch(function () {});
+  }
 
   const MAX_DIGITS = 12;
   const FRAC_SEP = "┘";
