@@ -3416,14 +3416,15 @@ html, body {
     const all = prgmLoad();
     const prog = all[slot] || { text: "", mode: "COMP" };
     state.prgm.slot = slot;
-    state.prgm.edit = { slot: slot, text: prog.text || "", mode: prog.mode || "COMP", pcmd: 0 };
+    state.prgm.edit = { slot: slot, text: prog.text || "", mode: prog.mode || "COMP", pcmd: 0, pos: (prog.text || "").length };
     state.menu = "PRGMEDIT";
     updateDisplay();
   }
   function prgmEditHandle(act) {
     const ed = state.prgm.edit;
     const btn = window.__lastBtn;
-    const ins = function (t) { ed.text += t;
+    if (ed.pos === undefined) ed.pos = ed.text.length;
+    const ins = function (t) { ed.text = ed.text.slice(0, ed.pos) + t + ed.text.slice(ed.pos); ed.pos += t.length;
       const all = prgmLoad(); all[ed.slot] = { text: ed.text, mode: ed.mode };
       if (prgmTotalBytes(all) <= 680) prgmSaveAll(all); };
     if (ed.pcmd) {
@@ -3456,14 +3457,18 @@ html, body {
       }
       state.justEvaluated = true; clearMods(); updateDisplay(); return;
     }
+    if (act === "up") { ed.pos = 0; updateDisplay(); return; }
+    if (act === "down") { ed.pos = ed.text.length; updateDisplay(); return; }
+    if (act === "left") { ed.pos = Math.max(0, ed.pos - 1); updateDisplay(); return; }
+    if (act === "right") { ed.pos = Math.min(ed.text.length, ed.pos + 1); updateDisplay(); return; }
     if (act === "del") {
-      ed.text = ed.text.slice(0, -1);
+      if (ed.pos > 0) { ed.text = ed.text.slice(0, ed.pos - 1) + ed.text.slice(ed.pos); ed.pos--; }
       const all = prgmLoad(); all[ed.slot] = { text: ed.text, mode: ed.mode }; prgmSaveAll(all);
       updateDisplay(); return;
     }
     if (act === "prog") { ed.pcmd = 1; updateDisplay(); return; }
     if (act === "eq") { ins(":"); updateDisplay(); return; }
-    if (ed.text.endsWith("→") && btn && btn.dataset.alpha &&
+    if (ed.text.slice(0, ed.pos).endsWith("→") && btn && btn.dataset.alpha &&
         /^[ABCDXYM]$/.test(btn.dataset.alpha)) {
       ins(btn.dataset.alpha); clearMods(); updateDisplay(); return;
     }
@@ -4126,9 +4131,12 @@ html, body {
           return [c[0], String(i + 1)];
         }), true);
       } else {
-        el.expr.innerHTML = '<span style="font-size:31px;letter-spacing:1px">' + ed.text.slice(-16)
-          .replace(/&/g,"&amp;").replace(/</g,"&lt;")
-          .split("→").join('<span style="font-size:1.1em;font-weight:900">→</span>') + "|</span>";
+        const pos = ed.pos === undefined ? ed.text.length : ed.pos;
+        const start = Math.max(0, Math.min(pos - 8, ed.text.length - 15));
+        const esc = function (t) { return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")
+          .split("→").join('<span style="font-size:1.1em;font-weight:900">→</span>'); };
+        el.expr.innerHTML = '<span style="font-size:31px;letter-spacing:1px">' +
+          esc(ed.text.slice(start, pos)) + "|" + esc(ed.text.slice(pos, start + 15)) + "</span>";
         el.result.innerHTML = '<span style="display:flex;width:100%;font-size:46px">' +
           '<span style="margin-left:58%">' +
           String(prgmBytes(ed.text)).padStart(3, "0") + '</span></span>';
