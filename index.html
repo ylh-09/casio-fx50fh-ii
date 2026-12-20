@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>fx-50FH II style — 教育用網頁計數機</title>
   <style>
+@font-face {
+  font-family: "DSEG7";
+  src: url(data:font/woff2;base64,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) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --face-hi: #ffffff;
   --face-mid: #f4f5f6;
@@ -15,10 +22,10 @@
   --key-lo: #101216;
   --key-orange: #f2760a;
   --key-orange-hi: #ff8f2e;
-  --shift-col: #9a7b2d;
-  --alpha-col: #c0272d;
-  --blue-lab: #14707e;
-  --purple-lab: #6b2d7b;
+  --shift-col: #7d6430;
+  --alpha-col: #b4232a;
+  --blue-lab: #0f6472;
+  --purple-lab: #5c2770;
   --lab: #f7f7f7;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,15 +51,15 @@ html, body {
 }
 /* White faceplate */
 .calc {
-  background: linear-gradient(180deg, var(--face-hi) 0%, var(--face-mid) 45%, var(--face-lo) 100%);
+  background: linear-gradient(180deg, #f7f8f8 0%, #eef0f1 48%, #e2e5e8 100%);
   border-radius: 27px 27px 104px 104px / 27px 27px 84px 84px;
-  padding: 22px 15px 36px;
+  padding: 16px 14px 58px;
   display: flex; flex-direction: column;
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(0,0,0,.14);
   user-select: none; position: relative;
 }
 /* ===== 程式庫 button + dropdown ===== */
-.prog-lib-row { display: flex; justify-content: center; margin-bottom: 16px; position: relative; }
+.prog-lib-row { display: flex; justify-content: center; margin-bottom: 12px; position: relative; }
 .prog-lib-btn {
   display: inline-flex; align-items: center; gap: 9px;
   background: linear-gradient(180deg, #33373d, #14161a);
@@ -83,11 +90,11 @@ html, body {
 .prog-lib-panel button { white-space: nowrap; }
 /* ===== LCD ===== */
 .lcd {
-  background: linear-gradient(180deg, #bccdb9, var(--lcd-bg) 55%, #a9bda6);
-  border: 1.5px solid #5d6a5e; border-radius: 7px;
-  padding: 7px 14px 8px; min-height: 104px;
-  box-shadow: inset 0 2px 9px rgba(30,45,35,.28), 0 0 0 9px #f8f9f9, 0 0 0 10.5px #cfd3d7, 0 3px 7px rgba(0,0,0,.18);
-  margin: 0 11px 14px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #c5d4c2, #b7c8b4 55%, #a9bba6);
+  border: 1.5px solid #6a7568; border-radius: 6px;
+  padding: 6px 12px 8px; min-height: 118px;
+  box-shadow: inset 0 2px 8px rgba(30,45,35,.22), 0 0 0 8px #f4f6f6, 0 0 0 9.5px #c5c9cd, 0 2px 5px rgba(0,0,0,.16);
+  margin: 0 8px 8px; position: relative; overflow: hidden;
   display: flex; flex-direction: column;
 }
 .lcd-indicators {
@@ -108,23 +115,32 @@ html, body {
   text-overflow: ellipsis; position: relative; z-index: 1;
 }
 .lcd-expr { min-height: 38px; font-size: 30px; font-weight: 700; line-height: 1.25; text-align: left; }
-.lcd-result { min-height: 46px; font-size: 47px; font-weight: 600; letter-spacing: -.04em; font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.1; text-align: right; margin-top: auto; }
+.lcd-result { min-height: 52px; font-size: 47px; font-weight: 600; letter-spacing: -.04em; font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.1; text-align: right; margin-top: auto; }
+.lcd-result.seg {
+  font-family: "DSEG7", "Courier New", monospace;
+  font-weight: 700; letter-spacing: .08em; font-size: 46px; line-height: 1;
+  -webkit-text-stroke: 1.35px #14202e; paint-order: stroke fill;
+}
+.lcd-caret {
+  display: inline-block; width: 7px; height: 34px; margin: 0 1px 0 0;
+  background: #14202e; border-radius: 1px; vertical-align: -4px;
+}
 .lcd.error .lcd-result { font-size: 24px; }
 .lcd.fmla-menu .lcd-result { font-size: 19px; text-align: left; letter-spacing: .02em; }
 .lcd.fmla-menu .lcd-expr { font-size: 19px; min-height: 30px; }
 .lcd.off { background: #8b9a89; }
 .lcd.off .lcd-expr, .lcd.off .lcd-result, .lcd.off .ind { visibility: hidden; }
 /* ===== Keys ===== */
-.keys { display: flex; flex-direction: column; gap: 5px; flex: 1; justify-content: space-between; }
-.row { display: grid; gap: 7px; align-items: stretch; }
-.row-top { grid-template-columns: 1fr 1fr 100px 1fr 1fr; gap: 7px; align-items: center; }
+.keys { display: flex; flex-direction: column; gap: 2px; flex: 1; justify-content: flex-start; overflow: hidden; }
+.row { display: grid; gap: 6px; align-items: stretch; }
+.row-top { grid-template-columns: 1.05fr .95fr 112px 1.1fr .95fr; gap: 3px; align-items: center; position: relative; min-height: 108px; }
 .row-4 { grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr; }
-.row-6 { grid-template-columns: repeat(6, 1fr); gap: 6px; }
-.row-5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.row-6 { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.row-5 { grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .key {
   position: relative; border: none; cursor: pointer;
-  border-radius: 17px 17px 19px 19px / 15px 15px 17px 17px;
-  min-height: 40px; padding: 4px 2px;
+  border-radius: 11px;
+  min-height: 36px; padding: 3px 2px;
   background: radial-gradient(120% 90% at 50% 0%, var(--key-hi), var(--key-lo) 72%);
   color: var(--lab);
   box-shadow: 0 3px 4px rgba(0,0,0,.4), inset 0 1.5px 1px rgba(255,255,255,.35), inset 0 -3px 5px rgba(0,0,0,.55);
@@ -139,21 +155,31 @@ html, body {
 .key .lab sup { font-size: .62em; }
 .key .lab .it { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.18em; }
 /* Printed labels above keys, on the white face */
-.above { display: grid; gap: 6px; min-height: 14px; align-items: end; pointer-events: none; margin-bottom: -2px; }
-.above-top { grid-template-columns: 1fr 1fr 100px 1fr 1fr; gap: 7px; }
-.above-4 { grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr; gap: 7px; }
+.above { display: grid; gap: 5px; min-height: 15px; align-items: end; pointer-events: none; margin: 3px 0 1px; }
+.above-top { grid-template-columns: 1.05fr .95fr 112px 1.1fr .95fr; gap: 3px; }
+.above-4 { grid-template-columns: 1fr 1fr 1.55fr 1fr 1fr; gap: 6px; }
 .above-6 { grid-template-columns: repeat(6, 1fr); }
-.above-5 { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.above-5 { grid-template-columns: repeat(5, 1fr); gap: 7px; }
 .above > span {
-  text-align: center; font-size: 12px; font-weight: 700; line-height: 1.05;
+  text-align: center; font-size: 13.5px; font-weight: 800; line-height: 1.05;
   white-space: nowrap; overflow: visible; color: var(--shift-col);
 }
-.above > span.big { font-size: 16px; }
-.above-top > span.big { font-size: 13px; text-align: center; }
-.above-top { margin-bottom: -26px; transform: translateY(12px); }
-.row-top { margin-top: 18px; }
-.replay { transform: translateY(47px); }
-.above > span.small { font-size: 10.5px; }
+.above > span.big { font-size: 15px; }
+.above-top > span.big { font-size: 13.5px; text-align: center; }
+.above-top { margin: 2px 0 -8px; position: relative; z-index: 3; }
+.row-top { margin-top: 2px; }
+.above > span.small { font-size: 11.5px; }
+.conjg-line {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
+  min-height: 13px; margin: -1px 0 -2px; pointer-events: none;
+}
+.conjg-line span {
+  text-align: center; font-size: 12px; font-weight: 800; color: #5c2770; line-height: 1;
+}
+.top-groove {
+  position: absolute; left: -8px; right: -8px; top: 8px; height: 100px;
+  width: calc(100% + 16px); pointer-events: none; z-index: 0;
+}
 .above > span.alpha { color: var(--alpha-col); }
 .above > span.blue { color: var(--blue-lab); }
 .above > span.dark { color: #23262b; }
@@ -166,23 +192,24 @@ html, body {
 .above .it { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
 /* Top grey pill keys (blank faces; labels printed above) */
 .key-pill {
-  min-height: 46px; height: 48px; margin: 0 3px;
-  background: radial-gradient(120% 100% at 50% 0%, #9aa0a7, #6f757d 75%);
-  box-shadow: 0 3px 4px rgba(0,0,0,.3), inset 0 1.5px 1px rgba(255,255,255,.55), inset 0 -3px 5px rgba(0,0,0,.3);
+  min-height: 42px; height: 44px; margin: 0 2px; z-index: 2;
+  background: linear-gradient(180deg, #9ea4aa, #7a8087 72%, #6c7279);
+  box-shadow: 0 2px 3px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 3px rgba(0,0,0,.2);
 }
-.key-pill.kidney-l { border-radius: 54% 34% 38% 54% / 62% 54% 46% 54%; }
-.key-pill.kidney-r { border-radius: 34% 54% 54% 38% / 54% 62% 54% 46%; }
-.key-alpha-mod { transform: rotate(5deg) translateY(10px); }
-.row-top .key-pill[data-act="mode"] { transform: rotate(-5deg) translateY(10px); }
+.key-pill.kidney-l { border-radius: 46% 32% 38% 50% / 56% 46% 50% 48%; }
+.key-pill.kidney-r { border-radius: 32% 46% 50% 38% / 46% 56% 48% 50%; }
+.key-alpha-mod { transform: rotate(6deg) translateY(6px); height: 46px; }
+.row-top .key-pill[data-act="mode"] { transform: rotate(-5deg) translateY(6px); height: 46px; }
+.row-top .key-pill, .replay-well { position: relative; z-index: 2; }
 .key-shift-mod.active-mod, .key-alpha-mod.active-mod { outline: 3px solid var(--key-orange); outline-offset: 1px; filter: brightness(1.15); }
 /* Prog / FMLA — orange ovals */
 .key-orange {
-  background: radial-gradient(120% 95% at 50% 0%, var(--key-orange-hi), var(--key-orange) 70%, #e06a08);
-  min-height: 42px; border-radius: 16px 16px 18px 18px / 15px 15px 17px 17px;
-  box-shadow: 0 3px 4px rgba(0,0,0,.35), inset 0 1.5px 1px rgba(255,255,255,.5), inset 0 -3px 5px rgba(140,60,0,.45);
+  background: linear-gradient(180deg, #ff9a3a, #f2760a 62%, #e06a08);
+  min-height: 38px; border-radius: 12px;
+  box-shadow: 0 2px 3px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(140,60,0,.4);
 }
 .key-orange .lab { font-size: 20px; font-weight: 700; color: #fff; }
-.key-func { min-height: 40px; }
+.key-func { min-height: 40px; border-radius: 12px; }
 .key-func .lab { font-size: 19px; }
 .key .lab-frac { font-size: 27px; font-weight: 600; }
 .key .lab-frac .frac-bc { font-size: 18px; vertical-align: 6px; margin-left: 2px; letter-spacing: .01em; }
@@ -199,30 +226,37 @@ html, body {
 .key .lab-paren { font-size: 24px; font-weight: 600; }
 .above .dark-i { color: #22262b; font-family: Georgia, "Times New Roman", serif; }
 .key-num, .key-op, .key-maroon, .key-exe, .key-ans {
-  min-height: 50px; border-radius: 20px 20px 23px 23px / 18px 18px 21px 21px;
+  min-height: 58px; border-radius: 16px;
 }
 .key-num .lab, .key-op .lab { font-size: 33px; font-weight: 600; }
 .key-maroon .lab { font-size: 25px; font-weight: 700; color: #e5484d; letter-spacing: .03em; }
 .key-ans .lab { font-size: 21px; font-weight: 700; letter-spacing: .01em; }
 .key .lab-exp { font-size: 21px; font-weight: 700; letter-spacing: .01em; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; transform: translateY(1px); }
 .key-exe .lab { font-size: 21px; font-weight: 800; letter-spacing: .03em; }
-/* Circular REPLAY pad */
+/* Circular REPLAY pad in a recessed grey channel */
+.replay-well {
+  width: 108px; height: 108px; margin: 0 auto; border-radius: 50%;
+  background: #d5d8dc;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.28), inset 0 0 0 2px #c3c7cc, 0 1px 0 #f7f8f8;
+  display: flex; align-items: center; justify-content: center;
+  justify-self: center;
+}
 .replay {
-  position: relative; width: 104px; height: 94px; margin: 0 auto;
+  position: relative; width: 94px; height: 94px; margin: 0 auto;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 26%, #a8adb4, #7c828a 55%, #62676f);
-  box-shadow: 0 4px 6px rgba(0,0,0,.35), inset 0 2px 2px rgba(255,255,255,.55), inset 0 -4px 7px rgba(0,0,0,.3), 0 0 0 1.5px #565b62;
+  background: #8e949b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 2px rgba(0,0,0,.12);
   overflow: hidden; justify-self: center; align-self: center; flex-shrink: 0;
   -webkit-user-select: none; user-select: none;
 }
 .replay .r-label {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 13.5px; font-weight: 700; letter-spacing: .06em; color: rgba(76,81,88,.75);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em; color: rgba(62,67,74,.82);
   pointer-events: none; z-index: 3;
 }
 .replay button.replay-btn {
   position: absolute; border: none; margin: 0; padding: 0; min-height: 0; min-width: 0;
-  background: transparent; color: rgba(60,65,72,.45); cursor: pointer;
+  background: transparent; color: rgba(48,52,58,.78); cursor: pointer;
   font-size: 12px; font-weight: 800; line-height: 1; touch-action: manipulation;
   -webkit-tap-highlight-color: transparent; z-index: 2;
   display: flex; align-items: center; justify-content: center; box-shadow: none;
@@ -312,14 +346,20 @@ html, body {
           <span class="big dark">ON</span>
         </div>
         <div class="row row-top">
+          <svg class="top-groove" viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M18 36 C 78 36, 118 44, 154 78 C 184 104, 236 104, 266 78 C 302 44, 342 36, 402 36" fill="none" stroke="#aeb4ba" stroke-width="9" stroke-linecap="round"/>
+            <path d="M18 32 C 78 32, 118 40, 154 74 C 184 100, 236 100, 266 74 C 302 40, 342 32, 402 32" fill="none" stroke="#eceef0" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
           <button type="button" class="key key-pill kidney-l key-shift-mod" data-act="shift" aria-label="SHIFT"></button>
           <button type="button" class="key key-pill kidney-l key-alpha-mod" data-act="alpha" aria-label="ALPHA"></button>
+          <div class="replay-well">
           <div class="replay" aria-label="REPLAY">
             <span class="r-label">REPLAY</span>
             <button type="button" class="replay-btn ru" data-act="up" aria-label="up" title="history"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(0deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
             <button type="button" class="replay-btn rl" data-act="left" aria-label="left" title="cursor"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(-90deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
             <button type="button" class="replay-btn rr" data-act="right" aria-label="right" title="cursor"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(90deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
             <button type="button" class="replay-btn rd" data-act="down" aria-label="down" title="history"><svg width="11" height="11" viewBox="0 0 10 10" style="transform:rotate(180deg)"><path d="M5 1 L9 8 L1 8 Z" fill="currentColor"/></svg></button>
+          </div>
           </div>
           <button type="button" class="key key-pill kidney-r" data-act="mode" aria-label="MODE SETUP"
             data-shift="setup" data-shift-lab="SETUP"></button>
@@ -420,13 +460,14 @@ html, body {
             data-shift="mminus" data-shift-lab="M−"
             data-alpha="M" data-alpha-lab="M"><span class="lab">M+</span></button>
         </div>
+        <div class="conjg-line" aria-hidden="true"><span></span><span></span><span></span><span></span><span><i class="brp">[</i>Conjg<i class="brp">]</i></span><span></span></div>
 
         <!-- 7 8 9 DEL AC -->
         <div class="above above-5">
           <span>CONST</span>
           <span><i class="brp">[</i>arg<i class="brp">]</i></span>
           <span>CLR</span>
-          <span class="split small"><span>INS</span><span><i class="brp">[</i>Conjg<i class="brp">]</i></span></span>
+          <span>INS</span>
           <span class="split small"><span class="blue">DT</span><span><i class="br">[</i>CL<i class="br">]</i></span><span>OFF</span></span>
         </div>
         <div class="row row-5">
@@ -2805,6 +2846,7 @@ html, body {
     state.showFraction = false;
     if (state.fmla) fmlaResetList(false);
     if (state.prog) progResetList(false);
+    state.result = "0.";
     state.stoPending = false;
     state.rclPending = false;
     state.stoValue = null;
@@ -4063,7 +4105,8 @@ html, body {
   function lcdHtml(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .split(FRAC_SEP).join('<span class="frac-sep"></span>');
+      .split(FRAC_SEP).join('<span class="frac-sep"></span>')
+      .split("|").join('<span class="lcd-caret"></span>');
   }
   function bigMenu(cols, arrows) {
     el.expr.innerHTML = '<span style="display:flex;width:100%;font-size:31px;align-items:flex-end">' +
@@ -4094,6 +4137,7 @@ html, body {
     if (el.shiftBtn) el.shiftBtn.classList.toggle("active-mod", state.shift);
     if (el.alphaBtn) el.alphaBtn.classList.toggle("active-mod", state.alpha);
 
+    el.result.classList.remove("seg");
     if (!state.power) { el.expr.textContent = ""; el.result.textContent = ""; return; }
 
     el.lcd.classList.toggle("menu-small",
@@ -4258,6 +4302,7 @@ html, body {
     if (!state.justEvaluated && state.cursor >= state.expr.length) exprStr += state.insertMode ? "|" : "▁";
     el.expr.innerHTML = lcdHtml(exprStr || (state.justEvaluated ? exprToString() : ""));
     el.result.innerHTML = lcdHtml(state.result);
+    el.result.classList.toggle("seg", /^[-−]?[0-9]+(\.[0-9]*)?([eE][-+]?[0-9]+)?$/.test(String(state.result || "")));
   }
 
   document.getElementById("keys").addEventListener("click", (e) => {
